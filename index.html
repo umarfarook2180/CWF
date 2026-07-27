@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CodeWithFaizan — Build. Learn. Innovate.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="#" class="logo">
+        <span class="logo-bracket">&lt;</span>CWF<span class="logo-bracket">/&gt;</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#resources">Resources</a></li>
+        <li><a href="#community">Community</a></li>
+        <li><a href="#contact" class="nav-cta">Join Free</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-grid-bg"></div>
+    <div class="hero-content">
+      <div class="hero-badge">🚀 Trusted by 400+ CS Students</div>
+      <h1 class="hero-title">
+        Your Career.<br />
+        <span class="hero-terminal" id="terminal-text"></span><span class="cursor">|</span>
+      </h1>
+      <p class="hero-sub">
+        Daily job updates, DSA prep, resume tips & career guidance — everything a CS student needs to land their dream job.
+      </p>
+      <div class="hero-actions">
+        <a href="https://t.me/codewithfaizan1" target="_blank" class="btn btn-primary">Join Telegram Channel</a>
+        <a href="https://www.linkedin.com/company/codewithfaizan/" target="_blank" class="btn btn-ghost">Follow on LinkedIn</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-num">400+</span>
+          <span class="stat-label">Subscribers</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num">Daily</span>
+          <span class="stat-label">Job Updates</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num">Free</span>
+          <span class="stat-label">Resources</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="terminal-card">
+        <div class="terminal-header">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+          <span class="terminal-title">latest_jobs.sh</span>
+        </div>
+        <div class="terminal-body">
+          <p><span class="t-green">$</span> <span class="t-white">fetch --jobs --today</span></p>
+          <p class="t-dim">Fetching opportunities...</p>
+          <br />
+          <p><span class="t-blue">✦</span> <span class="t-white">Google</span> <span class="t-green">→ SWE Intern ₹50K/mo</span></p>
+          <p><span class="t-blue">✦</span> <span class="t-white">Adobe</span> <span class="t-green">→ Hackathon ₹1.1L/mo</span></p>
+          <p><span class="t-blue">✦</span> <span class="t-white">Stripe</span> <span class="t-green">→ SWE Intern</span></p>
+          <p><span class="t-blue">✦</span> <span class="t-white">AmEx</span> <span class="t-green">→ Apprenticeship ₹30K/mo</span></p>
+          <br />
+          <p><span class="t-green">$</span> <span class="t-dim">4 new roles found today ✓</span></p>
+          <p class="t-blink">_</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section" id="services">
+    <div class="container">
+      <div class="section-eyebrow">What We Offer</div>
+      <h2 class="section-title">Everything You Need to <span class="highlight">Get Placed</span></h2>
+      <p class="section-sub">From finding the right job to acing the interview — we've got you covered.</p>
+
+      <div class="services-grid">
+
+        <div class="service-card featured">
+          <div class="service-icon">📢</div>
+          <h3>Daily Job & Internship Updates</h3>
+          <p>Hand-verified job postings from top companies — Google, Microsoft, Amazon, startups, and more. All batches 2021–2029 covered.</p>
+          <ul class="service-features">
+            <li>✓ Off-campus hiring alerts</li>
+            <li>✓ Direct apply links</li>
+            <li>✓ Stipend & location details</li>
+            <li>✓ Batch eligibility listed</li>
+          </ul>
+          <a href="https://t.me/codewithfaizan1" target="_blank" class="service-link">Get Updates →</a>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">💻</div>
+          <h3>DSA Interview Prep</h3>
+          <p>Structured DSA notes, patterns, and real interview questions from top product companies.</p>
+          <ul class="service-features">
+            <li>✓ Topic-wise question sets</li>
+            <li>✓ Company-wise patterns</li>
+            <li>✓ Cheat sheets & notes</li>
+          </ul>
+          <a href="https://t.me/codewithfaizan1" target="_blank" class="service-link">Start Prep →</a>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">📄</div>
+          <h3>Resume Tips & Templates</h3>
+          <p>ATS-friendly resume guidance tailored for CS students applying to product & service companies.</p>
+          <ul class="service-features">
+            <li>✓ ATS optimization tips</li>
+            <li>✓ Project section guide</li>
+            <li>✓ Real examples shared</li>
+          </ul>
+          <a href="https://t.me/codewithfaizan1" target="_blank" class="service-link">Build Resume →</a>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">🗺️</div>
+          <h3>Company-wise Prep Guides</h3>
+          <p>Targeted preparation roadmaps for specific companies — what to study, how rounds work, what to expect.</p>
+          <ul class="service-features">
+            <li>✓ Round-wise breakdown</li>
+            <li>✓ Interview experiences</li>
+            <li>✓ Topic priority lists</li>
+          </ul>
+          <a href="https://t.me/codewithfaizan1" target="_blank" class="service-link">View Guides →</a>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">📚</div>
+          <h3>Free Learning Resources</h3>
+          <p>Curated notes, PDFs, and cheat sheets — React, SQL, System Design, OS, DBMS, and more.</p>
+          <ul class="service-features">
+            <li>✓ React Notes (114 pages)</li>
+            <li>✓ SQL Interview Q&A</li>
+            <li>✓ CS fundamentals PDFs</li>
+          </ul>
+          <a href="https://t.me/codewithfaizan1" target="_blank" class="service-link">Get Resources →</a>
+        </div>
+
+        <div class="service-card coming-soon">
+          <div class="service-badge">Coming Soon</div>
+          <div class="service-icon">🎯</div>
+          <h3>Mock Interviews & Resume Review</h3>
+          <p>1-on-1 personalized sessions for interview prep and resume feedback by an experienced engineer.</p>
+          <ul class="service-features">
+            <li>✓ 30-min mock interviews</li>
+            <li>✓ Detailed resume review</li>
+            <li>✓ Actionable feedback</li>
+          </ul>
+          <span class="service-link muted">Notify Me →</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- RESOURCES HIGHLIGHT -->
+  <section class="resources-strip" id="resources">
+    <div class="container">
+      <div class="resources-inner">
+        <div class="resources-text">
+          <div class="section-eyebrow">Free Drops</div>
+          <h2>Resources We've Shared</h2>
+          <p>All resources are free, verified, and shared directly on our Telegram channel and LinkedIn page.</p>
+          <a href="https://t.me/codewithfaizan1" target="_blank" class="btn btn-primary">Access All Resources</a>
+        </div>
+        <div class="resources-cards">
+          <div class="resource-pill">📘 Namaste React Notes — 114 pages</div>
+          <div class="resource-pill">🗃️ SQL Interview Questions — 10 pages</div>
+          <div class="resource-pill">🧠 DSA Patterns Cheat Sheet</div>
+          <div class="resource-pill">🏢 Company-wise Interview Guide</div>
+          <div class="resource-pill">📝 ATS Resume Template</div>
+          <div class="resource-pill">⚙️ System Design Basics PDF</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMMUNITY -->
+  <section class="section community-section" id="community">
+    <div class="container">
+      <div class="section-eyebrow">Join the Community</div>
+      <h2 class="section-title">400+ Students Already Inside 🔥</h2>
+      <p class="section-sub">Don't miss out on daily opportunities. Join the channels where opportunities land first.</p>
+      <div class="community-cards">
+        <a href="https://t.me/codewithfaizan1" target="_blank" class="community-card telegram">
+          <div class="community-icon">✈️</div>
+          <h3>Telegram Channel</h3>
+          <p>Daily job posts, internships & resources. 397+ subscribers.</p>
+          <span class="community-cta">Join Now →</span>
+        </a>
+        <a href="https://www.linkedin.com/company/codewithfaizan/" target="_blank" class="community-card linkedin">
+          <div class="community-icon">💼</div>
+          <h3>LinkedIn Page</h3>
+          <p>Career content, hiring alerts & professional tips. 352+ followers.</p>
+          <span class="community-cta">Follow →</span>
+        </a>
+        <div class="community-card whatsapp coming">
+          <div class="community-badge">Coming Soon</div>
+          <div class="community-icon">💬</div>
+          <h3>WhatsApp Channel</h3>
+          <p>Get updates directly on WhatsApp. Launching soon!</p>
+          <span class="community-cta muted">Stay Tuned</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <section class="cta-banner" id="contact">
+    <div class="container">
+      <div class="cta-inner">
+        <h2>Ready to land your dream job?</h2>
+        <p>Join thousands of CS students getting daily opportunities, prep resources & career guidance — all for free.</p>
+        <div class="cta-actions">
+          <a href="https://t.me/codewithfaizan1" target="_blank" class="btn btn-primary btn-lg">Join Telegram — It's Free</a>
+        </div>
+        <p class="cta-note">No spam. Just verified opportunities & useful content.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <a href="#" class="logo">
+            <span class="logo-bracket">&lt;</span>CWF<span class="logo-bracket">/&gt;</span>
+          </a>
+          <p>Built for CS students.<br />By someone who's been there.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Pages</h4>
+          <ul>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#resources">Resources</a></li>
+            <li><a href="#community">Community</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="https://t.me/codewithfaizan1" target="_blank">Telegram</a></li>
+            <li><a href="https://www.linkedin.com/company/codewithfaizan/" target="_blank">LinkedIn</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 CodeWithFaizan. Build · Learn · Innovate.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
