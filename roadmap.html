@@ -1,0 +1,1836 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Placement Roadmap — CodeWithFaizan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #080D1A;
+      --bg-2: #0D1526;
+      --bg-card: #111827;
+      --border: rgba(59, 130, 246, 0.15);
+      --blue: #3B82F6;
+      --green: #22C55E;
+      --white: #F8FAFC;
+      --muted: #94A3B8;
+      --dim: #475569;
+      --danger: #EF4444;
+      --font-display: "Space Grotesk", sans-serif;
+      --font-body: "Inter", sans-serif;
+      --font-mono: "JetBrains Mono", monospace;
+      --shadow: 0 20px 60px rgba(0, 0, 0, 0.42);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background:
+        radial-gradient(circle at top right, rgba(59, 130, 246, 0.18), transparent 28%),
+        radial-gradient(circle at top left, rgba(34, 197, 94, 0.08), transparent 20%),
+        var(--bg);
+      color: var(--white);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(59, 130, 246, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(59, 130, 246, 0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+    button, input, select { font: inherit; }
+
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: #1d4ed8; border-radius: 999px; }
+
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(8, 13, 26, 0.84);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      font-family: var(--font-mono);
+      font-size: 1.2rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .logo-bracket { color: var(--blue); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--white);
+    }
+
+    .nav-cta {
+      background: var(--blue);
+      color: var(--white) !important;
+      padding: 8px 18px;
+      border-radius: 10px;
+      font-weight: 600 !important;
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      width: 24px;
+      height: 2px;
+      border-radius: 999px;
+      background: var(--white);
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+      padding: 104px 24px 80px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      background: rgba(59, 130, 246, 0.1);
+      color: #93c5fd;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(320px, 420px);
+      gap: 28px;
+      align-items: start;
+      margin-bottom: 42px;
+    }
+
+    .hero-copy,
+    .hero-panel {
+      background: rgba(13, 21, 38, 0.78);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+    }
+
+    .hero-copy {
+      padding: 36px;
+    }
+
+    .hero-copy h1 {
+      margin-top: 20px;
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 4vw, 4rem);
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+    }
+
+    .hero-copy h1 span { color: var(--green); }
+
+    .hero-copy p.lead {
+      margin-top: 18px;
+      max-width: 680px;
+      color: var(--muted);
+      font-size: 1.06rem;
+    }
+
+    .hero-note {
+      margin-top: 24px;
+      padding: 18px 20px;
+      border-radius: 18px;
+      background: rgba(17, 24, 39, 0.86);
+      border: 1px solid rgba(34, 197, 94, 0.16);
+    }
+
+    .hero-note strong {
+      color: var(--green);
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .hero-note p {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .hero-stats {
+      margin-top: 26px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .stat-card {
+      padding: 16px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: rgba(17, 24, 39, 0.7);
+    }
+
+    .stat-card strong {
+      display: block;
+      color: var(--white);
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      margin-bottom: 4px;
+    }
+
+    .stat-card span {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .hero-panel {
+      padding: 26px;
+      display: grid;
+      gap: 20px;
+    }
+
+    .panel-label {
+      display: block;
+      margin-bottom: 10px;
+      color: var(--white);
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .panel-copy {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .year-filter {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .year-btn {
+      border: 1px solid var(--border);
+      background: rgba(17, 24, 39, 0.75);
+      color: var(--muted);
+      padding: 10px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .year-btn:hover,
+    .year-btn.active {
+      color: var(--white);
+      background: rgba(59, 130, 246, 0.18);
+      border-color: rgba(59, 130, 246, 0.38);
+      transform: translateY(-1px);
+    }
+
+    .jump-select {
+      width: 100%;
+      background: rgba(17, 24, 39, 0.82);
+      color: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      outline: none;
+    }
+
+    .progress-card {
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(17, 24, 39, 0.74);
+      border: 1px solid var(--border);
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+    }
+
+    .progress-meta strong {
+      color: var(--white);
+      font-weight: 600;
+    }
+
+    .progress-meta span {
+      color: var(--muted);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: rgba(148, 163, 184, 0.12);
+      border: 1px solid rgba(148, 163, 184, 0.1);
+    }
+
+    .progress-fill {
+      width: 0;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--blue), var(--green));
+      transition: width 0.3s ease;
+    }
+
+    .focus-box {
+      padding: 18px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(59, 130, 246, 0.12), rgba(17, 24, 39, 0.76));
+      border: 1px solid rgba(59, 130, 246, 0.18);
+    }
+
+    .focus-box h3 {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .focus-box p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .focus-points {
+      margin-top: 14px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .focus-points li {
+      padding-left: 22px;
+      color: var(--white);
+      position: relative;
+      font-size: 0.9rem;
+    }
+
+    .focus-points li::before {
+      content: "›";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 20px;
+      margin: 14px 0 28px;
+    }
+
+    .section-head h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 3vw, 2.7rem);
+      letter-spacing: -0.04em;
+    }
+
+    .section-head p {
+      max-width: 480px;
+      color: var(--muted);
+      text-align: right;
+    }
+
+    .timeline {
+      position: relative;
+      padding-bottom: 12px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 31px;
+      top: 6px;
+      bottom: 6px;
+      width: 2px;
+      background: linear-gradient(180deg, rgba(59, 130, 246, 0.6), rgba(34, 197, 94, 0.34));
+    }
+
+    .roadmap-step {
+      position: relative;
+      padding-left: 96px;
+      margin-bottom: 24px;
+      scroll-margin-top: 100px;
+      transition: opacity 0.25s ease;
+    }
+
+    .timeline-node {
+      position: absolute;
+      left: 0;
+      top: 22px;
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(59, 130, 246, 0.28);
+      background: linear-gradient(180deg, rgba(59, 130, 246, 0.18), rgba(17, 24, 39, 0.95));
+      box-shadow: 0 0 0 8px rgba(8, 13, 26, 0.95);
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      color: var(--white);
+      z-index: 2;
+    }
+
+    .step-shell {
+      background: rgba(13, 21, 38, 0.86);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .roadmap-step:hover .step-shell {
+      transform: translateY(-2px);
+    }
+
+    .roadmap-step[data-priority="high"] .step-shell {
+      border-color: rgba(34, 197, 94, 0.24);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.42), 0 0 0 1px rgba(34, 197, 94, 0.08);
+    }
+
+    .roadmap-step[data-priority="medium"] .step-shell {
+      border-color: rgba(59, 130, 246, 0.28);
+    }
+
+    .roadmap-step[data-priority="low"] .step-shell {
+      opacity: 0.86;
+    }
+
+    .roadmap-step.is-done .step-shell {
+      border-color: rgba(34, 197, 94, 0.34);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.42), 0 0 0 1px rgba(34, 197, 94, 0.1);
+    }
+
+    .roadmap-step.is-done .timeline-node {
+      background: linear-gradient(180deg, rgba(34, 197, 94, 0.35), rgba(21, 128, 61, 0.96));
+      border-color: rgba(34, 197, 94, 0.35);
+    }
+
+    .step-toggle {
+      width: 100%;
+      padding: 28px;
+      border: none;
+      background: none;
+      color: inherit;
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .step-labels {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-family: var(--font-mono);
+    }
+
+    .badge.step-badge {
+      color: #bfdbfe;
+      background: rgba(59, 130, 246, 0.14);
+      border: 1px solid rgba(59, 130, 246, 0.22);
+    }
+
+    .badge.duration-badge {
+      color: #d1fae5;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.18);
+    }
+
+    .step-heading h3 {
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 2vw, 1.8rem);
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+
+    .step-summary {
+      color: var(--muted);
+      max-width: 720px;
+      font-size: 0.98rem;
+    }
+
+    .step-side {
+      min-width: 160px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    .priority-pill,
+    .status-pill {
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      font-family: var(--font-mono);
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .priority-pill.high {
+      color: #d1fae5;
+      background: rgba(34, 197, 94, 0.12);
+      border-color: rgba(34, 197, 94, 0.2);
+    }
+
+    .priority-pill.medium {
+      color: #bfdbfe;
+      background: rgba(59, 130, 246, 0.12);
+      border-color: rgba(59, 130, 246, 0.2);
+    }
+
+    .priority-pill.low {
+      color: #cbd5e1;
+      background: rgba(148, 163, 184, 0.1);
+      border-color: rgba(148, 163, 184, 0.16);
+    }
+
+    .status-pill.pending {
+      color: var(--muted);
+      background: rgba(148, 163, 184, 0.08);
+      border-color: rgba(148, 163, 184, 0.14);
+    }
+
+    .status-pill.done {
+      color: #d1fae5;
+      background: rgba(34, 197, 94, 0.16);
+      border-color: rgba(34, 197, 94, 0.22);
+    }
+
+    .chevron {
+      color: var(--muted);
+      font-size: 1.2rem;
+      transition: transform 0.25s ease;
+    }
+
+    .roadmap-step.open .chevron {
+      transform: rotate(180deg);
+    }
+
+    .step-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.28s ease;
+    }
+
+    .roadmap-step.open .step-body {
+      grid-template-rows: 1fr;
+    }
+
+    .step-body-inner {
+      overflow: hidden;
+      padding: 0 28px 28px;
+    }
+
+    .detail-grid,
+    .tip-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .tip-grid {
+      margin-top: 18px;
+    }
+
+    .detail-card,
+    .tip-card {
+      background: rgba(17, 24, 39, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+    }
+
+    .detail-card h4,
+    .tip-card h4 {
+      margin-bottom: 14px;
+      font-family: var(--font-display);
+      font-size: 1.02rem;
+      letter-spacing: -0.02em;
+    }
+
+    .checklist,
+    .resource-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .checklist li,
+    .resource-list li {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .checklist li {
+      position: relative;
+      padding-left: 26px;
+    }
+
+    .checklist li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    .resource-list li {
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+    }
+
+    .resource-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .resource-list a {
+      color: var(--white);
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .resource-list a::after {
+      content: "↗";
+      color: var(--blue);
+      font-size: 0.9rem;
+    }
+
+    .resource-list span {
+      display: block;
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .tip-kicker {
+      display: inline-flex;
+      margin-bottom: 10px;
+      color: var(--blue);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-family: var(--font-mono);
+    }
+
+    .tip-card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .step-actions {
+      margin-top: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: rgba(8, 13, 26, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.08);
+    }
+
+    .done-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--white);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .done-control input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--green);
+      cursor: pointer;
+    }
+
+    .step-actions small {
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .cta-box {
+      margin-top: 36px;
+      padding: 30px;
+      border-radius: 24px;
+      border: 1px solid var(--border);
+      background: linear-gradient(135deg, rgba(13, 21, 38, 0.95), rgba(8, 13, 26, 0.95));
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .cta-box h3 {
+      font-family: var(--font-display);
+      font-size: clamp(1.4rem, 2vw, 2rem);
+      letter-spacing: -0.03em;
+      margin-bottom: 8px;
+    }
+
+    .cta-box p {
+      color: var(--muted);
+      max-width: 680px;
+    }
+
+    .cta-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      transition: transform 0.2s ease, opacity 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+
+    .btn-primary {
+      background: var(--blue);
+      color: var(--white);
+    }
+
+    .btn-secondary {
+      background: rgba(17, 24, 39, 0.85);
+      color: var(--white);
+      border: 1px solid var(--border);
+    }
+
+    .footer-note {
+      margin-top: 18px;
+      text-align: center;
+      color: var(--dim);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+    }
+
+    @media (max-width: 1024px) {
+      .hero { grid-template-columns: 1fr; }
+      .section-head { flex-direction: column; align-items: start; }
+      .section-head p { text-align: left; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-links.open {
+        display: flex;
+        position: absolute;
+        top: 64px;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+        padding: 20px 24px 24px;
+        background: rgba(13, 21, 38, 0.98);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .hamburger { display: flex; }
+
+      main { padding-inline: 16px; }
+      .hero-copy,
+      .hero-panel { padding: 22px; }
+      .hero-stats,
+      .detail-grid,
+      .tip-grid { grid-template-columns: 1fr; }
+
+      .timeline::before { left: 23px; }
+      .roadmap-step { padding-left: 70px; }
+      .timeline-node {
+        width: 46px;
+        height: 46px;
+        top: 20px;
+        font-size: 0.78rem;
+        box-shadow: 0 0 0 6px rgba(8, 13, 26, 0.95);
+      }
+
+      .step-toggle {
+        padding: 22px 18px;
+        flex-direction: column;
+      }
+
+      .step-body-inner { padding: 0 18px 18px; }
+      .step-side { align-items: flex-start; min-width: 0; }
+      .step-actions { padding: 14px; }
+      .cta-box { padding: 22px; }
+    }
+
+    @media (max-width: 480px) {
+      .year-filter { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .year-btn { width: 100%; text-align: center; }
+      .hero-copy h1 { font-size: 2rem; }
+      .cta-actions,
+      .btn { width: 100%; }
+      .cta-actions .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="logo"><span class="logo-bracket">&lt;</span>CWF<span class="logo-bracket">/&gt;</span></a>
+      <ul class="nav-links">
+        <li><a href="dsa-tracker.html">DSA Tracker</a></li>
+        <li><a href="jobs.html">Jobs</a></li>
+        <li><a href="cs-notes.html">CS Notes</a></li>
+        <li><a href="company-oa.html">OA Prep</a></li>
+        <li><a href="roadmap.html" class="active">Roadmap</a></li>
+        <li><a href="ai-tools.html">AI Tools</a></li>
+        <li><a href="https://t.me/codewithfaizan1" target="_blank" rel="noopener" class="nav-cta">Join Free</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <main id="top">
+    <div class="container">
+      <section class="hero reveal visible">
+        <div class="hero-copy">
+          <span class="eyebrow">Placement roadmap · 7 month playbook</span>
+          <h1>A <span>step-by-step</span> visual roadmap to crack your placement.</h1>
+          <p class="lead">
+            This page is built for the CodeWithFaizan audience — if you’re confused about what order to follow for DSA, CS, projects, resume, OA, and interview prep, this gameplan will make it clear.
+          </p>
+          <div class="hero-note">
+            <strong>Faizan Reality Check</strong>
+            <p>
+              In final year? Don’t stress. Run steps 1–4 in parallel mode, add OA prep on weekends, and produce at least one output per week: questions solved, notes ready, project progress, or resume update.
+            </p>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-card">
+              <strong>8 Steps</strong>
+              <span>Clear sequence from foundation to offer</span>
+            </div>
+            <div class="stat-card">
+              <strong>Saved</strong>
+              <span>Progress auto-saves in your browser</span>
+            </div>
+            <div class="stat-card">
+              <strong>Practical</strong>
+              <span>Straight actionable advice, no fluff</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-panel" aria-label="Roadmap controls">
+          <div>
+            <label class="panel-label">Filter by year</label>
+            <div class="year-filter" id="yearFilter">
+              <button type="button" class="year-btn active" data-year="1st Year">1st Year</button>
+              <button type="button" class="year-btn" data-year="2nd Year">2nd Year</button>
+              <button type="button" class="year-btn" data-year="3rd Year">3rd Year</button>
+              <button type="button" class="year-btn" data-year="Final Year">Final Year</button>
+            </div>
+          </div>
+
+          <div>
+            <label class="panel-label" for="stepJump">Where are you right now?</label>
+            <select id="stepJump" class="jump-select">
+              <option value="">Jump to a roadmap step</option>
+              <option value="step-1">Step 1 · DSA Fundamentals</option>
+              <option value="step-2">Step 2 · CS Fundamentals</option>
+              <option value="step-3">Step 3 · Projects</option>
+              <option value="step-4">Step 4 · Resume Building</option>
+              <option value="step-5">Step 5 · Company Research &amp; OA Prep</option>
+              <option value="step-6">Step 6 · Online Assessments</option>
+              <option value="step-7">Step 7 · Technical Interviews</option>
+              <option value="step-8">Step 8 · HR Interview &amp; Offer</option>
+            </select>
+          </div>
+
+          <div class="progress-card">
+            <div class="progress-meta">
+              <strong id="progressText">0 / 8 steps done</strong>
+              <span id="nextStepText">Next target: Step 1</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+          </div>
+
+          <div class="focus-box">
+            <label class="panel-label">Selected year focus</label>
+            <h3 id="focusTitle">Foundation mode</h3>
+            <p id="focusCopy">Right now, the biggest ROI comes from building the basics and staying consistent.</p>
+            <ul class="focus-points" id="focusPoints"></ul>
+          </div>
+
+          <p class="panel-copy">Tip: marking any step as done will save progress to localStorage under the <strong>cwf-roadmap-progress</strong> key.</p>
+        </aside>
+      </section>
+
+      <section>
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Timeline view</span>
+            <h2>Placement Roadmap Timeline</h2>
+          </div>
+          <p>
+            Don’t treat this roadmap as a rigid rulebook. In early years, build depth; in 3rd/Final year, execute the same steps at a faster cadence.
+          </p>
+        </div>
+
+        <div class="timeline" id="timeline">
+          <article class="roadmap-step reveal open" id="step-1" data-step="1">
+            <div class="timeline-node"><span class="node-label">01</span></div>
+            <div class="step-shell">
+              <button type="button" class="step-toggle" aria-expanded="true">
+                <div class="step-heading">
+                  <div class="step-labels">
+                    <span class="badge step-badge">Step 01</span>
+                    <span class="badge duration-badge">Month 1-2</span>
+                  </div>
+                  <h3>DSA Fundamentals</h3>
+                  <p class="step-summary">Build strong logic from arrays to DP basics. The goal isn’t just to solve — be able to explain the difference between brute, better, and optimal approaches.</p>
+                </div>
+                <div class="step-side">
+                  <span class="priority-pill">High focus</span>
+                  <span class="status-pill pending">Pending</span>
+                  <span class="chevron">⌄</span>
+                </div>
+              </button>
+              <div class="step-body">
+                <div class="step-body-inner">
+                  <div class="detail-grid">
+                    <div class="detail-card">
+                      <h4>Checklist</h4>
+                      <ul class="checklist">
+                        <li>Lock in patterns for arrays, strings, hashing, sliding window, and two pointers through repeated practice.</li>
+                        <li>Revise linked list, stack, queue, recursion, binary search, and sorting with dry runs and time complexity analysis.</li>
+                        <li>Build interview-level understanding of trees, BST, heap, graph traversal, and shortest path.</li>
+                        <li>Clear DP basics: memoization vs tabulation, 1D/2D DP, and subsequence intuition.</li>
+                        <li>Solve 2–3 curated problems daily and maintain a mistake notebook where wrong logic is recorded.</li>
+                      </ul>
+                    </div>
+                    <div class="detail-card">
+                      <h4>Recommended resources</h4>
+                      <ul class="resource-list">
+                        <li>
+                          <a href="https://takeuforward.org/strivers-a2z-dsa-course/strivers-a2z-dsa-course-sheet-2/" target="_blank" rel="noopener">Striver A2Z Sheet</a>
+                          <span>The topic order is already sorted, so random hopping is minimized.</span>
+                        </li>
+                        <li>
+                          <a href="https://neetcode.io/roadmap" target="_blank" rel="noopener">NeetCode Roadmap / 150</a>
+                          <span>A strong curated set for understanding patterns and doing revision rounds.</span>
+                        </li>
+                        <li>
+                          <a href="https://leetcode.com/studyplan/" target="_blank" rel="noopener">LeetCode Study Plans</a>
+                          <span>Useful fallback for timed practice and topic-wise grind.</span>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="tip-grid">
+                    <div class="tip-card">
+                      <span class="tip-kicker">Faizan tip</span>
+                      <p>Don’t pick up 5 sheets at once. Grab one curated sheet, solve it, revise it, then move to the next. In placements, revision beats collection.</p>
+                    </div>
+                    <div class="tip-card">
+                      <span class="tip-kicker">Year-based emphasis</span>
+                      <p class="year-note"></p>
+                    </div>
+                  </div>
+                  <div class="step-actions">
+                    <label class="done-control"><input type="checkbox" class="step-done" /> Mark this step as done</label>
+                    <small>Deliverable: 120-180 solid questions + revision notes</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="roadmap-step reveal" id="step-2" data-step="2">
+            <div class="timeline-node"><span class="node-label">02</span></div>
+            <div class="step-shell">
+              <button type="button" class="step-toggle" aria-expanded="false">
+                <div class="step-heading">
+                  <div class="step-labels">
+                    <span class="badge step-badge">Step 02</span>
+                    <span class="badge duration-badge">Month 2-3</span>
+                  </div>
+                  <h3>CS Fundamentals</h3>
+                  <p class="step-summary">Study OS, DBMS, CN, and OOP not as semester subjects but as interview answers. Short, crisp notes will be your most useful asset.</p>
+                </div>
+                <div class="step-side">
+                  <span class="priority-pill">High focus</span>
+                  <span class="status-pill pending">Pending</span>
+                  <span class="chevron">⌄</span>
+                </div>
+              </button>
+              <div class="step-body">
+                <div class="step-body-inner">
+                  <div class="detail-grid">
+                    <div class="detail-card">
+                      <h4>Checklist</h4>
+                      <ul class="checklist">
+                        <li>Get clear answers ready for OS topics: process vs thread, scheduling, deadlock, memory management, and synchronization.</li>
+                        <li>Revise DBMS: keys, normalization, joins, indexing, transactions, ACID, and SQL queries.</li>
+                        <li>Understand CN: HTTP, TCP vs UDP, DNS, the OSI/TCP-IP model, and request flow.</li>
+                        <li>Practice explaining OOP pillars with real examples.</li>
+                        <li>Create 1–2 page interview notes per subject that you can revise in 20 minutes before an interview.</li>
+                      </ul>
+                    </div>
+                    <div class="detail-card">
+                      <h4>Recommended resources</h4>
+                      <ul class="resource-list">
+                        <li>
+                          <a href="https://cs50.harvard.edu/x/" target="_blank" rel="noopener">CS50</a>
+                          <span>Best structured course for building overall computer science intuition.</span>
+                        </li>
+                        <li>
+                          <a href="https://www.geeksforgeeks.org/operating-systems/" target="_blank" rel="noopener">GeeksforGeeks OS / DBMS / CN Notes</a>
+                          <span>Handy reference for quick revision and interview FAQs.</span>
+                        </li>
+                        <li>
+                          <a href="https://www.youtube.com/@nesoacademy" target="_blank" rel="noopener">Neso Academy</a>
+                          <span>When the intuition behind a concept isn’t clicking, this channel rescues you.</span>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="tip-grid">
+                    <div class="tip-card">
+                      <span class="tip-kicker">Faizan tip</span>
+                      <p>Interviewers don’t want a textbook. They want concise answers: definition + why it matters + real example. Practice speaking in that format.</p>
+                    </div>
+                    <div class="tip-card">
+                      <span class="tip-kicker">Year-based emphasis</span>
+                      <p class="year-note"></p>
+                    </div>
+                  </div>
+                  <div class="step-actions">
+                    <label class="done-control"><input type="checkbox" class="step-done" /> Mark this step as done</label>
+                    <small>Deliverable: interview-ready short notes for OS, DBMS, CN, OOP</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="roadmap-step reveal" id="step-3" data-step="3">
+            <div class="timeline-node"><span class="node-label">03</span></div>
+            <div class="step-shell">
+              <button type="button" class="step-toggle" aria-expanded="false">
+                <div class="step-heading">
+                  <div class="step-labels">
+                    <span class="badge step-badge">Step 03</span>
+                    <span class="badge duration-badge">Month 3-4</span>
+                  </div>
+                  <h3>Projects</h3>
+                  <p class="step-summary">Build 2–3 projects that don’t just sit on a resume — they should have a live demo, clean README, clear architecture, and a solid explanation.</p>
+                </div>
+                <div class="step-side">
+                  <span class="priority-pill">High focus</span>
+                  <span class="status-pill pending">Pending</span>
+                  <span class="chevron">⌄</span>
+                </div>
+              </button>
+              <div class="step-body">
+                <div class="step-body-inner">
+                  <div class="detail-grid">
+                    <div class="detail-card">
+                      <h4>Checklist</h4>
+                      <ul class="checklist">
+                        <li>Choose one major project: full-stack (MERN / Next.js), ML/AI, or data engineering based on your track.</li>
+                        <li>Make features real-world: auth, role-based access, search/filter, dashboards, API integration, deployment.</li>
+                        <li>Keep the 2nd project smaller but sharp: a utility tool, analytics dashboard, chatbot, ETL pipeline, or automation script.</li>
+                        <li>Polish your GitHub profile: pin repos, write clean commits, add a README, screenshots, tech stack, and setup steps.</li>
+                        <li>Practice explaining your project in both a 60-second and a 5-minute version.</li>
+                      </ul>
+                    </div>
+                    <div class="detail-card">
+                      <h4>Recommended resources</h4>
+                      <ul class="resource-list">
+                        <li>
+                          <a href="https://nextjs.org/learn" target="_blank" rel="noopener">Next.js Learn</a>
+                          <span>A solid path for building a full-stack product-style project.</span>
+                        </li>
+                        <li>
+                          <a href="https://www.mongodb.com/developer/technologies/mern-stack/" target="_blank" rel="noopener">MERN Stack Resources</a>
+                          <span>Useful for seeing API, database, and frontend come together in one practical flow.</span>
+                        </li>
+                        <li>
+                          <a href="https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-github-profile/customizing-your-profile/about-your-profile" target="_blank" rel="noopener">GitHub Profile Customization</a>
+                          <span>Making your profile recruiter-friendly is also part of placement prep.</span>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="tip-grid">
+                    <div class="tip-card">
+                      <span class="tip-kicker">Faizan tip</span>
+                      <p>If you just cloned something and changed the UI, the interviewer will catch it in 2 questions. Only list projects you can genuinely explain the trade-offs for.</p>
+                    </div>
+                    <div class="tip-card">
+                      <span class="tip-kicker">Year-based emphasis</span>
+                      <p class="year-note"></p>
+                    </div>
+                  </div>
+                  <div class="step-actions">
+                    <label class="done-control"><input type="checkbox" class="step-done" /> Mark this step as done</label>
+                    <small>Deliverable: 2-3 explainable projects + polished GitHub profile</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="roadmap-step reveal" id="step-4" data-step="4">
+            <div class="timeline-node"><span class="node-label">04</span></div>
+            <div class="step-shell">
+              <button type="button" class="step-toggle" aria-expanded="false">
+                <div class="step-heading">
+                  <div class="step-labels">
+                    <span class="badge step-badge">Step 04</span>
+                    <span class="badge duration-badge">Month 4</span>
+                  </div>
+                  <h3>Resume Building</h3>
+                  <p class="step-summary">Build an ATS-friendly, one-page, quantified, and role-aligned resume. The goal of a resume is not to look fancy — it’s to get shortlisted.</p>
+                </div>
+                <div class="step-side">
+                  <span class="priority-pill">Medium focus</span>
+                  <span class="status-pill pending">Pending</span>
+                  <span class="chevron">⌄</span>
+                </div>
+              </button>
+              <div class="step-body">
+                <div class="step-body-inner">
+                  <div class="detail-grid">
+                    <div class="detail-card">
+                      <h4>Checklist</h4>
+                      <ul class="checklist">
+                        <li>Keep it to one page unless you genuinely have extensive experience.</li>
+                        <li>Use action verbs and quantified impact for projects and internships, e.g. reduced API response time by 30%.</li>
+                        <li>In the skills section, only list tech stack you can actually explain.</li>
+                        <li>Keep GitHub, LinkedIn, portfolio, and contact details clean and clickable.</li>
+                        <li>Lightly tailor keywords for each target role: backend, frontend, data, AI — whatever is relevant.</li>
+                      </ul>
+                    </div>
+                    <div class="detail-card">
+                      <h4>Recommended resources</h4>
+                      <ul class="resource-list">
+                        <li>
+                          <a href="https://www.overleaf.com/gallery/tagged/cv" target="_blank" rel="noopener">Overleaf CV Templates</a>
+                          <span>Clean, minimal, and ATS-friendly LaTeX templates are available here.</span>
+                        </li>
+                        <li>
+                          <a href="https://enhancv.com/resume-templates/" target="_blank" rel="noopener">Enhancv Templates</a>
+                          <span>A good option for fast formatting, especially for beginners.</span>
+                        </li>
+                        <li>
+                          <a href="https://www.jobscan.co/" target="_blank" rel="noopener">Jobscan</a>
+                          <span>Useful for quickly checking keyword and ATS alignment.</span>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="tip-grid">
+                    <div class="tip-card">
+                      <span class="tip-kicker">Faizan tip</span>
+                      <p>Writing hardworking, passionate, quick learner on a resume does nothing. Provide proof: project, metric, result, responsibility.</p>
+                    </div>
+                    <div class="tip-card">
+                      <span class="tip-kicker">Year-based emphasis</span>
+                      <p class="year-note"></p>
+                    </div>
+                  </div>
+                  <div class="step-actions">
+                    <label class="done-control"><input type="checkbox" class="step-done" /> Mark this step as done</label>
+                    <small>Deliverable: ATS-ready resume v1 + role-specific variants</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="roadmap-step reveal" id="step-5" data-step="5">
+            <div class="timeline-node"><span class="node-label">05</span></div>
+            <div class="step-shell">
+              <button type="button" class="step-toggle" aria-expanded="false">
+                <div class="step-heading">
+                  <div class="step-labels">
+                    <span class="badge step-badge">Step 05</span>
+                    <span class="badge duration-badge">Month 4-5</span>
+                  </div>
+                  <h3>Company Research &amp; OA Prep</h3>
+                  <p class="step-summary">Not every company follows the same pattern. Treat product, startup, and service companies as separate prep buckets and practice after understanding the OA patterns.</p>
+                </div>
+                <div class="step-side">
+                  <span class="priority-pill">Medium focus</span>
+                  <span class="status-pill pending">Pending</span>
+                  <span class="chevron">⌄</span>
+                </div>
+              </button>
+              <div class="step-body">
+                <div class="step-body-inner">
+                  <div class="detail-grid">
+                    <div class="detail-card">
+                      <h4>Checklist</h4>
+                      <ul class="checklist">
+                        <li>Shortlist 30–50 target companies and track role, batch, CTC, rounds, and deadlines in a spreadsheet.</li>
+                        <li>Build practice sets based on company-specific OA patterns: coding only, coding + MCQ, coding + aptitude, or debugging.</li>
+                        <li>Don’t ignore aptitude, logical reasoning, and verbal basics for service companies.</li>
+                        <li>Keep OA practice timed — track both accuracy and speed.</li>
+                        <li>Read past interview and OA experiences so there are fewer surprises and expectations stay realistic.</li>
+                      </ul>
+                    </div>
+                    <div class="detail-card">
+                      <h4>Recommended resources</h4>
+                      <ul class="resource-list">
+                        <li>
+                          <a href="https://www.geeksforgeeks.org/company-interview-corner/" target="_blank" rel="noopener">GeeksforGeeks Company Corner</a>
+                          <span>Useful for identifying company-wise experiences and common patterns.</span>
+                        </li>
+                        <li>
+                          <a href="https://www.indiabix.com/aptitude/questions-and-answers/" target="_blank" rel="noopener">IndiaBIX Aptitude</a>
+                          <span>Old but effective source for service company aptitude warm-up.</span>
+                        </li>
+                        <li>
+                          <a href="https://www.hackerrank.com/skills-directory" target="_blank" rel="noopener">HackerRank Skills Directory</a>
+                          <span>A good option for structured OA-style topic practice.</span>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="tip-grid">
+                    <div class="tip-card">
+                      <span class="tip-kicker">Faizan tip</span>
+                      <p>Company research doesn’t mean just checking salary. Also check pattern, location, bond, tech stack, and eligibility — otherwise the effort can be wasted.</p>
+                    </div>
+                    <div class="tip-card">
+                      <span class="tip-kicker">Year-based emphasis</span>
+                      <p class="year-note"></p>
+                    </div>
+                  </div>
+                  <div class="step-actions">
+                    <label class="done-control"><input type="checkbox" class="step-done" /> Mark this step as done</label>
+                    <small>Deliverable: company tracker + OA practice buckets</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="roadmap-step reveal" id="step-6" data-step="6">
+            <div class="timeline-node"><span class="node-label">06</span></div>
+            <div class="step-shell">
+              <button type="button" class="step-toggle" aria-expanded="false">
+                <div class="step-heading">
+                  <div class="step-labels">
+                    <span class="badge step-badge">Step 06</span>
+                    <span class="badge duration-badge">Month 5-6</span>
+                  </div>
+                  <h3>Online Assessments</h3>
+                  <p class="step-summary">Volume matters here. Apply broadly, don’t miss OA slots, and after each test analyze your strategy — not just the score.</p>
+                </div>
+                <div class="step-side">
+                  <span class="priority-pill">Medium focus</span>
+                  <span class="status-pill pending">Pending</span>
+                  <span class="chevron">⌄</span>
+                </div>
+              </button>
+              <div class="step-body">
+                <div class="step-body-inner">
+                  <div class="detail-grid">
+                    <div class="detail-card">
+                      <h4>Checklist</h4>
+                      <ul class="checklist">
+                        <li>Set a daily/weekly apply quota and don’t delay filling out forms.</li>
+                        <li>Before each OA, get your environment ready: laptop charged, browser tabs clean, scratch sheet, water, internet backup.</li>
+                        <li>Follow time boxing: secure the easy problems quickly, make a sensible attempt on medium, avoid getting stuck on hard out of ego.</li>
+                        <li>Don’t ignore MCQ/aptitude sections; they determine the cut-off.</li>
+                        <li>After each OA, write a post-mortem: what appeared, where you got stuck, what to improve next time.</li>
+                      </ul>
+                    </div>
+                    <div class="detail-card">
+                      <h4>Recommended resources</h4>
+                      <ul class="resource-list">
+                        <li>
+                          <a href="https://leetcode.com/contest/" target="_blank" rel="noopener">LeetCode Contests</a>
+                          <span>The best practice for timed problem solving and improving pressure handling.</span>
+                        </li>
+                        <li>
+                          <a href="https://codeforces.com/" target="_blank" rel="noopener">Codeforces</a>
+                          <span>Will help build speed, implementation skills, and contest temperament.</span>
+                        </li>
+                        <li>
+                          <a href="https://codesignal.com/" target="_blank" rel="noopener">CodeSignal</a>
+                          <span>Many companies use this OA platform; staying familiar is useful.</span>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="tip-grid">
+                    <div class="tip-card">
+                      <span class="tip-kicker">Faizan tip</span>
+                      <p>Don't go into an OA thinking you have to solve everything. Smart selection, calm execution, and controlling silly mistakes matter more.</p>
+                    </div>
+                    <div class="tip-card">
+                      <span class="tip-kicker">Year-based emphasis</span>
+                      <p class="year-note"></p>
+                    </div>
+                  </div>
+                  <div class="step-actions">
+                    <label class="done-control"><input type="checkbox" class="step-done" /> Mark this step as done</label>
+                    <small>Deliverable: consistent OA attempts + test review log</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="roadmap-step reveal" id="step-7" data-step="7">
+            <div class="timeline-node"><span class="node-label">07</span></div>
+            <div class="step-shell">
+              <button type="button" class="step-toggle" aria-expanded="false">
+                <div class="step-heading">
+                  <div class="step-labels">
+                    <span class="badge step-badge">Step 07</span>
+                    <span class="badge duration-badge">Month 6-7</span>
+                  </div>
+                  <h3>Technical Interviews</h3>
+                  <p class="step-summary">DSA rounds, project discussion, CS fundamentals viva, and basic system design — all of these need to be practiced out loud. Just reading is not enough.</p>
+                </div>
+                <div class="step-side">
+                  <span class="priority-pill">High focus</span>
+                  <span class="status-pill pending">Pending</span>
+                  <span class="chevron">⌄</span>
+                </div>
+              </button>
+              <div class="step-body">
+                <div class="step-body-inner">
+                  <div class="detail-grid">
+                    <div class="detail-card">
+                      <h4>Checklist</h4>
+                      <ul class="checklist">
+                        <li>Complete a final revision round of the most common DSA patterns and your previously wrong questions.</li>
+                        <li>Have ready answers for every project: architecture, challenges, trade-offs, scaling ideas, and future improvements.</li>
+                        <li>Revise CS notes in a viva style — short direct answers with examples.</li>
+                        <li>Understand system design basics: load balancer, caching, DB choice, rate limiting, queues, CAP at a simple level.</li>
+                        <li>Do mock interviews with friends, seniors, or online platforms.</li>
+                      </ul>
+                    </div>
+                    <div class="detail-card">
+                      <h4>Recommended resources</h4>
+                      <ul class="resource-list">
+                        <li>
+                          <a href="https://www.pramp.com/" target="_blank" rel="noopener">Pramp</a>
+                          <span>A strong starting point for free mock interview style practice.</span>
+                        </li>
+                        <li>
+                          <a href="https://bytebytego.com/" target="_blank" rel="noopener">ByteByteGo</a>
+                          <span>For understanding basic system design intuition through simple diagrams.</span>
+                        </li>
+                        <li>
+                          <a href="https://www.interviewbit.com/system-design-interview-questions/" target="_blank" rel="noopener">InterviewBit System Design Basics</a>
+                          <span>A decent practice bank for framing fresher-level answers.</span>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="tip-grid">
+                    <div class="tip-card">
+                      <span class="tip-kicker">Faizan tip</span>
+                      <p>If you don’t know the answer in an interview, don’t panic. Think out loud. Sometimes your reasoning earns more credit than a complete solution.</p>
+                    </div>
+                    <div class="tip-card">
+                      <span class="tip-kicker">Year-based emphasis</span>
+                      <p class="year-note"></p>
+                    </div>
+                  </div>
+                  <div class="step-actions">
+                    <label class="done-control"><input type="checkbox" class="step-done" /> Mark this step as done</label>
+                    <small>Deliverable: mock-ready pitch for DSA, projects, CS, system design</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="roadmap-step reveal" id="step-8" data-step="8">
+            <div class="timeline-node"><span class="node-label">08</span></div>
+            <div class="step-shell">
+              <button type="button" class="step-toggle" aria-expanded="false">
+                <div class="step-heading">
+                  <div class="step-labels">
+                    <span class="badge step-badge">Step 08</span>
+                    <span class="badge duration-badge">Month 7</span>
+                  </div>
+                  <h3>HR Interview &amp; Offer</h3>
+                  <p class="step-summary">Don’t take behavioral questions, salary talk, bond clarity, and offer comparison lightly. This is where the quality of the final decision is made.</p>
+                </div>
+                <div class="step-side">
+                  <span class="priority-pill">High focus</span>
+                  <span class="status-pill pending">Pending</span>
+                  <span class="chevron">⌄</span>
+                </div>
+              </button>
+              <div class="step-body">
+                <div class="step-body-inner">
+                  <div class="detail-grid">
+                    <div class="detail-card">
+                      <h4>Checklist</h4>
+                      <ul class="checklist">
+                        <li>Prepare STAR answers for: tell me about yourself, strengths, weaknesses, conflict, failure, leadership, and teamwork.</li>
+                        <li>Prepare a company-specific why-this-role answer — don't use a generic script.</li>
+                        <li>Carefully understand salary, joining date, location, shift, bond, probation, and training clauses.</li>
+                        <li>When you get one offer, don't immediately close other options; compare growth, role quality, manager, stack, and location.</li>
+                        <li>Maintain professional communication: thank-you emails, polite follow-ups.</li>
+                      </ul>
+                    </div>
+                    <div class="detail-card">
+                      <h4>Recommended resources</h4>
+                      <ul class="resource-list">
+                        <li>
+                          <a href="https://hbr.org/" target="_blank" rel="noopener">Harvard Business Review</a>
+                          <span>Practical ideas for negotiation and professional communication.</span>
+                        </li>
+                        <li>
+                          <a href="https://www.ambitionbox.com/" target="_blank" rel="noopener">AmbitionBox</a>
+                          <span>Useful for checking company reviews, salary ranges, and work culture signals.</span>
+                        </li>
+                        <li>
+                          <a href="https://www.levels.fyi/" target="_blank" rel="noopener">Levels.fyi / Glassdoor</a>
+                          <span>Helps understand compensation benchmarks, especially for product roles.</span>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="tip-grid">
+                    <div class="tip-card">
+                      <span class="tip-kicker">Faizan tip</span>
+                      <p>Getting an offer doesn’t mean the game is over. Smart evaluation is also part of the placement process. Don’t make the decision based only on the CTC headline.</p>
+                    </div>
+                    <div class="tip-card">
+                      <span class="tip-kicker">Year-based emphasis</span>
+                      <p class="year-note"></p>
+                    </div>
+                  </div>
+                  <div class="step-actions">
+                    <label class="done-control"><input type="checkbox" class="step-done" /> Mark this step as done</label>
+                    <small>Deliverable: confident HR answers + informed offer decision</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="cta-box reveal">
+        <div>
+          <h3>Saved the roadmap? Now switch to execution mode.</h3>
+          <p>Consistent daily effort is what cracks placements. Join the community, follow the roadmap, and produce one output every week.</p>
+        </div>
+        <div class="cta-actions">
+          <a href="https://t.me/codewithfaizan1" target="_blank" rel="noopener" class="btn btn-primary">Join Telegram</a>
+          <a href="index.html" class="btn btn-secondary">Back to Home</a>
+        </div>
+      </section>
+
+      <p class="footer-note">CodeWithFaizan · Build smart, revise hard, apply consistently.</p>
+    </div>
+  </main>
+
+  <script>
+    const STORAGE_KEY = "cwf-roadmap-progress";
+
+    const yearModes = {
+      "1st Year": {
+        title: "Foundation mode",
+        copy: "Right now, the biggest ROI comes from building logic, subject clarity, and a solid study habit.",
+        points: [
+          "60–90 minutes of consistent prep daily is enough — no need for burnout mode.",
+          "Keep both CGPA and fundamentals on track; they help with future shortlists.",
+          "Build mini projects, but don’t sacrifice the basics."
+        ],
+        steps: {
+          1: { level: "high", note: "Build a solid base on arrays, strings, dry runs, and complexity. Speed will come naturally later." },
+          2: { level: "high", note: "Don’t take semester subjects lightly; early exposure to OS/DBMS/CN gives a huge edge later." },
+          3: { level: "medium", note: "Right now, a simple but complete project is more valuable than a flashy one." },
+          4: { level: "low", note: "A formal placement resume is not urgent yet, but keep a running log of achievements and projects." },
+          5: { level: "low", note: "Just build awareness of company patterns — hardcore OA pressure is not needed at this stage." },
+          6: { level: "low", note: "Building contest temperament is useful, but mass-application mode is not necessary yet." },
+          7: { level: "low", note: "You can start communication practice, but technical interview urgency is low right now." },
+          8: { level: "low", note: "Offer stage comes later; for now, focus on confidence and clarity." }
+        }
+      },
+      "2nd Year": {
+        title: "Build depth + visibility",
+        copy: "Start converting the basics into output: better DSA, better projects, a better profile.",
+        points: [
+          "Get DSA and CS into a serious rhythm; it reduces pressure in placement year.",
+          "Build 2 meaningful projects you can use in internship applications.",
+          "Getting your first strong resume version ready this year is a smart move."
+        ],
+        steps: {
+          1: { level: "high", note: "Work on pattern recognition; don’t just solve brute force and move on." },
+          2: { level: "high", note: "Start converting subjects into interview notes this year." },
+          3: { level: "high", note: "Build 2 solid projects with strong deployment, README, and explanation." },
+          4: { level: "medium", note: "Build resume v1 and keep adding achievements each semester." },
+          5: { level: "medium", note: "Start understanding the categories of target companies: product, startup, service." },
+          6: { level: "low", note: "Do timed OA sets on weekends; real OA volume will be low for now." },
+          7: { level: "low", note: "Start speaking practice for project walkthroughs and self-introduction." },
+          8: { level: "low", note: "Collect behavioral stories, but offer negotiation urgency is low for now." }
+        }
+      },
+      "3rd Year": {
+        title: "Pre-placement sprint",
+        copy: "This is the golden window. DSA, projects, resume, and OA prep should all move into serious execution during this phase.",
+        points: [
+          "Internships, hackathons, and profile building all compound this year.",
+          "Produce high-signal output: solid projects, a polished resume, repeated DSA revision.",
+          "Your tracker and prep system should be ready before placement season."
+        ],
+        steps: {
+          1: { level: "high", note: "Strengthen medium-level DSA speed and revision cycles. Keep patching weak topics." },
+          2: { level: "high", note: "Build rapid-fire ready answers for CS questions; they will be needed immediately after shortlisting." },
+          3: { level: "high", note: "Build internship-grade or product-grade projects that can become the backbone of your resume." },
+          4: { level: "high", note: "Freeze the resume and get it reviewed by mentors or seniors before the internship and placement rush." },
+          5: { level: "high", note: "Company tracker and OA pattern analysis should now be running at a serious level." },
+          6: { level: "medium", note: "Do weekly timed mock OAs so there is no shock in final year." },
+          7: { level: "medium", note: "Early work on mock interviews and project storytelling will make future interviews easier." },
+          8: { level: "low", note: "Start understanding offer evaluation concepts, but the active need may still be low." }
+        }
+      },
+      "Final Year": {
+        title: "Placement war room",
+        copy: "Speed and prioritisation both matter now. Don’t get stuck chasing perfection — keep an interview-conversion mindset.",
+        points: [
+          "Run steps 1–4 in parallel mode; there may not be time to do them all sequentially.",
+          "Fix daily applications, OA tracking, and revision blocks.",
+          "Patch weaknesses, but use what’s already strong to drive interview conversions."
+        ],
+        steps: {
+          1: { level: "high", note: "Identify weak DSA topics and do targeted revision; don’t get distracted by random new problem sets." },
+          2: { level: "high", note: "Focus on interview-oriented CS answers — don’t get tangled re-reading entire syllabuses." },
+          3: { level: "medium", note: "Instead of starting big new projects, make existing ones deeply explainable." },
+          4: { level: "high", note: "Tailoring the resume for each important application now gives direct ROI." },
+          5: { level: "high", note: "Actively maintain daily company research, deadlines, and OA queues." },
+          6: { level: "high", note: "Mass apply + smart OA strategy is the core engine of final year." },
+          7: { level: "high", note: "Aggressively repeat mock interviews, project walkthroughs, and CS revision." },
+          8: { level: "high", note: "Pay proper attention to offer terms, negotiation, and decision quality. This shapes the final outcome." }
+        }
+      }
+    };
+
+    const stepTitles = {
+      1: "DSA Fundamentals",
+      2: "CS Fundamentals",
+      3: "Projects",
+      4: "Resume Building",
+      5: "Company Research & OA Prep",
+      6: "Online Assessments",
+      7: "Technical Interviews",
+      8: "HR Interview & Offer"
+    };
+
+    const hamburger = document.getElementById("hamburger");
+    const navLinks = document.querySelector(".nav-links");
+    const yearButtons = Array.from(document.querySelectorAll(".year-btn"));
+    const stepCards = Array.from(document.querySelectorAll(".roadmap-step"));
+    const stepJump = document.getElementById("stepJump");
+    const progressText = document.getElementById("progressText");
+    const nextStepText = document.getElementById("nextStepText");
+    const progressFill = document.getElementById("progressFill");
+    const focusTitle = document.getElementById("focusTitle");
+    const focusCopy = document.getElementById("focusCopy");
+    const focusPoints = document.getElementById("focusPoints");
+
+    const defaultState = {
+      doneSteps: [],
+      selectedYear: "3rd Year"
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { ...defaultState };
+        const parsed = JSON.parse(raw);
+        return {
+          doneSteps: Array.isArray(parsed.doneSteps) ? parsed.doneSteps.map(String) : [],
+          selectedYear: yearModes[parsed.selectedYear] ? parsed.selectedYear : defaultState.selectedYear
+        };
+      } catch (error) {
+        return { ...defaultState };
+      }
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function updateProgress() {
+      const doneCount = state.doneSteps.length;
+      const total = stepCards.length;
+      const percent = Math.round((doneCount / total) * 100);
+      progressText.textContent = doneCount + " / " + total + " steps done";
+      progressFill.style.width = percent + "%";
+
+      const nextPending = stepCards.find((card) => !state.doneSteps.includes(card.dataset.step));
+      nextStepText.textContent = nextPending
+        ? "Next target: Step " + nextPending.dataset.step
+        : "Roadmap completed ✓";
+    }
+
+    function applyDoneState() {
+      stepCards.forEach((card) => {
+        const step = card.dataset.step;
+        const isDone = state.doneSteps.includes(step);
+        const checkbox = card.querySelector(".step-done");
+        const statusPill = card.querySelector(".status-pill");
+        const nodeLabel = card.querySelector(".node-label");
+
+        checkbox.checked = isDone;
+        card.classList.toggle("is-done", isDone);
+        statusPill.textContent = isDone ? "Done" : "Pending";
+        statusPill.classList.toggle("done", isDone);
+        statusPill.classList.toggle("pending", !isDone);
+        nodeLabel.textContent = isDone ? "✓" : String(step).padStart(2, "0");
+      });
+
+      updateProgress();
+    }
+
+    function renderYearMode(year) {
+      state.selectedYear = year;
+      yearButtons.forEach((button) => {
+        button.classList.toggle("active", button.dataset.year === year);
+      });
+
+      const config = yearModes[year];
+      focusTitle.textContent = config.title;
+      focusCopy.textContent = config.copy;
+      focusPoints.innerHTML = config.points.map((point) => "<li>" + point + "</li>").join("");
+
+      stepCards.forEach((card) => {
+        const step = card.dataset.step;
+        const priority = config.steps[step];
+        const priorityPill = card.querySelector(".priority-pill");
+        const yearNote = card.querySelector(".year-note");
+
+        card.dataset.priority = priority.level;
+        priorityPill.textContent = priority.level.charAt(0).toUpperCase() + priority.level.slice(1) + " focus";
+        priorityPill.className = "priority-pill " + priority.level;
+        yearNote.textContent = priority.note;
+      });
+
+      saveState();
+    }
+
+    function toggleStep(card, forceOpen) {
+      const shouldOpen = typeof forceOpen === "boolean" ? forceOpen : !card.classList.contains("open");
+      const toggle = card.querySelector(".step-toggle");
+      card.classList.toggle("open", shouldOpen);
+      toggle.setAttribute("aria-expanded", shouldOpen ? "true" : "false");
+    }
+
+    function openAndScrollToStep(stepId) {
+      const target = document.getElementById(stepId);
+      if (!target) return;
+      toggleStep(target, true);
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    yearButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        renderYearMode(button.dataset.year);
+      });
+    });
+
+    stepCards.forEach((card) => {
+      const toggle = card.querySelector(".step-toggle");
+      const checkbox = card.querySelector(".step-done");
+
+      toggle.addEventListener("click", () => {
+        toggleStep(card);
+      });
+
+      checkbox.addEventListener("change", () => {
+        const step = card.dataset.step;
+        if (checkbox.checked) {
+          if (!state.doneSteps.includes(step)) state.doneSteps.push(step);
+        } else {
+          state.doneSteps = state.doneSteps.filter((item) => item !== step);
+        }
+        state.doneSteps.sort((a, b) => Number(a) - Number(b));
+        saveState();
+        applyDoneState();
+      });
+    });
+
+    stepJump.addEventListener("change", (event) => {
+      if (event.target.value) {
+        openAndScrollToStep(event.target.value);
+      }
+    });
+
+    if (hamburger && navLinks) {
+      hamburger.addEventListener("click", () => {
+        navLinks.classList.toggle("open");
+      });
+
+      navLinks.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => navLinks.classList.remove("open"));
+      });
+    }
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".reveal").forEach((element) => {
+      if (!element.classList.contains("visible")) {
+        revealObserver.observe(element);
+      }
+    });
+
+    window.addEventListener("scroll", () => {
+      const nav = document.querySelector(".nav");
+      nav.style.background = window.scrollY > 40 ? "rgba(8, 13, 26, 0.96)" : "rgba(8, 13, 26, 0.84)";
+    });
+
+    renderYearMode(state.selectedYear);
+    applyDoneState();
+
+    const firstPending = stepCards.find((card) => !state.doneSteps.includes(card.dataset.step));
+    if (firstPending) {
+      toggleStep(firstPending, true);
+    }
+  </script>
+</body>
+</html>
+
+
+
+
+

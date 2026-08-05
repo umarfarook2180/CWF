@@ -1,0 +1,1828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Company-wise OA Prep — CodeWithFaizan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #080D1A;
+      --bg-2: #0D1526;
+      --bg-card: #111827;
+      --border: rgba(59, 130, 246, 0.15);
+      --blue: #3B82F6;
+      --green: #22C55E;
+      --white: #F8FAFC;
+      --muted: #94A3B8;
+      --shadow: 0 24px 70px rgba(8, 13, 26, 0.46);
+      --radius: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Inter", sans-serif;
+      color: var(--white);
+      background:
+        radial-gradient(circle at top left, rgba(59, 130, 246, 0.18), transparent 32%),
+        radial-gradient(circle at top right, rgba(34, 197, 94, 0.08), transparent 20%),
+        linear-gradient(180deg, #091122 0%, var(--bg) 38%, #060A14 100%);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .nav-inner,
+    .hero,
+    .section,
+    .footer {
+      width: min(1200px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(16px);
+      background: rgba(8, 13, 26, 0.78);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      position: relative;
+    }
+
+    .logo,
+    h1,
+    h2,
+    h3,
+    h4 {
+      font-family: "Space Grotesk", sans-serif;
+    }
+
+    .logo {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .logo-bracket {
+      color: var(--blue);
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a[href="company-oa.html"] {
+      color: var(--white);
+    }
+
+    .nav-cta,
+    .btn-primary,
+    .chip.active,
+    .resource-link:hover {
+      background: linear-gradient(135deg, rgba(59, 130, 246, 1), rgba(29, 78, 216, 0.96));
+      color: var(--white) !important;
+      box-shadow: 0 12px 28px rgba(59, 130, 246, 0.22);
+    }
+
+    .nav-cta,
+    .btn {
+      padding: 11px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(59, 130, 246, 0.28);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-weight: 600;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn:hover,
+    .nav-cta:hover,
+    .resource-link:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary,
+    .chip,
+    .search-wrap,
+    .mini-card,
+    .season-card,
+    .section-card,
+    .resource-link,
+    .tip-card,
+    .empty-state {
+      border: 1px solid var(--border);
+      background: rgba(17, 24, 39, 0.72);
+    }
+
+    .hamburger {
+      display: none;
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(17, 24, 39, 0.8);
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .hamburger span {
+      width: 18px;
+      height: 2px;
+      border-radius: 999px;
+      background: var(--white);
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .hero {
+      padding: 72px 0 30px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(320px, 0.92fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .hero-copy,
+    .hero-panel,
+    .filters-card,
+    .toolbar,
+    .company-card,
+    .calendar-card,
+    .footer-card {
+      background: linear-gradient(180deg, rgba(17, 24, 39, 0.92), rgba(13, 21, 38, 0.92));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-copy,
+    .hero-panel,
+    .filters-card,
+    .toolbar,
+    .calendar-card,
+    .footer-card {
+      padding: 30px;
+    }
+
+    .mono,
+    .eyebrow,
+    .badge,
+    .micro {
+      font-family: "JetBrains Mono", monospace;
+    }
+
+    .badge {
+      width: fit-content;
+      padding: 10px 14px;
+      border-radius: 999px;
+      color: #BFDBFE;
+      font-size: 0.82rem;
+      margin-bottom: 18px;
+      border: 1px solid rgba(59, 130, 246, 0.22);
+      background: rgba(59, 130, 246, 0.1);
+    }
+
+    .eyebrow {
+      color: var(--green);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 0.78rem;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 4.3vw, 4.9rem);
+      line-height: 1.02;
+      letter-spacing: -0.05em;
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.03rem;
+      max-width: 62ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin: 28px 0 22px;
+    }
+
+    .hero-note {
+      color: #D7E3F8;
+      font-size: 0.95rem;
+    }
+
+    .hero-note strong {
+      color: var(--white);
+    }
+
+    .hero-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-panel::before {
+      content: "";
+      position: absolute;
+      inset: auto -70px -90px auto;
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.34), transparent 70%);
+      pointer-events: none;
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .panel-head strong {
+      font-size: 1.25rem;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #BBF7D0;
+      font-size: 0.84rem;
+      font-family: "JetBrains Mono", monospace;
+    }
+
+    .live-pill::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 6px rgba(34, 197, 94, 0.14);
+    }
+
+    .panel-grid,
+    .mini-grid,
+    .season-grid,
+    .company-grid,
+    .detail-grid,
+    .resource-grid,
+    .tips-grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .panel-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .mini-card {
+      padding: 18px;
+      border-radius: 18px;
+    }
+
+    .mini-card strong {
+      display: block;
+      font-size: 1.75rem;
+      margin-bottom: 6px;
+    }
+
+    .mini-card span {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .micro-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .micro-list li {
+      padding: 12px 14px;
+      border-radius: 16px;
+      border: 1px solid rgba(148, 163, 184, 0.12);
+      background: rgba(8, 13, 26, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: #D7E2F1;
+      font-size: 0.94rem;
+    }
+
+    .micro-list span {
+      color: var(--muted);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.8rem;
+    }
+
+    .section {
+      padding: 0 0 72px;
+    }
+
+    .section-card h2,
+    .calendar-card h2 {
+      font-size: clamp(1.65rem, 2.5vw, 2.4rem);
+      margin-bottom: 8px;
+    }
+
+    .section-card p,
+    .calendar-card p {
+      color: var(--muted);
+    }
+
+    .section-card {
+      padding: 28px;
+      margin-bottom: 18px;
+    }
+
+    .board-layout {
+      display: grid;
+      grid-template-columns: 300px minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .filters-card {
+      position: sticky;
+      top: 98px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .filters-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 6px;
+    }
+
+    .filters-card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .chip {
+      border-radius: 999px;
+      color: #D7E3F8;
+      padding: 10px 14px;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .chip:hover {
+      transform: translateY(-1px);
+      border-color: rgba(59, 130, 246, 0.3);
+    }
+
+    .tip-card {
+      border-radius: 18px;
+      padding: 16px;
+      color: #DCE8FF;
+      font-size: 0.92rem;
+    }
+
+    .tip-card strong {
+      color: var(--green);
+    }
+
+    .toolbar {
+      display: grid;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .toolbar-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .toolbar-top h2 {
+      font-size: clamp(1.6rem, 2vw, 2rem);
+      margin-bottom: 5px;
+    }
+
+    .toolbar-top p {
+      color: var(--muted);
+      max-width: 62ch;
+      font-size: 0.95rem;
+    }
+
+    .toolbar-stat {
+      text-align: right;
+    }
+
+    .toolbar-stat strong {
+      display: block;
+      font-size: 2rem;
+      line-height: 1;
+    }
+
+    .toolbar-stat span {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .search-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-radius: 18px;
+      padding: 14px 16px;
+    }
+
+    .search-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      color: #BFDBFE;
+      border: 1px solid var(--border);
+      background: rgba(8, 13, 26, 0.84);
+    }
+
+    .search-input {
+      width: 100%;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--white);
+      font-size: 0.98rem;
+    }
+
+    .search-input::placeholder {
+      color: #7F91AB;
+    }
+
+    .active-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      min-height: 12px;
+    }
+
+    .filter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border-radius: 999px;
+      padding: 7px 11px;
+      font-size: 0.8rem;
+      color: #D7E3F8;
+      border: 1px solid var(--border);
+      background: rgba(17, 24, 39, 0.76);
+    }
+
+    .company-grid {
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    }
+
+    .company-card {
+      overflow: hidden;
+      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .company-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(59, 130, 246, 0.28);
+      box-shadow: 0 28px 70px rgba(8, 13, 26, 0.56);
+    }
+
+    .company-card.expanded {
+      border-color: rgba(59, 130, 246, 0.34);
+    }
+
+    .company-toggle {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: inherit;
+      text-align: left;
+      cursor: pointer;
+      padding: 24px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .company-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .company-wrap {
+      display: flex;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .company-mark {
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--white);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      flex-shrink: 0;
+    }
+
+    .company-meta h3 {
+      font-size: 1.2rem;
+      margin-bottom: 4px;
+    }
+
+    .company-meta p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .category-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      border-radius: 999px;
+      padding: 7px 10px;
+      font-size: 0.78rem;
+      color: #BFDBFE;
+      border: 1px solid rgba(59, 130, 246, 0.22);
+      background: rgba(59, 130, 246, 0.12);
+    }
+
+    .summary-text {
+      color: #D9E4F5;
+      font-size: 0.95rem;
+    }
+
+    .quick-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .metric-box {
+      padding: 12px;
+      border-radius: 16px;
+      background: rgba(8, 13, 26, 0.58);
+      border: 1px solid rgba(148, 163, 184, 0.08);
+    }
+
+    .metric-box span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 4px;
+      font-family: "JetBrains Mono", monospace;
+    }
+
+    .metric-box strong {
+      font-size: 0.92rem;
+      color: #E8F0FD;
+    }
+
+    .difficulty {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .difficulty-bars {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .difficulty-bar {
+      width: 22px;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.18);
+      overflow: hidden;
+    }
+
+    .difficulty-bar.active {
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.9), rgba(59, 130, 246, 0.96));
+    }
+
+    .difficulty-label {
+      color: #DCE8FF;
+      font-size: 0.9rem;
+    }
+
+    .focus-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .focus-tag {
+      border-radius: 999px;
+      padding: 7px 11px;
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      background: rgba(8, 13, 26, 0.66);
+      color: #D7E3F8;
+      font-size: 0.8rem;
+    }
+
+    .expand-indicator {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding-top: 2px;
+    }
+
+    .caret {
+      transition: transform 0.2s ease;
+    }
+
+    .company-card.expanded .caret {
+      transform: rotate(180deg);
+    }
+
+    .company-details {
+      padding: 0 24px 24px;
+      border-top: 1px solid rgba(59, 130, 246, 0.12);
+      display: none;
+    }
+
+    .company-card.expanded .company-details {
+      display: block;
+    }
+
+    .detail-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin-top: 20px;
+    }
+
+    .detail-block {
+      display: grid;
+      gap: 12px;
+    }
+
+    .detail-block h4 {
+      font-size: 1rem;
+    }
+
+    .detail-block p,
+    .detail-block li {
+      color: #D7E3F8;
+      font-size: 0.93rem;
+    }
+
+    .pattern-grid {
+      display: grid;
+      gap: 10px;
+    }
+
+    .pattern-item {
+      padding: 14px;
+      border-radius: 16px;
+      border: 1px solid rgba(148, 163, 184, 0.12);
+      background: rgba(8, 13, 26, 0.52);
+    }
+
+    .pattern-item strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--white);
+      font-size: 0.95rem;
+    }
+
+    .pattern-item .meta {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+      color: #BFDBFE;
+      font-size: 0.78rem;
+      font-family: "JetBrains Mono", monospace;
+    }
+
+    .detail-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .detail-list li {
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .detail-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 10px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 6px rgba(34, 197, 94, 0.08);
+    }
+
+    .detail-list.pyq li::before {
+      background: var(--blue);
+      box-shadow: 0 0 0 6px rgba(59, 130, 246, 0.08);
+    }
+
+    .resource-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .resource-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      color: #D7E3F8;
+      font-size: 0.88rem;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .resource-link:hover {
+      border-color: rgba(59, 130, 246, 0.34);
+    }
+
+    .tips-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .tip-bubble {
+      padding: 14px;
+      border-radius: 16px;
+      border: 1px solid rgba(34, 197, 94, 0.16);
+      background: rgba(34, 197, 94, 0.07);
+      color: #DDFCE7;
+      font-size: 0.9rem;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 24px;
+      border-radius: var(--radius);
+      display: none;
+    }
+
+    .empty-state.show {
+      display: block;
+    }
+
+    .empty-state h3 {
+      font-size: 1.4rem;
+      margin-bottom: 8px;
+    }
+
+    .empty-state p {
+      color: var(--muted);
+      max-width: 48ch;
+      margin: 0 auto;
+    }
+
+    .calendar-card {
+      display: grid;
+      gap: 24px;
+    }
+
+    .season-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .season-card {
+      padding: 20px;
+      border-radius: 20px;
+      min-height: 100%;
+    }
+
+    .season-card .month {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #BFDBFE;
+      font-size: 0.82rem;
+      margin-bottom: 12px;
+    }
+
+    .season-card h3 {
+      font-size: 1.12rem;
+      margin-bottom: 8px;
+    }
+
+    .season-card p {
+      font-size: 0.93rem;
+      margin-bottom: 14px;
+    }
+
+    .season-card ul {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      color: #D7E3F8;
+      font-size: 0.88rem;
+    }
+
+    .season-card li::before {
+      content: "→ ";
+      color: var(--green);
+    }
+
+    .footer {
+      padding-bottom: 42px;
+    }
+
+    .footer-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .footer-brand {
+      display: grid;
+      gap: 8px;
+    }
+
+    .footer-brand p,
+    .footer-note {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 1080px) {
+      .hero,
+      .board-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .filters-card {
+        position: static;
+      }
+    }
+
+    @media (max-width: 920px) {
+      .detail-grid,
+      .resource-grid,
+      .tips-grid,
+      .season-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .hamburger {
+        display: inline-flex;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: calc(100% + 10px);
+        left: 16px;
+        right: 16px;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 16px;
+        border-radius: 18px;
+        background: rgba(13, 21, 38, 0.96);
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links li {
+        width: 100%;
+      }
+
+      .nav-links a {
+        display: block;
+        width: 100%;
+        padding: 10px 6px;
+      }
+
+      .toolbar-top,
+      .footer-card {
+        grid-template-columns: 1fr;
+      }
+
+      .toolbar-stat {
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero {
+        padding-top: 48px;
+      }
+
+      .hero-copy,
+      .hero-panel,
+      .filters-card,
+      .toolbar,
+      .calendar-card,
+      .footer-card,
+      .section-card {
+        padding: 22px;
+      }
+
+      .company-toggle,
+      .company-details {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      .company-details {
+        padding-bottom: 20px;
+      }
+
+      .panel-grid,
+      .quick-metrics {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="logo"><span class="logo-bracket">&lt;</span>CWF<span class="logo-bracket">/&gt;</span></a>
+      <ul class="nav-links">
+        <li><a href="dsa-tracker.html">DSA Tracker</a></li>
+        <li><a href="jobs.html">Jobs</a></li>
+        <li><a href="cs-notes.html">CS Notes</a></li>
+        <li><a href="company-oa.html">OA Prep</a></li>
+        <li><a href="roadmap.html">Roadmap</a></li>
+        <li><a href="ai-tools.html">AI Tools</a></li>
+        <li><a href="https://t.me/codewithfaizan1" target="_blank" class="nav-cta">Join Free</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-copy">
+      <div class="badge">2026 OA Season Playbook</div>
+      <div class="eyebrow">Service-based • Product-based • Startup</div>
+      <h1>Company-wise OA Prep</h1>
+      <p>
+        From TCS to Google — find round patterns, topics, PYQ summaries, difficulty ratings, and prep strategies all in one place.
+        What matters most: the right prep approach for the right company.
+      </p>
+      <div class="hero-actions">
+        <a href="#oa-board" class="btn btn-primary">Start Company Prep</a>
+        <a href="#oa-calendar" class="btn btn-secondary">Check OA Calendar</a>
+      </div>
+      <div class="hero-note">
+        <strong>Note:</strong> Data here is based on common 2024–26 campus and off-campus patterns.
+        Exact question counts and cutoffs may vary slightly depending on the company and college.
+      </div>
+    </div>
+
+    <div class="hero-panel">
+      <div class="panel-head">
+        <div>
+          <div class="eyebrow" style="margin-bottom: 6px;">Board Snapshot</div>
+          <strong>Today's smart prep mix</strong>
+        </div>
+        <div class="live-pill">Updated structure</div>
+      </div>
+
+      <div class="panel-grid">
+        <div class="mini-card">
+          <strong id="heroCompanyCount">10</strong>
+          <span>companies covered</span>
+        </div>
+        <div class="mini-card">
+          <strong id="heroCategoryCount">3</strong>
+          <span>prep buckets</span>
+        </div>
+        <div class="mini-card">
+          <strong>Jul–Dec</strong>
+          <span>peak OA season</span>
+        </div>
+        <div class="mini-card">
+          <strong>Direct</strong>
+          <span>actionable notes</span>
+        </div>
+      </div>
+
+      <ul class="micro-list">
+        <li><span>Best for</span>Mass hiring drives like TCS / Wipro / Infosys</li>
+        <li><span>Best for</span>Product coding OAs like Amazon / Microsoft / Google</li>
+        <li><span>Best for</span>Startup style machine coding like Flipkart / Razorpay</li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="section" id="oa-board">
+    <div class="section-card">
+      <div class="eyebrow">Company Cards</div>
+      <h2>Choose the company, then attack the exact pattern</h2>
+      <p>
+        Find a company using search, set your prep lane with the filter, and open a card for the full prep guide.
+        Service drives are a game of aptitude speed; product/startup roles are a game of coding depth.
+      </p>
+    </div>
+
+    <div class="board-layout">
+      <aside class="filters-card">
+        <div>
+          <div class="eyebrow">Quick Filters</div>
+          <h3>Select a prep lane</h3>
+          <p>Shortlist based on the category you are targeting.</p>
+        </div>
+
+        <div class="chips" id="filterChips">
+          <button class="chip active" data-filter="all" type="button">All Companies</button>
+          <button class="chip" data-filter="service" type="button">Service-based</button>
+          <button class="chip" data-filter="product" type="button">Product-based</button>
+          <button class="chip" data-filter="startup" type="button">Startup</button>
+        </div>
+
+        <div class="tip-card">
+          <strong>Pro tip:</strong> If placement season is starting, get TCS / Infosys / Accenture lanes ready first.
+          Run a daily DSA streak for Amazon / Microsoft on the side.
+        </div>
+
+        <div class="tip-card">
+          <strong>2-week hack:</strong> For service drives, spend 60% of your time on aptitude and verbal.
+          For product/startup roles, spend 70% on coding, dry runs, and complexity.
+        </div>
+      </aside>
+
+      <div>
+        <div class="toolbar">
+          <div class="toolbar-top">
+            <div>
+              <div class="eyebrow">Search + Expand</div>
+              <h2>OA Company Grid</h2>
+              <p>
+                Each card has a pattern breakdown, focus topics, a sample PYQ summary, prep tips, and links.
+                Click any card to open the detail.
+              </p>
+            </div>
+            <div class="toolbar-stat">
+              <strong id="resultCount">10</strong>
+              <span>companies visible</span>
+            </div>
+          </div>
+
+          <label class="search-wrap" for="searchInput">
+            <span class="search-icon">⌕</span>
+            <input id="searchInput" class="search-input" type="search" placeholder="Search by company name... ex: Amazon, TCS, Google" />
+          </label>
+
+          <div class="active-filters" id="activeFilters"></div>
+        </div>
+
+        <div class="company-grid" id="companyGrid"></div>
+
+        <div class="empty-state" id="emptyState">
+          <h3>No companies matched</h3>
+          <p>Try clearing the search or changing the filter. You can also use short names like TCS, Wipro, or Google.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="oa-calendar">
+    <div class="calendar-card">
+      <div>
+        <div class="eyebrow">OA Calendar</div>
+        <h2>Upcoming OA seasons: July to December</h2>
+        <p>
+          Understand the rhythm of the placement wave. Below is a quick roadmap for which types of companies are most active each month and what you should focus on.
+        </p>
+      </div>
+
+      <div class="season-grid">
+        <article class="season-card">
+          <div class="month mono">07 • July</div>
+          <h3>Warm-up + early shortlist wave</h3>
+          <p>Resume shortlists and intern/new-grad coding screens start picking up.</p>
+          <ul>
+            <li>Revise coding problem sets for Amazon, Microsoft, and Google</li>
+            <li>Speed up arrays, strings, hashing, and binary search</li>
+            <li>Start mock OAs with a timer</li>
+          </ul>
+        </article>
+
+        <article class="season-card">
+          <div class="month mono">08 • August</div>
+          <h3>Mass hiring season picks up</h3>
+          <p>This is the heavy activity zone for companies like TCS, Wipro, Infosys, and Cognizant.</p>
+          <ul>
+            <li>Daily aptitude and verbal practice is mandatory</li>
+            <li>Have email writing and essay format ready</li>
+            <li>Understand 2 easy-medium coding patterns rather than memorizing them</li>
+          </ul>
+        </article>
+
+        <article class="season-card">
+          <div class="month mono">09 • September</div>
+          <h3>Campus OA peak month</h3>
+          <p>Accenture, GenC Next, InfyTQ, plus product intern waves overlap here.</p>
+          <ul>
+            <li>A morning aptitude + evening DSA split works well</li>
+            <li>Revise SQL, OOP, and DBMS short notes</li>
+            <li>Bring discipline to sectional timing</li>
+          </ul>
+        </article>
+
+        <article class="season-card">
+          <div class="month mono">10 • October</div>
+          <h3>Mixed season: service + product</h3>
+          <p>Service drives continue and some strong product OAs arrive too.</p>
+          <ul>
+            <li>Polish sliding window, trees, graphs, and heaps</li>
+            <li>Add the Amazon LP and Microsoft clean-coding mindset</li>
+            <li>Do a full mock assessment on the weekend</li>
+          </ul>
+        </article>
+
+        <article class="season-card">
+          <div class="month mono">11 • November</div>
+          <h3>Selective hiring + startup spikes</h3>
+          <p>Roles at Flipkart, PhonePe, and Razorpay see higher machine coding and LLD expectations.</p>
+          <ul>
+            <li>Practice OOP design and class modeling</li>
+            <li>Look at machine coding prompts like payment, cart, and inventory systems</li>
+            <li>Revise SQL joins, indexing, and idempotency basics</li>
+          </ul>
+        </article>
+
+        <article class="season-card">
+          <div class="month mono">12 • December</div>
+          <h3>Retests + late off-campus pushes</h3>
+          <p>Fewer roles arrive at year-end, but a prepared candidate still has an edge.</p>
+          <ul>
+            <li>Run a revision sprint for weak areas</li>
+            <li>Solve at least one OA block daily to avoid a cold start</li>
+            <li>Polish your resume, GitHub, and projects and keep them ready</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-card">
+      <div class="footer-brand">
+        <a href="index.html" class="logo"><span class="logo-bracket">&lt;</span>CWF<span class="logo-bracket">/&gt;</span></a>
+        <p>Company-wise prep, real patterns, and direct actionable guidance — all in one place.</p>
+      </div>
+      <div class="footer-note">© 2026 CodeWithFaizan • Crack the OA before the interview starts.</div>
+    </div>
+  </footer>
+
+  <script>
+    const companies = [
+      {
+        id: "tcs",
+        name: "TCS",
+        type: "service",
+        typeLabel: "Service-based",
+        initial: "T",
+        mark: "linear-gradient(135deg, #2563EB, #38BDF8)",
+        summary: "In the TCS NQT, aptitude speed, email structure, and clean safe coding matter most.",
+        quickPattern: "66 MCQ + 2 coding + email",
+        quickTime: "150 mins",
+        quickMarks: "≈111",
+        difficulty: 2,
+        difficultyLabel: "Easy–Moderate",
+        focus: ["Percentages", "Time & Work", "Email Writing", "Strings/Arrays"],
+        breakdown: [
+          { section: "Foundation aptitude + verbal + reasoning", time: "95 min", marks: "66", notes: "Core NQT track; both speed and accuracy are needed." },
+          { section: "Advanced quantitative", time: "25 min", marks: "15", notes: "Ratios, profit-loss, number system, and DI problems repeat." },
+          { section: "Coding", time: "45 min", marks: "20", notes: "Usually 2 easy-medium questions; brute force with a dry run is often enough." },
+          { section: "Email writing", time: "10 min", marks: "10", notes: "Professional tone, subject line, and a clear ask/closure are mandatory." }
+        ],
+        pyq: [
+          "Write a crisp professional email to a manager about a production issue delay — intro, issue, next step, thanks format works best.",
+          "Aptitude includes repeated combos of percentages, averages, time-speed-distance, and number series.",
+          "Past coding samples include longest unique substring, prime range count, and matrix border traversal type questions."
+        ],
+        tips: [
+          "Smart strategy for TCS: sweep through easy aptitude first, then come back to doubtful ones.",
+          "Memorize the email template: subject → greeting → issue → action/request → sign-off.",
+          "In coding, write an accepted brute force before attempting fancy optimization; getting a working submission matters more."
+        ],
+        resources: [
+          { label: "TCS iON NQT", url: "https://learning.tcsionhub.in/hub/national-qualifier-test/" },
+          { label: "IndiaBix Aptitude", url: "https://www.indiabix.com/aptitude/questions-and-answers/" },
+          { label: "HackerRank Problem Solving", url: "https://www.hackerrank.com/domains/problem-solving" }
+        ]
+      },
+      {
+        id: "wipro",
+        name: "Wipro",
+        type: "service",
+        typeLabel: "Service-based",
+        initial: "W",
+        mark: "linear-gradient(135deg, #7C3AED, #EC4899)",
+        summary: "The Wipro NLTH/Elite/Turbo exams have an aptitude and written communication base; the Turbo track adds technical depth.",
+        quickPattern: "48 MCQ + essay + 2 coding",
+        quickTime: "128–150 mins",
+        quickMarks: "≈78–98",
+        difficulty: 2,
+        difficultyLabel: "Easy–Moderate",
+        focus: ["Logical Reasoning", "Essay", "Arrays", "OOP/DBMS for Turbo"],
+        breakdown: [
+          { section: "NLTH / Elite aptitude mix", time: "48 min", marks: "48", notes: "A balanced paper covering verbal, logical, and quant." },
+          { section: "Written communication", time: "20 min", marks: "10", notes: "A short essay or opinion-based paragraph is expected." },
+          { section: "Coding", time: "60 min", marks: "20", notes: "2 questions; one straightforward, one slightly tricky." },
+          { section: "Turbo technical add-on", time: "20–30 min", marks: "20", notes: "Extra focus on OOP, DBMS, OS, SQL, and debugging." }
+        ],
+        pyq: [
+          "Essay topics like 'Will AI replace jobs?' or 'Is hybrid work more productive?' require a clean 200–250 word structure.",
+          "Coding has included rotate array, second largest, bracket validation, and string compression type questions.",
+          "Reasoning section frequently features syllogism, coding-decoding, seating arrangement, and blood relation questions."
+        ],
+        tips: [
+          "For Wipro Elite/NLTH, don't panic in any section — maintain a steady pace and give the essay a 5-minute proofread.",
+          "If targeting Turbo, do a rapid revision of OOP and SQL alongside coding prep.",
+          "If a question feels wordy, options elimination saves a lot of time."
+        ],
+        resources: [
+          { label: "Wipro Process Overview", url: "https://www.geeksforgeeks.org/wipro-recruitment-process/" },
+          { label: "IndiaBix Logical Reasoning", url: "https://www.indiabix.com/logical-reasoning/questions-and-answers/" },
+          { label: "HackerRank Algorithms", url: "https://www.hackerrank.com/domains/algorithms" }
+        ]
+      },
+      {
+        id: "infosys",
+        name: "Infosys",
+        type: "service",
+        typeLabel: "Service-based",
+        initial: "I",
+        mark: "linear-gradient(135deg, #0EA5E9, #1D4ED8)",
+        summary: "Infosys has two clear tracks: the InfyTQ foundation-style and the Specialist Programmer's heavier coding route.",
+        quickPattern: "InfyTQ + SP track",
+        quickTime: "100–180 mins",
+        quickMarks: "100",
+        difficulty: 3,
+        difficultyLabel: "Moderate",
+        focus: ["Pseudo Code", "Quant", "DBMS/OOP", "Medium DSA"],
+        breakdown: [
+          { section: "InfyTQ quant + reasoning", time: "35 min", marks: "40", notes: "A mix of speed maths and pattern-based reasoning." },
+          { section: "InfyTQ verbal + tech MCQ", time: "45 min", marks: "40", notes: "Grammar, pseudo code, DBMS, OOP, and basic output questions." },
+          { section: "InfyTQ coding", time: "45 min", marks: "20", notes: "2 coding tasks; logic clarity is what clears the cutoff." },
+          { section: "Specialist Programmer coding", time: "180 min", marks: "100", notes: "3 medium-hard DSA problems; a serious coding track." }
+        ],
+        pyq: [
+          "Pseudo code output, recursion tracing, and loop dry-run questions are very common.",
+          "The SP track can include min swaps to sort, shortest path, k-th best value, or interval-based medium-hard questions.",
+          "The InfyTQ track often combines SQL basics, OOP concepts, and simple coding."
+        ],
+        tips: [
+          "Don't underestimate pseudo-code; in Infosys it often becomes the quick elimination section.",
+          "For Specialist Programmer, work on both LeetCode medium-hard problems and explaining complexity.",
+          "Going in with a formula sheet and grammar basics revised picks up easy low-hanging marks."
+        ],
+        resources: [
+          { label: "Infosys Springboard", url: "https://infyspringboard.onwingspan.com/web/en/home" },
+          { label: "Infosys Process Guide", url: "https://www.geeksforgeeks.org/infosys-recruitment-process/" },
+          { label: "Codeforces EDU", url: "https://codeforces.com/edu/courses" }
+        ]
+      },
+      {
+        id: "cognizant",
+        name: "Cognizant",
+        type: "service",
+        typeLabel: "Service-based",
+        initial: "C",
+        mark: "linear-gradient(135deg, #14B8A6, #22C55E)",
+        summary: "The Cognizant base lane is relatively crackable, but GenC Next and Elevate make coding and technical MCQ harder.",
+        quickPattern: "60 MCQ + 2 coding",
+        quickTime: "120–150 mins",
+        quickMarks: "≈90",
+        difficulty: 3,
+        difficultyLabel: "Moderate",
+        focus: ["Quant", "SQL", "OOP", "Strings/Intervals"],
+        breakdown: [
+          { section: "GenC aptitude + reasoning + verbal", time: "60 min", marks: "60", notes: "Core elimination round; basics must be strong." },
+          { section: "Coding", time: "45 min", marks: "20", notes: "2 questions; arrays, strings, maps, and sorting are common." },
+          { section: "Communication / English", time: "15 min", marks: "10", notes: "Reading, sentence flow, or communication assessment." },
+          { section: "GenC Next / Elevate technical", time: "30 min", marks: "20", notes: "SQL, OOP, DBMS, cloud basics, and a harder coding tilt." }
+        ],
+        pyq: [
+          "Aptitude section frequently includes percentages, profit-loss, SI/CI, and basic DI sets.",
+          "SQL samples: second highest salary, join-based reports, and group-by aggregation style queries.",
+          "Coding has included merge intervals, substring frequency, palindrome transform, and map-based questions."
+        ],
+        tips: [
+          "Ignoring SQL for GenC Next/Elevate is a direct risk — that's where the edge comes from.",
+          "In the core GenC track, pick up easy aptitude and English marks fast, then shift to coding.",
+          "Don't submit code without a dry run; small edge conditions fail on hidden test cases."
+        ],
+        resources: [
+          { label: "Cognizant Process Guide", url: "https://www.geeksforgeeks.org/cognizant-recruitment-process/" },
+          { label: "SQLBolt Practice", url: "https://sqlbolt.com/" },
+          { label: "IndiaBix Verbal Ability", url: "https://www.indiabix.com/verbal-ability/questions-and-answers/" }
+        ]
+      },
+      {
+        id: "accenture",
+        name: "Accenture",
+        type: "service",
+        typeLabel: "Service-based",
+        initial: "A",
+        mark: "linear-gradient(135deg, #8B5CF6, #3B82F6)",
+        summary: "Accenture has a layered flow of cognitive, technical, coding, and communication sections, so balanced prep is best.",
+        quickPattern: "90 MCQ + 2 coding + comm",
+        quickTime: "135–160 mins",
+        quickMarks: "≈110",
+        difficulty: 3,
+        difficultyLabel: "Moderate",
+        focus: ["Abstract Reasoning", "Grammar", "Technical MCQ", "Basic Coding"],
+        breakdown: [
+          { section: "Cognitive assessment", time: "50 min", marks: "50", notes: "English, critical reasoning, abstract reasoning, and numerical ability." },
+          { section: "Technical assessment", time: "40 min", marks: "40", notes: "OOP, DBMS, OS, CN, pseudo/output based questions." },
+          { section: "Coding", time: "45 min", marks: "20", notes: "2 questions; generally easy-medium DSA." },
+          { section: "Communication assessment", time: "20–25 min", marks: "Qualifying", notes: "Read aloud, repeat, jumbled speech, and listening type tasks." }
+        ],
+        pyq: [
+          "The cognitive section has a heavy mix of reading comprehension, sentence correction, and abstract pattern questions.",
+          "Technical section regularly includes OOP pillars, SQL joins, normalization, and output-based MCQs.",
+          "Coding samples: pair sum, longest common prefix, matrix traversal, and string cleanup tasks."
+        ],
+        tips: [
+          "If you get stuck on abstract reasoning in Accenture, the whole paper suffers — set a time cap.",
+          "For the communication round, you don't need an accent; clear and calm speech is enough.",
+          "Build short notes for technical MCQs — they are very helpful for last-day revision."
+        ],
+        resources: [
+          { label: "Accenture Process Guide", url: "https://www.geeksforgeeks.org/accenture-recruitment-process/" },
+          { label: "IndiaBix Non-Verbal", url: "https://www.indiabix.com/non-verbal-reasoning/questions-and-answers/" },
+          { label: "HackerRank Interview Kit", url: "https://www.hackerrank.com/interview/interview-preparation-kit" }
+        ]
+      },
+      {
+        id: "amazon",
+        name: "Amazon",
+        type: "product",
+        typeLabel: "Product-based",
+        initial: "Am",
+        mark: "linear-gradient(135deg, #F59E0B, #F97316)",
+        summary: "In the Amazon OA, coding and work simulation and Leadership Principles alignment are equally important.",
+        quickPattern: "2 coding + work sim + LP",
+        quickTime: "100–110 mins",
+        quickMarks: "100 + behavioral",
+        difficulty: 4,
+        difficultyLabel: "Hard",
+        focus: ["Arrays/Graphs", "Heaps", "Leadership Principles", "Edge Cases"],
+        breakdown: [
+          { section: "Coding round", time: "70 min", marks: "100", notes: "2 DSA questions; hidden tests are quite strict." },
+          { section: "Work simulation", time: "20 min", marks: "Qualifying", notes: "Scenario-based decision making with a customer obsession flavor." },
+          { section: "Work styles", time: "15 min", marks: "Qualifying", notes: "A behavioral alignment test centered on Leadership Principles." },
+          { section: "Post-OA LP screen", time: "Round dependent", marks: "High weight", notes: "Have stories ready for Ownership, Bias for Action, and Disagree and Commit." }
+        ],
+        pyq: [
+          "Coding: top K frequent elements, grid BFS, min window, interval merge, and nearest value type medium questions are common.",
+          "Work simulation can include teammate delay, customer escalation, launch risk, and metrics trade-off scenarios.",
+          "LP follow-ups ask for STAR-format stories: how you resolved a conflict, and when you took ownership."
+        ],
+        tips: [
+          "Run LP prep in parallel with Amazon OA coding prep; coding alone is not enough.",
+          "Keep edge cases and helper functions clean when coding, because hidden tests can be brutal.",
+          "If one of the 2 questions feels very hard, solve the other perfectly to build full confidence."
+        ],
+        resources: [
+          { label: "Amazon University Roles", url: "https://www.amazon.jobs/content/en/career-programs/university" },
+          { label: "Leadership Principles", url: "https://www.amazon.jobs/content/en/our-workplace/leadership-principles" },
+          { label: "NeetCode Roadmap", url: "https://neetcode.io/roadmap" }
+        ]
+      },
+      {
+        id: "microsoft",
+        name: "Microsoft",
+        type: "product",
+        typeLabel: "Product-based",
+        initial: "M",
+        mark: "linear-gradient(135deg, #2563EB, #06B6D4)",
+        summary: "The Microsoft OA is mostly Codility/HackerRank style — clean coding, data structure choice, and hidden tests are all evaluated.",
+        quickPattern: "2–3 coding + debug add-on",
+        quickTime: "90–110 mins",
+        quickMarks: "100–120",
+        difficulty: 4,
+        difficultyLabel: "Hard",
+        focus: ["Trees", "Graphs", "Hashing", "Complexity Thinking"],
+        breakdown: [
+          { section: "Core coding OA", time: "90 min", marks: "100", notes: "Usually 2 medium-hard problems; sometimes 3 shorter tasks." },
+          { section: "Debug / CS fundamentals add-on", time: "20–25 min", marks: "20", notes: "Some campus drives include MCQs or debug snippets." },
+          { section: "Language efficiency", time: "Throughout", marks: "Indirect", notes: "Time complexity and memory choice are evaluated." },
+          { section: "Resume-linked follow-up", time: "After shortlist", marks: "High weight", notes: "After the OA, you may need to explain implementation decisions." }
+        ],
+        pyq: [
+          "Merge k sorted lists, longest consecutive sequence, binary tree view, and graph traversal type questions have been seen repeatedly.",
+          "Debug add-ons can include pointer/reference output, DB normalization, scheduling, or recursion tracing.",
+          "Codility hidden cases often immediately expose O(n\u00b2) solutions."
+        ],
+        tips: [
+          "For Microsoft, write readable code — good variable names and function structure also send a strong signal.",
+          "Revise trees, graphs, and hash maps daily; they are the most frequent cluster.",
+          "Before submitting, make sure you can explain the complexity of your solution in one line — have that level of confidence."
+        ],
+        resources: [
+          { label: "Microsoft Students Careers", url: "https://careers.microsoft.com/v2/global/en/students.html" },
+          { label: "Codility Candidate Help", url: "https://support.codility.com/hc/en-us/categories/360000012300-For-Candidates" },
+          { label: "NeetCode Roadmap", url: "https://neetcode.io/roadmap" }
+        ]
+      },
+      {
+        id: "google",
+        name: "Google",
+        type: "product",
+        typeLabel: "Product-based",
+        initial: "G",
+        mark: "linear-gradient(135deg, #22C55E, #3B82F6)",
+        summary: "Google OAs are short but quite hard — optimal thinking and bug-free implementation are a must.",
+        quickPattern: "2 coding questions",
+        quickTime: "90 mins",
+        quickMarks: "100",
+        difficulty: 5,
+        difficultyLabel: "Very Hard",
+        focus: ["Optimal DSA", "Graphs/DP", "Edge Testing", "Clean Logic"],
+        breakdown: [
+          { section: "Primary coding OA", time: "90 min", marks: "100", notes: "Usually 2 high-quality questions with strong test coverage." },
+          { section: "Complexity expectation", time: "Throughout", marks: "Critical", notes: "Brute force is often not enough; optimized thinking is required." },
+          { section: "Follow-up snapshot / screen", time: "Role dependent", marks: "Qualifying", notes: "Some pipelines have an extra shortlist task or a recruiter screen." },
+          { section: "Code quality", time: "Throughout", marks: "Indirect", notes: "Corner cases and helper structure should be clean." }
+        ],
+        pyq: [
+          "String transform with constraints, graph connectivity, greedy + heaps, and DP memoization style questions are very common.",
+          "Just passing the sample cases is not enough; hidden edge cases are tested aggressively.",
+          "Many candidates solve the first problem and get only a partial score on the second — time management is crucial here."
+        ],
+        tips: [
+          "In Google OA, think about complexity for 2 minutes before writing brute force; optimal thinking is the differentiator here.",
+          "During dry runs, always test for empty input, duplicates, large bounds, and off-by-one cases.",
+          "Keep helper functions clean, because messy implementation instantly raises the chance of bugs."
+        ],
+        resources: [
+          { label: "Google Students", url: "https://buildyourfuture.withgoogle.com/" },
+          { label: "Google Tech Dev Guide", url: "https://techdevguide.withgoogle.com/" },
+          { label: "NeetCode Roadmap", url: "https://neetcode.io/roadmap" }
+        ]
+      },
+      {
+        id: "flipkart",
+        name: "Flipkart",
+        type: "product",
+        typeLabel: "Product-based",
+        initial: "F",
+        mark: "linear-gradient(135deg, #2563EB, #FACC15)",
+        summary: "Flipkart often includes machine coding or implementation-heavy tasks alongside DSA, especially for SDE-style roles.",
+        quickPattern: "2 coding + machine coding",
+        quickTime: "180–230 mins",
+        quickMarks: "120+",
+        difficulty: 4,
+        difficultyLabel: "Hard",
+        focus: ["Machine Coding", "OOP Design", "Heaps/Windows", "SQL/API basics"],
+        breakdown: [
+          { section: "DSA coding OA", time: "90 min", marks: "100", notes: "2 good-quality algorithmic questions; speed and correctness are needed." },
+          { section: "Tech / CS MCQ", time: "20 min", marks: "20", notes: "DBMS, OS, OOP, or SQL fundamentals may appear." },
+          { section: "Machine coding", time: "90–120 min", marks: "100", notes: "Modules like a cart, inventory, coupon, or order flow must be built." },
+          { section: "Design thinking", time: "Throughout", marks: "High signal", notes: "Code structure and extensibility send a strong signal." }
+        ],
+        pyq: [
+          "Machine coding sample: cart + inventory + coupon engine with extensible class design.",
+          "DSA: sliding window, heaps, top-k, merge intervals, and graph shortest path type questions may appear.",
+          "CS follow-ups have asked for a DB schema for an offer system or API design reasoning."
+        ],
+        tips: [
+          "In machine coding, build a running MVP first, then add extensibility and clean abstractions.",
+          "For Flipkart, OOP folder structure and naming conventions also create an impression, not just DSA.",
+          "Thinking about logs, validation, and edge cases while coding earns bonus points."
+        ],
+        resources: [
+          { label: "Flipkart Company Prep", url: "https://www.geeksforgeeks.org/interview-experiences/company-wise-interview-experiences/" },
+          { label: "Striver SDE Sheet", url: "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems/" },
+          { label: "SQLBolt Practice", url: "https://sqlbolt.com/" }
+        ]
+      },
+      {
+        id: "phonepe-razorpay",
+        name: "PhonePe / Razorpay",
+        type: "startup",
+        typeLabel: "Startup",
+        initial: "P/R",
+        mark: "linear-gradient(135deg, #8B5CF6, #06B6D4)",
+        summary: "Startup OAs have almost no aptitude; coding, SQL, systems thinking, and payment edge cases are the real game.",
+        quickPattern: "2–3 coding + SQL/LLD",
+        quickTime: "150–210 mins",
+        quickMarks: "140–160",
+        difficulty: 5,
+        difficultyLabel: "Very Hard",
+        focus: ["Payments Edge Cases", "LLD", "SQL", "Concurrency Thinking"],
+        breakdown: [
+          { section: "Core DSA coding", time: "90–120 min", marks: "100", notes: "2–3 medium-hard questions; fast and clean implementation is needed." },
+          { section: "SQL / data reasoning", time: "30–45 min", marks: "20–30", notes: "Payment tables, retries, joins, and reconciliation style cases." },
+          { section: "Machine coding / LLD", time: "60–90 min", marks: "40–60", notes: "You may need to build a wallet, ledger, split-bill, booking, or API-heavy service." },
+          { section: "Systems mindset", time: "Throughout", marks: "High signal", notes: "Idempotency, precision, race conditions, and failure handling are expected." }
+        ],
+        pyq: [
+          "Ledger balance or wallet transaction engines with add, debit, rollback, and reconciliation type prompts are very common.",
+          "SQL cases: failed payment retries, duplicate webhooks, merchant reports, and second-level aggregation type questions.",
+          "LLD/machine coding: UPI flow, Splitwise clone, rate limiter, booking service, or payout service design."
+        ],
+        tips: [
+          "Don't waste time on aptitude in startup OAs; coding, design, and SQL are the primary stack.",
+          "For money-related problems, think about integer precision, duplicate requests, and retries from the start.",
+          "If machine coding comes up, keep interfaces clear and make sure business rules are visible in the code."
+        ],
+        resources: [
+          { label: "PhonePe Experiences", url: "https://www.geeksforgeeks.org/interview-experiences/company-wise-interview-experiences/" },
+          { label: "Razorpay Experiences", url: "https://www.geeksforgeeks.org/interview-experiences/company-wise-interview-experiences/" },
+          { label: "System Design Primer", url: "https://github.com/donnemartin/system-design-primer" }
+        ]
+      }
+    ];
+
+    const state = {
+      filter: "all",
+      search: "",
+      open: new Set(["tcs"])
+    };
+
+    const companyGrid = document.getElementById("companyGrid");
+    const resultCount = document.getElementById("resultCount");
+    const searchInput = document.getElementById("searchInput");
+    const activeFilters = document.getElementById("activeFilters");
+    const emptyState = document.getElementById("emptyState");
+    const filterChips = Array.from(document.querySelectorAll("#filterChips .chip"));
+
+    document.getElementById("heroCompanyCount").textContent = String(companies.length);
+    document.getElementById("heroCategoryCount").textContent = String(new Set(companies.map(function (company) { return company.type; })).size);
+
+    function renderDifficulty(level, label) {
+      const bars = Array.from({ length: 5 }, function (_, index) {
+        return '<span class="difficulty-bar' + (index < level ? ' active' : '') + '"></span>';
+      }).join("");
+      return '<div class="difficulty"><div class="difficulty-bars" aria-label="Difficulty ' + label + '">' + bars + '</div><span class="difficulty-label">' + label + '</span></div>';
+    }
+
+    function getFilteredCompanies() {
+      const searchValue = state.search.trim().toLowerCase();
+
+      return companies.filter(function (company) {
+        const matchesFilter = state.filter === "all" || company.type === state.filter;
+        const matchesSearch = !searchValue || company.name.toLowerCase().includes(searchValue);
+        return matchesFilter && matchesSearch;
+      });
+    }
+
+    function updateActiveFilters() {
+      const pills = [];
+
+      if (state.filter !== "all") {
+        const labels = {
+          service: "Service-based",
+          product: "Product-based",
+          startup: "Startup"
+        };
+        pills.push(labels[state.filter]);
+      }
+
+      if (state.search.trim()) {
+        pills.push('Search: "' + state.search.trim() + '"');
+      }
+
+      activeFilters.innerHTML = pills.map(function (pill) {
+        return '<span class="filter-pill">' + pill + "</span>";
+      }).join("");
+    }
+
+    function renderCompanies() {
+      const filteredCompanies = getFilteredCompanies();
+      resultCount.textContent = String(filteredCompanies.length);
+      emptyState.classList.toggle("show", !filteredCompanies.length);
+      companyGrid.innerHTML = filteredCompanies.map(function (company) {
+        const isOpen = state.open.has(company.id);
+
+        return (
+          '<article class="company-card' + (isOpen ? ' expanded' : '') + '">' +
+            '<button class="company-toggle" type="button" data-company="' + company.id + '" aria-expanded="' + String(isOpen) + '">' +
+              '<div class="company-head">' +
+                '<div class="company-wrap">' +
+                  '<div class="company-mark" style="background:' + company.mark + ';">' + company.initial + '</div>' +
+                  '<div class="company-meta">' +
+                    "<h3>" + company.name + "</h3>" +
+                    "<p>" + company.summary + "</p>" +
+                  "</div>" +
+                "</div>" +
+                '<span class="category-badge">' + company.typeLabel + "</span>" +
+              "</div>" +
+              renderDifficulty(company.difficulty, company.difficultyLabel) +
+              '<div class="quick-metrics">' +
+                '<div class="metric-box"><span>Pattern</span><strong>' + company.quickPattern + "</strong></div>" +
+                '<div class="metric-box"><span>Time</span><strong>' + company.quickTime + "</strong></div>" +
+                '<div class="metric-box"><span>Marks</span><strong>' + company.quickMarks + "</strong></div>" +
+              "</div>" +
+              '<div class="focus-tags">' +
+                company.focus.map(function (item) {
+                  return '<span class="focus-tag">' + item + "</span>";
+                }).join("") +
+              "</div>" +
+              '<div class="expand-indicator"><span>Click karke full prep guide kholo</span><span class="caret">⌄</span></div>' +
+            "</button>" +
+            '<div class="company-details">' +
+              '<div class="detail-grid">' +
+                '<div class="detail-block">' +
+                  "<h4>OA Pattern breakdown</h4>" +
+                  '<div class="pattern-grid">' +
+                    company.breakdown.map(function (item) {
+                      return (
+                        '<div class="pattern-item">' +
+                          "<strong>" + item.section + "</strong>" +
+                          '<div class="meta"><span>' + item.time + '</span><span>•</span><span>' + item.marks + '</span></div>' +
+                          "<p>" + item.notes + "</p>" +
+                        "</div>"
+                      );
+                    }).join("") +
+                  "</div>" +
+                "</div>" +
+                '<div class="detail-block">' +
+                  "<h4>PYQ summary + focus topics</h4>" +
+                  '<ul class="detail-list pyq">' +
+                    company.pyq.map(function (item) {
+                      return "<li>" + item + "</li>";
+                    }).join("") +
+                  "</ul>" +
+                "</div>" +
+              "</div>" +
+              '<div class="detail-grid" style="margin-top:16px;">' +
+                '<div class="detail-block">' +
+                  "<h4>Company tips</h4>" +
+                  '<div class="tips-grid">' +
+                    company.tips.map(function (item) {
+                      return '<div class="tip-bubble">' + item + "</div>";
+                    }).join("") +
+                  "</div>" +
+                "</div>" +
+                '<div class="detail-block">' +
+                  "<h4>Preparation resources</h4>" +
+                  '<div class="resource-grid">' +
+                    company.resources.map(function (item) {
+                      return '<a class="resource-link" href="' + item.url + '" target="_blank" rel="noreferrer"><span>' + item.label + '</span><span>↗</span></a>';
+                    }).join("") +
+                  "</div>" +
+                "</div>" +
+              "</div>" +
+            "</div>" +
+          "</article>"
+        );
+      }).join("");
+    }
+
+    function syncFilterButtons() {
+      filterChips.forEach(function (chip) {
+        chip.classList.toggle("active", chip.dataset.filter === state.filter);
+      });
+    }
+
+    filterChips.forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        state.filter = chip.dataset.filter;
+        syncFilterButtons();
+        updateActiveFilters();
+        renderCompanies();
+      });
+    });
+
+    searchInput.addEventListener("input", function () {
+      state.search = searchInput.value;
+      updateActiveFilters();
+      renderCompanies();
+    });
+
+    companyGrid.addEventListener("click", function (event) {
+      const toggle = event.target.closest(".company-toggle");
+      if (!toggle) return;
+
+      const companyId = toggle.getAttribute("data-company");
+      if (state.open.has(companyId)) {
+        state.open.delete(companyId);
+      } else {
+        state.open.add(companyId);
+      }
+
+      renderCompanies();
+    });
+
+    updateActiveFilters();
+    syncFilterButtons();
+    renderCompanies();
+
+    const hamburger = document.getElementById("hamburger");
+    const navLinks = document.querySelector(".nav-links");
+
+    hamburger.addEventListener("click", function () {
+      navLinks.classList.toggle("open");
+      hamburger.classList.toggle("open");
+    });
+
+    navLinks.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        navLinks.classList.remove("open");
+        hamburger.classList.remove("open");
+      });
+    });
+  </script>
+</body>
+</html>

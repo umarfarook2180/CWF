@@ -1,0 +1,2137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Tools — CodeWithFaizan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #080D1A;
+      --bg-2: #0D1526;
+      --bg-card: #111827;
+      --border: rgba(59, 130, 246, 0.15);
+      --blue: #3B82F6;
+      --green: #22C55E;
+      --white: #F8FAFC;
+      --muted: #94A3B8;
+      --danger: #F97316;
+      --shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+      --font-display: 'Space Grotesk', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --radius-sm: 12px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background:
+        radial-gradient(circle at top right, rgba(59,130,246,0.12), transparent 30%),
+        radial-gradient(circle at left center, rgba(34,197,94,0.08), transparent 25%),
+        var(--bg);
+      color: var(--white);
+      font-family: var(--font-body);
+      overflow-x: hidden;
+      line-height: 1.65;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(59,130,246,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(59,130,246,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+
+    ::selection { background: rgba(59,130,246,0.35); color: var(--white); }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: rgba(59,130,246,0.55); border-radius: 999px; }
+
+    .nav {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 100;
+      background: rgba(8, 13, 26, 0.86);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+    }
+
+    .nav-inner, .container {
+      width: min(1200px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .nav-inner {
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      font-family: var(--font-mono);
+      font-size: 1.15rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .logo-bracket { color: var(--blue); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 0.94rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--white);
+    }
+
+    .nav-cta {
+      background: var(--blue);
+      color: var(--white) !important;
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-weight: 600 !important;
+      box-shadow: 0 10px 30px rgba(59,130,246,0.28);
+    }
+
+    .hamburger {
+      display: none;
+      background: transparent;
+      border: 0;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--white);
+      border-radius: 999px;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .page-shell {
+      padding-top: 92px;
+      padding-bottom: 80px;
+    }
+
+    .hero {
+      padding: 36px 0 72px;
+    }
+
+    .hero-wrap {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .hero-main,
+    .hero-side,
+    .tool-panel,
+    .summary-card,
+    .result-card,
+    .question-card,
+    .stats-card,
+    .footer-card {
+      background: linear-gradient(180deg, rgba(17,24,39,0.96), rgba(13,21,38,0.98));
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-main {
+      padding: 34px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-main::after {
+      content: "";
+      position: absolute;
+      inset: auto -10% -35% auto;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(59,130,246,0.18), transparent 68%);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(59,130,246,0.28);
+      background: rgba(59,130,246,0.1);
+      color: var(--blue);
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      margin-bottom: 18px;
+    }
+
+    .hero h1,
+    .section-title {
+      font-family: var(--font-display);
+      line-height: 1.08;
+      letter-spacing: -0.04em;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.55rem, 6vw, 4.9rem);
+      margin-bottom: 16px;
+      max-width: 10.6ch;
+    }
+
+    .hero h1 span { color: var(--blue); }
+
+    .hero-copy {
+      color: var(--muted);
+      max-width: 60ch;
+      font-size: 1.05rem;
+      margin-bottom: 28px;
+    }
+
+    .hero-bullets {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .hero-bullet {
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: rgba(8,13,26,0.55);
+      border: 1px solid rgba(148,163,184,0.12);
+    }
+
+    .hero-bullet strong {
+      display: block;
+      color: var(--white);
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    .hero-bullet span {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      border: 1px solid transparent;
+      border-radius: 14px;
+      padding: 12px 18px;
+      font-weight: 600;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--blue), #1D4ED8);
+      color: var(--white);
+      box-shadow: 0 14px 30px rgba(59,130,246,0.22);
+    }
+
+    .btn-secondary {
+      background: rgba(59,130,246,0.1);
+      border-color: rgba(59,130,246,0.26);
+      color: var(--white);
+    }
+
+    .hero-side {
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .hero-side-title {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      margin-bottom: 6px;
+    }
+
+    .hero-side-copy {
+      color: var(--muted);
+      font-size: 0.97rem;
+      margin-bottom: 6px;
+    }
+
+    .tool-card-grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .tool-jump {
+      display: grid;
+      gap: 10px;
+      padding: 18px;
+      border-radius: var(--radius-md);
+      background: rgba(8,13,26,0.7);
+      border: 1px solid rgba(148,163,184,0.12);
+      transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
+    }
+
+    .tool-jump:hover {
+      transform: translateY(-2px);
+      border-color: rgba(59,130,246,0.32);
+      background: rgba(12,19,34,0.86);
+    }
+
+    .tool-jump-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .tool-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 1.35rem;
+      background: rgba(59,130,246,0.16);
+      border: 1px solid rgba(59,130,246,0.25);
+    }
+
+    .tool-jump h3 {
+      font-family: var(--font-display);
+      font-size: 1.18rem;
+      letter-spacing: -0.02em;
+    }
+
+    .tool-jump p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(34,197,94,0.12);
+      border: 1px solid rgba(34,197,94,0.2);
+      color: #BEF264;
+      font-size: 0.8rem;
+      font-family: var(--font-mono);
+    }
+
+    .section {
+      padding: 54px 0;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: end;
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin-bottom: 10px;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      max-width: 68ch;
+    }
+
+    .anchor-link {
+      color: var(--blue);
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+    }
+
+    .tool-layout {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .tool-panel,
+    .result-card,
+    .summary-card,
+    .question-card,
+    .stats-card,
+    .footer-card {
+      padding: 24px;
+    }
+
+    .panel-title,
+    .card-title {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      margin-bottom: 6px;
+      letter-spacing: -0.02em;
+    }
+
+    .panel-copy,
+    .card-copy {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .input,
+    .select,
+    .textarea {
+      width: 100%;
+      border: 1px solid rgba(148,163,184,0.16);
+      border-radius: 16px;
+      background: rgba(8,13,26,0.74);
+      color: var(--white);
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .input:focus,
+    .select:focus,
+    .textarea:focus {
+      border-color: rgba(59,130,246,0.38);
+      box-shadow: 0 0 0 4px rgba(59,130,246,0.12);
+    }
+
+    .select,
+    .input {
+      padding: 13px 14px;
+    }
+
+    .textarea {
+      min-height: 320px;
+      resize: vertical;
+      padding: 18px;
+      font-family: var(--font-mono);
+      font-size: 0.93rem;
+      line-height: 1.7;
+    }
+
+    .sample-row,
+    .chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .sample-btn,
+    .chip {
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.16);
+      background: rgba(8,13,26,0.76);
+      color: var(--white);
+      font-size: 0.84rem;
+    }
+
+    .chip { cursor: default; }
+
+    .sample-btn:hover {
+      border-color: rgba(59,130,246,0.3);
+      color: var(--blue);
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-top: 18px;
+    }
+
+    .muted-note {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .placeholder {
+      min-height: 100%;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      border: 1px dashed rgba(148,163,184,0.18);
+      border-radius: 20px;
+      padding: 26px;
+      background: rgba(8,13,26,0.5);
+    }
+
+    .placeholder strong {
+      font-family: var(--font-display);
+      display: block;
+      margin-bottom: 6px;
+      font-size: 1.2rem;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .metric {
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(8,13,26,0.64);
+      border: 1px solid rgba(148,163,184,0.12);
+    }
+
+    .metric-label {
+      display: block;
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .metric-value {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+    }
+
+    .metric-value.good { color: var(--green); }
+    .metric-value.primary { color: var(--blue); }
+
+    .result-block + .result-block { margin-top: 18px; }
+
+    .result-block h4 {
+      font-size: 1rem;
+      margin-bottom: 10px;
+      font-family: var(--font-display);
+    }
+
+    .concepts-wrap,
+    .tips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .explanation-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .explanation-item,
+    .tip-item,
+    .smart-tip,
+    .question-item {
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(8,13,26,0.62);
+      border: 1px solid rgba(148,163,184,0.12);
+    }
+
+    .line-ref {
+      color: var(--blue);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      display: inline-block;
+      margin-bottom: 4px;
+    }
+
+    .tip-item strong,
+    .smart-tip strong {
+      display: block;
+      margin-bottom: 6px;
+      color: #BFDBFE;
+    }
+
+    .resume-layout {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .question-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .question-item {
+      display: grid;
+      gap: 14px;
+    }
+
+    .question-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      color: var(--muted);
+      font-size: 0.83rem;
+    }
+
+    .question-item h4 {
+      font-size: 1rem;
+      line-height: 1.5;
+      font-weight: 600;
+    }
+
+    .yesno {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .toggle-btn {
+      min-width: 94px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.16);
+      background: rgba(8,13,26,0.72);
+      color: var(--white);
+    }
+
+    .toggle-btn.active-yes {
+      background: rgba(34,197,94,0.14);
+      border-color: rgba(34,197,94,0.28);
+      color: #BBF7D0;
+    }
+
+    .toggle-btn.active-no {
+      background: rgba(249,115,22,0.12);
+      border-color: rgba(249,115,22,0.28);
+      color: #FED7AA;
+    }
+
+    .summary-card {
+      position: sticky;
+      top: 96px;
+      display: grid;
+      gap: 20px;
+    }
+
+    .score-top {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .donut {
+      --score: 0;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at center, rgba(8,13,26,0.96) 0 55%, transparent 56%),
+        conic-gradient(var(--green) calc(var(--score) * 1%), rgba(148,163,184,0.13) 0);
+      position: relative;
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+    }
+
+    .donut::after {
+      content: "";
+      position: absolute;
+      inset: 13px;
+      background: linear-gradient(180deg, rgba(17,24,39,0.98), rgba(8,13,26,0.98));
+      border-radius: 50%;
+      border: 1px solid rgba(148,163,184,0.1);
+    }
+
+    .donut-inner {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+    }
+
+    .donut-score {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 2rem;
+      line-height: 1;
+    }
+
+    .donut-label {
+      display: block;
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-top: 6px;
+    }
+
+    .score-copy h3 {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      margin-bottom: 8px;
+    }
+
+    .score-copy p {
+      color: var(--muted);
+      max-width: 26ch;
+    }
+
+    .progress-pill {
+      display: inline-flex;
+      width: fit-content;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      background: rgba(59,130,246,0.12);
+      border: 1px solid rgba(59,130,246,0.2);
+      color: #BFDBFE;
+    }
+
+    .breakdown-list,
+    .tips-list,
+    .mini-stats {
+      display: grid;
+      gap: 12px;
+    }
+
+    .breakdown-row {
+      display: grid;
+      gap: 8px;
+    }
+
+    .breakdown-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.92rem;
+    }
+
+    .bar {
+      height: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: rgba(148,163,184,0.12);
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: 0;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--blue), var(--green));
+    }
+
+    .smart-tip {
+      color: var(--muted);
+    }
+
+    .mini-stat {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 14px;
+      border-radius: 14px;
+      background: rgba(8,13,26,0.58);
+      border: 1px solid rgba(148,163,184,0.1);
+      font-size: 0.92rem;
+    }
+
+    .mini-stat strong { color: var(--white); }
+
+    .interview-layout {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .control-grid {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin-bottom: 16px;
+    }
+
+    .switch {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(8,13,26,0.68);
+      border: 1px solid rgba(148,163,184,0.12);
+    }
+
+    .switch input {
+      appearance: none;
+      width: 54px;
+      height: 30px;
+      border-radius: 999px;
+      background: rgba(148,163,184,0.26);
+      position: relative;
+      transition: background 0.2s ease;
+      cursor: pointer;
+    }
+
+    .switch input::after {
+      content: "";
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--white);
+      transition: transform 0.2s ease;
+    }
+
+    .switch input:checked {
+      background: rgba(34,197,94,0.55);
+    }
+
+    .switch input:checked::after {
+      transform: translateX(24px);
+    }
+
+    .question-shell {
+      display: grid;
+      gap: 18px;
+    }
+
+    .question-badge {
+      display: inline-flex;
+      width: fit-content;
+      align-items: center;
+      gap: 8px;
+      border-radius: 999px;
+      padding: 7px 12px;
+      background: rgba(59,130,246,0.12);
+      border: 1px solid rgba(59,130,246,0.18);
+      color: #BFDBFE;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+    }
+
+    .live-question {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      line-height: 1.25;
+      letter-spacing: -0.03em;
+    }
+
+    .answer-box {
+      min-height: 220px;
+    }
+
+    .feedback-card {
+      display: none;
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .feedback-card.show { display: grid; }
+
+    .feedback-note {
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1px solid rgba(148,163,184,0.12);
+      background: rgba(8,13,26,0.62);
+    }
+
+    .feedback-note strong {
+      color: var(--white);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .points-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .points-list .chip {
+      color: #C7D2FE;
+    }
+
+    .timer {
+      display: inline-flex;
+      width: fit-content;
+      gap: 8px;
+      align-items: center;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(34,197,94,0.14);
+      border: 1px solid rgba(34,197,94,0.2);
+      color: #BBF7D0;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+    }
+
+    .timer.danger {
+      background: rgba(249,115,22,0.12);
+      border-color: rgba(249,115,22,0.26);
+      color: #FED7AA;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .footer-card {
+      margin-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .footer-card p {
+      color: var(--muted);
+    }
+
+    .footer-card a {
+      color: var(--blue);
+      font-weight: 600;
+    }
+
+    [data-reveal] {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    [data-reveal].visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 1024px) {
+      .hero-wrap,
+      .tool-layout,
+      .resume-layout,
+      .interview-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .summary-card {
+        position: static;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .hamburger {
+        display: inline-flex;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 72px;
+        left: 16px;
+        right: 16px;
+        padding: 18px;
+        flex-direction: column;
+        align-items: flex-start;
+        background: rgba(13,21,38,0.98);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        box-shadow: var(--shadow);
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(-10px);
+        transition: opacity 0.25s ease, transform 0.25s ease;
+      }
+
+      .nav-links.open {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 720px) {
+      .hero-main,
+      .hero-side,
+      .tool-panel,
+      .result-card,
+      .summary-card,
+      .question-card,
+      .stats-card {
+        padding: 20px;
+      }
+
+      .hero-bullets,
+      .metrics-grid,
+      .stats-grid,
+      .control-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .live-question { font-size: 1.3rem; }
+      .section { padding: 40px 0; }
+      .nav-inner, .container { width: min(1200px, calc(100% - 20px)); }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="logo"><span class="logo-bracket">&lt;</span>CWF<span class="logo-bracket">/&gt;</span></a>
+      <ul class="nav-links">
+        <li><a href="dsa-tracker.html">DSA Tracker</a></li>
+        <li><a href="jobs.html">Jobs</a></li>
+        <li><a href="cs-notes.html">CS Notes</a></li>
+        <li><a href="company-oa.html">OA Prep</a></li>
+        <li><a href="roadmap.html">Roadmap</a></li>
+        <li><a href="ai-tools.html" class="active">AI Tools</a></li>
+        <li><a href="https://t.me/codewithfaizan1" target="_blank" class="nav-cta">Join Free</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <main class="page-shell">
+    <section class="hero">
+      <div class="container hero-wrap">
+        <div class="hero-main" data-reveal>
+          <div class="eyebrow">⚡ 100% Client-Side • No Paid APIs</div>
+          <h1>AI tools, <span>smart logic</span>, zero API cost.</h1>
+          <p class="hero-copy">
+            3 practical tools for CodeWithFaizan learners: a code explanation helper, a resume checklist reviewer, and a text-based mock interview trainer. Everything runs entirely in the browser.
+          </p>
+          <div class="hero-bullets">
+            <div class="hero-bullet">
+              <strong>Code Explainer</strong>
+              <span>Regex + pattern matching for plain-English code explanation</span>
+            </div>
+            <div class="hero-bullet">
+              <strong>Resume Reviewer</strong>
+              <span>20+ checklist questions with 100-point score</span>
+            </div>
+            <div class="hero-bullet">
+              <strong>Mock Interview</strong>
+              <span>50+ mixed questions with timer, streak and scoring</span>
+            </div>
+          </div>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#code-explainer">Try Code Explainer</a>
+            <a class="btn btn-secondary" href="#mock-interview">Start Interview Practice</a>
+          </div>
+        </div>
+
+        <aside class="hero-side" data-reveal>
+          <div>
+            <h2 class="hero-side-title">Jump to any tool</h2>
+            <p class="hero-side-copy">Click any top card to smoothly scroll to that tool section.</p>
+          </div>
+
+          <div class="tool-card-grid">
+            <a href="#code-explainer" class="tool-jump">
+              <div class="tool-jump-top">
+                <div class="tool-icon">🧠</div>
+                <span class="pill">Explains logic</span>
+              </div>
+              <h3>AI Code Explainer</h3>
+              <p>Breaks down loops, conditionals, functions, classes, algorithms, and complexity in plain English.</p>
+            </a>
+
+            <a href="#resume-reviewer" class="tool-jump">
+              <div class="tool-jump-top">
+                <div class="tool-icon">📄</div>
+                <span class="pill">Checklist based</span>
+              </div>
+              <h3>AI Resume Reviewer</h3>
+              <p>Scores ATS, projects, links, content, and impact — with personalized tips.</p>
+            </a>
+
+            <a href="#mock-interview" class="tool-jump">
+              <div class="tool-jump-top">
+                <div class="tool-icon">🎯</div>
+                <span class="pill">50+ questions</span>
+              </div>
+              <h3>AI Mock Interview</h3>
+              <p>Practice with random questions across DSA, OS, DBMS, CN, HR, and Behavioral topics.</p>
+            </a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="code-explainer">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <div class="eyebrow">Tool 1 • AI Code Explainer</div>
+            <h2 class="section-title">Paste code. Get a clear breakdown.</h2>
+            <p class="section-sub">This tool uses regex and pattern matching — no API. It detects loops, conditions, functions, classes, common algorithms, data structures, and approximate time complexity.</p>
+          </div>
+          <a href="#resume-reviewer" class="anchor-link">Next tool ↓</a>
+        </div>
+
+        <div class="tool-layout">
+          <div class="tool-panel" data-reveal>
+            <h3 class="panel-title">Input code</h3>
+            <p class="panel-copy">Select a language, optionally load a sample, or paste your own code.</p>
+            <div class="toolbar">
+              <select class="select" id="language-select">
+                <option value="python">Python</option>
+                <option value="java">Java</option>
+                <option value="cpp">C++</option>
+                <option value="javascript">JavaScript</option>
+              </select>
+            </div>
+            <div class="sample-row">
+              <button class="sample-btn" data-sample="python" type="button">Load Python Sample</button>
+              <button class="sample-btn" data-sample="java" type="button">Load Java Sample</button>
+              <button class="sample-btn" data-sample="cpp" type="button">Load C++ Sample</button>
+              <button class="sample-btn" data-sample="javascript" type="button">Load JS Sample</button>
+            </div>
+            <div style="margin-top:16px;">
+              <textarea id="code-input" class="textarea" spellcheck="false" aria-label="Code editor">def binary_search(arr, target):
+    left = 0
+    right = len(arr) - 1
+
+    while left &lt;= right:
+        mid = (left + right) // 2
+        if arr[mid] == target:
+            return mid
+        elif arr[mid] &lt; target:
+            left = mid + 1
+        else:
+            right = mid - 1
+
+    return -1</textarea>
+            </div>
+            <div class="action-row">
+              <button class="btn btn-primary" id="explain-btn" type="button">Explain Code</button>
+              <span class="muted-note">A line-by-line explanation will be shown here.</span>
+            </div>
+          </div>
+
+          <div class="result-card" id="explainer-output" data-reveal>
+            <div class="placeholder">
+              <div>
+                <strong>Ready to explain</strong>
+                <p class="muted-note">Paste your code and click <em>Explain Code</em>. Complexity, key concepts, explanations, and beginner tips will render here.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="resume-reviewer">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <div class="eyebrow">Tool 2 • AI Resume Reviewer</div>
+            <h2 class="section-title">Checklist-based resume scorecard.</h2>
+            <p class="section-sub">Simple but powerful. 20+ questions, a category breakdown, a CSS donut chart, and personalized tips. Every answer updates the live score.</p>
+          </div>
+          <a href="#mock-interview" class="anchor-link">Next tool ↓</a>
+        </div>
+
+        <div class="resume-layout">
+          <div class="tool-panel" data-reveal>
+            <h3 class="panel-title">Resume checklist</h3>
+            <p class="panel-copy">Select Yes or No for each item. Optimized for freshers and early-career candidates.</p>
+            <div class="question-list" id="resume-questions"></div>
+          </div>
+
+          <aside class="summary-card" data-reveal>
+            <div>
+              <span class="progress-pill" id="completion-pill">0 / 24 answered</span>
+            </div>
+            <div class="score-top">
+              <div class="donut" id="score-donut" style="--score:0;">
+                <div class="donut-inner">
+                  <span class="donut-score" id="resume-score">0</span>
+                  <span class="donut-label">/ 100</span>
+                </div>
+              </div>
+              <div class="score-copy">
+                <h3 id="score-label">Resume score</h3>
+                <p id="score-message">Answer all questions to see how recruiter-ready your resume is.</p>
+              </div>
+            </div>
+
+            <div>
+              <h4 class="card-title">Category breakdown</h4>
+              <div class="breakdown-list" id="breakdown-list"></div>
+            </div>
+
+            <div>
+              <h4 class="card-title">Personalized tips</h4>
+              <div class="tips-list" id="resume-tips"></div>
+            </div>
+
+            <div>
+              <h4 class="card-title">Quick stats</h4>
+              <div class="mini-stats" id="resume-mini-stats"></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="mock-interview">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <div class="eyebrow">Tool 3 • AI Mock Interview</div>
+            <h2 class="section-title">Text-based mock interview practice.</h2>
+            <p class="section-sub">Choose a topic, type your answer, and get an instant model answer with a keyword-based score. Timer is optional.</p>
+          </div>
+          <a href="#code-explainer" class="anchor-link">Back to top ↑</a>
+        </div>
+
+        <div class="interview-layout">
+          <div class="stats-card" data-reveal>
+            <h3 class="panel-title">Interview controls</h3>
+            <p class="panel-copy">Select a topic, toggle the timer, then start your practice session.</p>
+
+            <div class="control-grid">
+              <select class="select" id="topic-select">
+                <option value="DSA">DSA</option>
+                <option value="OS">OS</option>
+                <option value="DBMS">DBMS</option>
+                <option value="CN">CN</option>
+                <option value="HR">HR</option>
+                <option value="Behavioral">Behavioral</option>
+              </select>
+              <div class="switch">
+                <div>
+                  <strong>Enable timer</strong>
+                  <div class="muted-note">90 sec per question</div>
+                </div>
+                <input id="timer-toggle" type="checkbox" aria-label="Toggle interview timer" />
+              </div>
+            </div>
+
+            <div class="action-row" style="margin-top:0;">
+              <button class="btn btn-primary" id="start-interview" type="button">Start Interview</button>
+              <button class="btn btn-secondary" id="next-question" type="button">Next Question</button>
+            </div>
+
+            <div class="mini-stats" style="margin-top:18px;">
+              <div class="mini-stat"><span>Question bank</span><strong id="question-bank-count">0</strong></div>
+              <div class="mini-stat"><span>Current topic</span><strong id="current-topic-label">—</strong></div>
+              <div class="mini-stat"><span>Answered</span><strong id="answered-count">0</strong></div>
+              <div class="mini-stat"><span>Average score</span><strong id="avg-score">0/10</strong></div>
+              <div class="mini-stat"><span>Streak</span><strong id="streak-count">0</strong></div>
+              <div class="mini-stat"><span>Best streak</span><strong id="best-streak-count">0</strong></div>
+            </div>
+
+            <div class="footer-card" style="margin-top:18px;">
+              <p>Scoring is based on keyword coverage, so use the model answer as a reference.</p>
+            </div>
+          </div>
+
+          <div class="question-card" data-reveal>
+            <div class="question-shell">
+              <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;">
+                <div class="question-badge" id="question-badge">Interview not started</div>
+                <div class="timer" id="timer-pill">Timer off</div>
+              </div>
+              <h3 class="live-question" id="live-question">Select a topic above and click Start Interview.</h3>
+              <textarea class="textarea answer-box" id="answer-input" placeholder="Type your answer here..."></textarea>
+              <div class="action-row" style="margin-top:0;">
+                <button class="btn btn-primary" id="submit-answer" type="button">Submit Answer</button>
+              </div>
+
+              <div class="feedback-card" id="feedback-card">
+                <div class="feedback-note" id="score-feedback"></div>
+                <div class="feedback-note">
+                  <strong>Key points expected</strong>
+                  <div class="points-list" id="key-points"></div>
+                </div>
+                <div class="feedback-note" id="model-answer"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="footer-card" data-reveal>
+        <div>
+          <strong style="display:block;font-family:var(--font-display);font-size:1.15rem;margin-bottom:6px;">Built for CodeWithFaizan learners</strong>
+          <p>Client-side logic only. No paid AI API, no external inference backend.</p>
+        </div>
+        <a href="https://t.me/codewithfaizan1" target="_blank">Join the community →</a>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.querySelector('.nav-links');
+
+    if (hamburger && navLinks) {
+      hamburger.addEventListener('click', () => {
+        navLinks.classList.toggle('open');
+      });
+
+      navLinks.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => {
+          navLinks.classList.remove('open');
+        });
+      });
+    }
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+
+    document.querySelectorAll('[data-reveal]').forEach((el) => revealObserver.observe(el));
+
+    const codeSamples = {
+      python: `def binary_search(arr, target):
+    left = 0
+    right = len(arr) - 1
+
+    while left <= right:
+        mid = (left + right) // 2
+        if arr[mid] == target:
+            return mid
+        elif arr[mid] < target:
+            left = mid + 1
+        else:
+            right = mid - 1
+
+    return -1`,
+      java: `class BubbleSortDemo {
+    static void bubbleSort(int[] arr) {
+        for (int i = 0; i < arr.length - 1; i++) {
+            for (int j = 0; j < arr.length - i - 1; j++) {
+                if (arr[j] > arr[j + 1]) {
+                    int temp = arr[j];
+                    arr[j] = arr[j + 1];
+                    arr[j + 1] = temp;
+                }
+            }
+        }
+    }
+}`,
+      cpp: `#include <vector>
+using namespace std;
+
+int linearSearch(vector<int>& nums, int target) {
+    for (int i = 0; i < nums.size(); i++) {
+        if (nums[i] == target) {
+            return i;
+        }
+    }
+    return -1;
+}`,
+      javascript: `function factorial(n) {
+  if (n <= 1) {
+    return 1;
+  }
+  return n * factorial(n - 1);
+}
+
+console.log(factorial(5));`
+    };
+
+    const languageSelect = document.getElementById('language-select');
+    const codeInput = document.getElementById('code-input');
+    const explainBtn = document.getElementById('explain-btn');
+    const explainerOutput = document.getElementById('explainer-output');
+
+    document.querySelectorAll('.sample-btn').forEach((button) => {
+      button.addEventListener('click', () => {
+        const lang = button.dataset.sample;
+        languageSelect.value = lang;
+        codeInput.value = codeSamples[lang];
+        codeInput.focus();
+      });
+    });
+
+    function escapeHtml(value) {
+      return value
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function getFunctionName(line, lang) {
+      const patterns = {
+        python: [/def\s+([a-zA-Z_]\w*)\s*\(/],
+        java: [/(?:public|private|protected|static|\s)+[\w<>\[\]]+\s+([a-zA-Z_]\w*)\s*\(/],
+        cpp: [/(?:[\w:<>\[\]&*]+\s+)+([a-zA-Z_]\w*)\s*\([^;]*\)\s*\{/],
+        javascript: [/function\s+([a-zA-Z_]\w*)\s*\(/, /const\s+([a-zA-Z_]\w*)\s*=\s*\(/, /const\s+([a-zA-Z_]\w*)\s*=\s*.*=>/]
+      };
+
+      for (const pattern of patterns[lang] || []) {
+        const match = line.match(pattern);
+        if (match) return match[1];
+      }
+      return null;
+    }
+
+    function getClassName(line) {
+      const match = line.match(/\bclass\s+([A-Za-z_]\w*)/);
+      return match ? match[1] : null;
+    }
+
+    function getIndentLevel(line) {
+      const spaces = line.match(/^\s*/)[0].length;
+      return Math.floor(spaces / 4);
+    }
+
+    function detectLoopNesting(lines, lang) {
+      let maxDepth = 0;
+
+      if (lang === 'python') {
+        const stack = [];
+        lines.forEach((line) => {
+          const trimmed = line.trim();
+          if (!trimmed) return;
+          const indent = getIndentLevel(line);
+          while (stack.length && indent <= stack[stack.length - 1]) stack.pop();
+          if (/^(for|while)\b/.test(trimmed)) {
+            stack.push(indent);
+            maxDepth = Math.max(maxDepth, stack.length);
+          }
+        });
+        return maxDepth;
+      }
+
+      let braceDepth = 0;
+      const activeLoops = [];
+      lines.forEach((line) => {
+        const trimmed = line.trim();
+        while (activeLoops.length && braceDepth < activeLoops[activeLoops.length - 1]) {
+          activeLoops.pop();
+        }
+
+        if (/\b(for|while)\b/.test(trimmed)) {
+          const loopContentDepth = braceDepth + (trimmed.includes('{') ? 1 : 1);
+          activeLoops.push(loopContentDepth);
+          maxDepth = Math.max(maxDepth, activeLoops.length);
+        }
+
+        const opens = (line.match(/\{/g) || []).length;
+        const closes = (line.match(/\}/g) || []).length;
+        braceDepth += opens - closes;
+
+        while (activeLoops.length && braceDepth < activeLoops[activeLoops.length - 1]) {
+          activeLoops.pop();
+        }
+      });
+
+      return maxDepth;
+    }
+
+    function analyzeCode(code, lang) {
+      const lines = code.split(/\r?\n/);
+      const lower = code.toLowerCase();
+      const functionNames = [];
+      const classNames = [];
+      const concepts = new Set();
+      const dataStructures = new Set();
+      const algorithms = new Set();
+      const explanations = [];
+      const tips = new Set();
+      let hasConditional = false;
+      let hasLoop = false;
+      let hasRecursion = false;
+
+      lines.forEach((line) => {
+        const fn = getFunctionName(line, lang);
+        const cls = getClassName(line);
+        if (fn) functionNames.push(fn);
+        if (cls) classNames.push(cls);
+      });
+
+      functionNames.forEach((name) => {
+        const pattern = new RegExp(`\\b${name}\\s*\\(`, 'g');
+        const matches = code.match(pattern) || [];
+        if (matches.length > 1) {
+          hasRecursion = true;
+          algorithms.add('Recursion');
+          concepts.add('Recursive Thinking');
+          tips.add('In recursion, keep the base case strong — otherwise you risk infinite calls.');
+        }
+      });
+
+      if (/\b(sort|sorted|collections\.sort|arrays\.sort)\b/.test(lower)) {
+        algorithms.add('Sorting');
+        concepts.add('Sorting');
+        tips.add('For production code, the built-in sort is usually safer and more optimized than a custom sort.');
+      }
+
+      if (/\bmid\b/.test(lower) && /\b(left|right|low|high)\b/.test(lower) && /\bwhile\b/.test(lower)) {
+        algorithms.add('Binary Search');
+        concepts.add('Divide and Conquer');
+        tips.add('Binary search only works reliably when the data is sorted.');
+      }
+
+      if ((/\bfor\b/.test(lower) || /\bwhile\b/.test(lower)) && /(==|===)/.test(code) && /\breturn\b/.test(lower)) {
+        algorithms.add('Linear Search Pattern');
+      }
+
+      if ((/\btemp\b/.test(lower) || /\bswap\b/.test(lower)) && /\bfor\b/.test(lower) && detectLoopNesting(lines, lang) >= 2) {
+        algorithms.add('Nested-loop Sorting Pattern');
+      }
+
+      const structureRules = [
+        { label: 'Array/List', test: /\[\]|vector<|list<|ArrayList|std::vector|\barr\b|\bnums\b|\blist\b/i },
+        { label: 'String', test: /\bstring\b|\bString\b|\bstr\b/i },
+        { label: 'Hash Map / Dictionary', test: /\bmap\b|\bdict\b|HashMap|unordered_map|Object\./i },
+        { label: 'Set', test: /\bset\b|HashSet|unordered_set|new Set/i },
+        { label: 'Stack', test: /\bstack\b/i },
+        { label: 'Queue', test: /\bqueue\b|deque/i }
+      ];
+
+      structureRules.forEach((rule) => {
+        if (rule.test.test(code)) dataStructures.add(rule.label);
+      });
+
+      const commonWords = new Set(['int', 'let', 'var', 'const', 'float', 'double', 'char', 'string', 'boolean', 'bool']);
+
+      lines.forEach((line, index) => {
+        const raw = line;
+        const trimmed = raw.trim();
+        if (!trimmed) return;
+
+        const functionName = getFunctionName(trimmed, lang);
+        const className = getClassName(trimmed);
+        let explanation = '';
+
+        if (/^(#|\/\/|\/\*|\*)/.test(trimmed)) {
+          explanation = 'This is a comment — the developer is explaining their intent or adding a note here.';
+        } else if (/^(import|from|#include|using namespace|package)\b/.test(trimmed)) {
+          concepts.add('Code Reuse');
+          explanation = 'An external library or module is being included here to use ready-made functionality.';
+        } else if (className) {
+          concepts.add('Object Oriented Programming');
+          tips.add('To understand a class, first look at its data and methods separately.');
+          explanation = `A class named ${className} is being defined here. Related data and behavior will be grouped inside it.`;
+        } else if (functionName) {
+          concepts.add('Functions');
+          explanation = `This is the ${functionName} function. This block performs a specific, reusable task.`;
+        } else if (/^(for|while)\b/.test(trimmed) || /\bfor\s*\(|\bwhile\s*\(/.test(trimmed)) {
+          hasLoop = true;
+          concepts.add('Loops');
+          tips.add('Check loop boundaries carefully — off-by-one errors almost always originate here.');
+          explanation = trimmed.startsWith('while') || trimmed.includes('while')
+            ? 'This is a while loop. The block will keep repeating as long as the condition is true.'
+            : 'This is a for loop. It iterates over a sequence or collection.';
+        } else if (/^(if|elif)\b/.test(trimmed) || /\bif\s*\(/.test(trimmed)) {
+          hasConditional = true;
+          concepts.add('Conditionals');
+          tips.add('When writing conditions, manually testing edge cases is very helpful.');
+          explanation = 'A condition is being checked here. If the expression is true, the block inside will execute.';
+        } else if (/^(else if|else)\b/.test(trimmed) || /\belse\b/.test(trimmed)) {
+          hasConditional = true;
+          concepts.add('Branching');
+          explanation = 'This is an alternate branch. This path executes when the preceding condition is false.';
+        } else if (/\breturn\b/.test(trimmed)) {
+          concepts.add('Return Values');
+          explanation = 'The function is returning its final or intermediate result here.';
+        } else if (/\b(print|console\.log|printf|cout|System\.out\.println)\b/.test(trimmed)) {
+          concepts.add('Output');
+          explanation = 'This statement displays output, typically for debugging or showing a final result.';
+        } else if (/\b(sort|sorted|Collections\.sort|Arrays\.sort)\b/.test(trimmed)) {
+          explanation = 'Sorting is happening here — elements are being arranged in ascending or custom order.';
+        } else if (/\bmid\b/.test(trimmed) && /\b(left|right|low|high)\b/.test(trimmed)) {
+          explanation = 'This looks like a midpoint calculation, common in binary search and divide-and-conquer patterns.';
+        } else if (/=/.test(trimmed)) {
+          const variableMatch = trimmed.match(/(?:const|let|var|int|float|double|char|long|String|bool|boolean|auto)?\s*([A-Za-z_]\w*)\s*=/);
+          const variableName = variableMatch ? variableMatch[1] : 'variable';
+          if (!commonWords.has(variableName)) concepts.add('State Management');
+          explanation = `The variable ${variableName} is being assigned or updated here so the next logic can use this data.`;
+        } else {
+          explanation = 'This line is part of the supporting logic that helps continue the overall flow.';
+        }
+
+        explanations.push({
+          line: index + 1,
+          code: raw,
+          text: explanation
+        });
+      });
+
+      classNames.forEach(() => concepts.add('Abstraction'));
+      if (hasLoop) concepts.add('Iteration');
+      if (hasConditional) concepts.add('Decision Making');
+      if (dataStructures.size) concepts.add('Data Structures');
+
+      const maxLoopDepth = detectLoopNesting(lines, lang);
+      let complexity = 'O(1)';
+      if (algorithms.has('Binary Search')) {
+        complexity = 'O(log n)';
+      } else if (algorithms.has('Sorting') && !algorithms.has('Nested-loop Sorting Pattern')) {
+        complexity = 'O(n log n)';
+      } else if (hasRecursion && /\b(n\s*-\s*2|n-2)\b/.test(lower)) {
+        complexity = 'O(2^n)';
+      } else if (maxLoopDepth === 1) {
+        complexity = 'O(n)';
+      } else if (maxLoopDepth === 2) {
+        complexity = 'O(n²)';
+      } else if (maxLoopDepth === 3) {
+        complexity = 'O(n³)';
+      } else if (maxLoopDepth > 3) {
+        complexity = `O(n^${maxLoopDepth})`;
+      } else if (hasRecursion) {
+        complexity = 'O(n)';
+      }
+
+      if (maxLoopDepth >= 2) {
+        tips.add('Nested loops can make performance heavy — test carefully on large inputs.');
+      }
+
+      if (!tips.size) {
+        tips.add('Build the habit of reading code in blocks: input → processing → condition → output.');
+      }
+
+      return {
+        complexity,
+        concepts: [...concepts],
+        algorithms: [...algorithms],
+        dataStructures: [...dataStructures],
+        explanations,
+        tips: [...tips].slice(0, 6)
+      };
+    }
+
+    function renderExplainer(result) {
+      const conceptChips = [...result.concepts, ...result.algorithms, ...result.dataStructures]
+        .filter((value, index, array) => value && array.indexOf(value) === index)
+        .map((item) => `<span class="chip">${escapeHtml(item)}</span>`)
+        .join('');
+
+      const explanationItems = result.explanations
+        .map((item) => `
+          <div class="explanation-item">
+            <span class="line-ref">Line ${item.line}</span>
+            <div><code style="font-family:var(--font-mono);color:#BFDBFE;">${escapeHtml(item.code.trim() || '(blank)')}</code></div>
+            <p style="margin-top:8px;color:var(--muted);">${escapeHtml(item.text)}</p>
+          </div>
+        `)
+        .join('');
+
+      const tipItems = result.tips
+        .map((tip, index) => `
+          <div class="tip-item">
+            <strong>Beginner Tip ${index + 1}</strong>
+            <span style="color:var(--muted);">${escapeHtml(tip)}</span>
+          </div>
+        `)
+        .join('');
+
+      explainerOutput.innerHTML = `
+        <div class="result-block">
+          <h3 class="panel-title">Explanation summary</h3>
+          <p class="card-copy">This is an approximate analysis — real complexity depends on exact implementation details.</p>
+          <div class="metrics-grid">
+            <div class="metric">
+              <span class="metric-label">Complexity Estimate</span>
+              <span class="metric-value primary">${escapeHtml(result.complexity)}</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Key Concepts Found</span>
+              <span class="metric-value good">${result.concepts.length + result.algorithms.length + result.dataStructures.length}</span>
+            </div>
+          </div>
+        </div>
+        <div class="result-block">
+          <h4>Key concepts used</h4>
+          <div class="concepts-wrap">${conceptChips || '<span class="chip">Basic flow</span>'}</div>
+        </div>
+        <div class="result-block">
+          <h4>Line-by-line explanation</h4>
+          <div class="explanation-list">${explanationItems}</div>
+        </div>
+        <div class="result-block">
+          <h4>Beginner tip callouts</h4>
+          <div class="tips-wrap">${tipItems}</div>
+        </div>
+      `;
+    }
+
+    explainBtn.addEventListener('click', () => {
+      const code = codeInput.value.trim();
+      const language = languageSelect.value;
+      if (!code) {
+        explainerOutput.innerHTML = `
+          <div class="placeholder">
+            <div>
+              <strong>Code missing</strong>
+              <p class="muted-note">Please paste some code first, then click Explain Code.</p>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      renderExplainer(analyzeCode(code, language));
+    });
+
+    const resumeQuestions = [
+      { id: 'one-page', category: 'Format', weight: 5, question: 'Is your resume 1 page?', tip: 'A 1-page resume is the cleanest and most recruiter-friendly option for freshers.' },
+      { id: 'consistent-spacing', category: 'Format', weight: 5, question: 'Is the spacing, margins, and font sizing consistent throughout?', tip: 'Inconsistent formatting makes your resume feel rushed.' },
+      { id: 'ats-friendly', category: 'Format', weight: 5, question: 'Are you using an ATS-friendly format? (no tables, no fancy columns)', tip: 'A simple single-column structure makes ATS parsing easier.' },
+      { id: 'clean-file-name', category: 'Format', weight: 5, question: 'Is the file name professional? (e.g. Faizan_SDE_Resume.pdf)', tip: 'Random file names leave a weak impression in a recruiter\'s inbox.' },
+      { id: 'professional-email', category: 'Header & Links', weight: 3.75, question: 'Are you using a professional email address?', tip: 'Avoid emails with cool nicknames; a name-based email is best.' },
+      { id: 'phone-location', category: 'Header & Links', weight: 3.75, question: 'Is your phone number and current city clearly mentioned?', tip: 'Recruiters need this for quick contact and location filtering.' },
+      { id: 'linkedin-url', category: 'Header & Links', weight: 3.75, question: 'Have you added your LinkedIn URL?', tip: 'Use a custom, clean URL for your LinkedIn profile.' },
+      { id: 'github-portfolio', category: 'Header & Links', weight: 3.75, question: 'Have you included a GitHub or portfolio link?', tip: 'Proof-of-work links add a lot of value for CS students.' },
+      { id: 'tailored-summary', category: 'Content', weight: 5, question: 'Have you added a short, role-focused summary or headline?', tip: 'Tailor the top section of your resume to the role — don\'t write a generic objective.' },
+      { id: 'action-verbs', category: 'Content', weight: 5, question: 'Do your bullet points start with action verbs?', tip: 'Verbs like Built, Optimized, Deployed, and Automated feel much stronger.' },
+      { id: 'no-typos', category: 'Content', weight: 5, question: 'Have you removed all typos and grammar mistakes?', tip: 'Always review spelling and punctuation before exporting the final PDF.' },
+      { id: 'relevant-skills-order', category: 'Content', weight: 5, question: 'Are your relevant skills listed in priority order?', tip: 'Put the most relevant tech stack first — avoid a long, random skill dump.' },
+      { id: 'two-projects', category: 'Projects', weight: 5, question: 'Have you included 2 or more relevant projects?', tip: 'Your resume should have projects that connect to the role you\'re applying for.' },
+      { id: 'project-metrics', category: 'Projects', weight: 5, question: 'Have you included quantified results in your projects?', tip: 'Numbers build trust: users, speed, accuracy, load time, stars, etc.' },
+      { id: 'tech-stack-clear', category: 'Projects', weight: 5, question: 'Is the tech stack clearly listed for each project?', tip: 'Listing the tech stack explicitly signals to the recruiter what tools you worked with.' },
+      { id: 'ownership-clear', category: 'Projects', weight: 5, question: 'Is your exact contribution clear in the project bullets?', tip: '"Built by team" is weaker than: “Implemented auth flow”, “designed schema”, etc.' },
+      { id: 'live-links', category: 'Projects', weight: 5, question: 'Have you provided GitHub/demo/live links for your projects?', tip: 'If someone can open and view your project, trust builds instantly.' },
+      { id: 'impact-metrics', category: 'Impact', weight: 3, question: 'Have you included impact metrics in your internship/experience bullets?', tip: 'Work without stated impact looks generic.' },
+      { id: 'keywords-from-jd', category: 'Impact', weight: 3, question: 'Have you naturally included keywords from your target role in the resume?', tip: 'JD-aligned keywords are helpful for both ATS and recruiters.' },
+      { id: 'positions-achievements', category: 'Impact', weight: 3, question: 'Have you added relevant positions of responsibility or achievements?', tip: 'Leadership or hackathon achievements can be strong signals in a placement context.' },
+      { id: 'proof-of-results', category: 'Impact', weight: 3, question: 'Kya tumne “what changed because of your work” clearly bataya hai?', tip: 'Result-oriented bullet likho: reduced, improved, increased, automated.' },
+      { id: 'bullet-not-paragraph', category: 'Polish', weight: 2.6667, question: 'Are you using concise bullet points instead of paragraphs?', tip: 'Recruiters scan — paragraphs usually get skipped.' },
+      { id: 'education-clean', category: 'Polish', weight: 2.6667, question: 'Is your education section concise and neatly formatted?', tip: 'College, degree, CGPA, batch — keep only the essential info.' },
+      { id: 'peer-review', category: 'Polish', weight: 2.6666, question: 'Have you had a friend, mentor, or senior do a final review?', tip: 'Fresh eyes catch hidden mistakes you might have missed.' }
+    ];
+
+    const resumeAnswers = {};
+    const resumeQuestionsEl = document.getElementById('resume-questions');
+    const completionPill = document.getElementById('completion-pill');
+    const scoreDonut = document.getElementById('score-donut');
+    const resumeScoreEl = document.getElementById('resume-score');
+    const scoreLabel = document.getElementById('score-label');
+    const scoreMessage = document.getElementById('score-message');
+    const breakdownList = document.getElementById('breakdown-list');
+    const resumeTips = document.getElementById('resume-tips');
+    const resumeMiniStats = document.getElementById('resume-mini-stats');
+
+    function renderResumeQuestions() {
+      resumeQuestionsEl.innerHTML = resumeQuestions.map((item, index) => `
+        <div class="question-item">
+          <div class="question-meta">
+            <span>Q${index + 1}</span>
+            <span>${item.category} • ${item.weight.toFixed(1)} pts</span>
+          </div>
+          <h4>${item.question}</h4>
+          <div class="yesno">
+            <button class="toggle-btn ${resumeAnswers[item.id] === 'yes' ? 'active-yes' : ''}" data-id="${item.id}" data-answer="yes" type="button">Yes</button>
+            <button class="toggle-btn ${resumeAnswers[item.id] === 'no' ? 'active-no' : ''}" data-id="${item.id}" data-answer="no" type="button">No</button>
+          </div>
+        </div>
+      `).join('');
+
+      resumeQuestionsEl.querySelectorAll('.toggle-btn').forEach((button) => {
+        button.addEventListener('click', () => {
+          resumeAnswers[button.dataset.id] = button.dataset.answer;
+          renderResumeQuestions();
+          updateResumeScore();
+        });
+      });
+    }
+
+    function updateResumeScore() {
+      const categories = {};
+      let answered = 0;
+      let score = 0;
+      const misses = [];
+
+      resumeQuestions.forEach((item) => {
+        if (!categories[item.category]) {
+          categories[item.category] = { score: 0, max: 0 };
+        }
+        categories[item.category].max += item.weight;
+
+        const answer = resumeAnswers[item.id];
+        if (answer) answered += 1;
+        if (answer === 'yes') {
+          score += item.weight;
+          categories[item.category].score += item.weight;
+        } else if (answer === 'no') {
+          misses.push(item);
+        }
+      });
+
+      const roundedScore = Math.round(score);
+      completionPill.textContent = `${answered} / ${resumeQuestions.length} answered`;
+      scoreDonut.style.setProperty('--score', roundedScore);
+      resumeScoreEl.textContent = roundedScore;
+
+      let label = 'Resume score';
+      let message = 'Keep answering questions to refine your score.';
+
+      if (roundedScore >= 85) {
+        label = 'Strong shortlist potential';
+        message = 'Solid resume. Now maintain role-specific tailoring and sharp project bullets.';
+      } else if (roundedScore >= 70) {
+        label = 'Good base, needs polish';
+        message = 'Good foundation, but you can strengthen recruiter impact and ATS alignment further.';
+      } else if (roundedScore >= 50) {
+        label = 'Average, upgrade needed';
+        message = 'There is value here, but structure, links, metrics, and clarity need improvement.';
+      } else if (answered > 0) {
+        label = 'Rebuild this before applying';
+        message = 'This resume is sending weak signals right now. Start with format, projects, and quantified impact.';
+      }
+
+      scoreLabel.textContent = label;
+      scoreMessage.textContent = message;
+
+      breakdownList.innerHTML = Object.entries(categories).map(([name, data]) => {
+        const percent = data.max ? (data.score / data.max) * 100 : 0;
+        return `
+          <div class="breakdown-row">
+            <div class="breakdown-head">
+              <span>${name}</span>
+              <span>${Math.round(data.score)} / ${Math.round(data.max)}</span>
+            </div>
+            <div class="bar"><div class="bar-fill" style="width:${percent}%;"></div></div>
+          </div>
+        `;
+      }).join('');
+
+      const tipsToShow = misses.slice(0, 6);
+      resumeTips.innerHTML = tipsToShow.length
+        ? tipsToShow.map((item) => `<div class="smart-tip"><strong>${item.category}</strong>${item.tip}</div>`).join('')
+        : `<div class="smart-tip"><strong>Nice work</strong>Based on your answers so far, your resume structure looks quite healthy.</div>`;
+
+      const yesCount = Object.values(resumeAnswers).filter((value) => value === 'yes').length;
+      const noCount = Object.values(resumeAnswers).filter((value) => value === 'no').length;
+      resumeMiniStats.innerHTML = `
+        <div class="mini-stat"><span>Yes answers</span><strong>${yesCount}</strong></div>
+        <div class="mini-stat"><span>No answers</span><strong>${noCount}</strong></div>
+        <div class="mini-stat"><span>Unanswered</span><strong>${resumeQuestions.length - answered}</strong></div>
+        <div class="mini-stat"><span>Priority fix area</span><strong>${tipsToShow[0] ? tipsToShow[0].category : 'Keep polishing'}</strong></div>
+      `;
+    }
+
+    renderResumeQuestions();
+    updateResumeScore();
+
+    const interviewQuestions = [
+      { topic: 'DSA', question: 'What is the major difference between an Array and a Linked List?', keyPoints: ['contiguous memory', 'dynamic insertion deletion', 'random access', 'extra pointer memory'], modelAnswer: 'An array uses contiguous memory, enabling fast random access. A linked list has flexible insertion and deletion, but traversal is sequential and extra pointer memory is needed.' },
+      { topic: 'DSA', question: 'Why is HashMap average O(1) and when can worst case become O(n)?', keyPoints: ['hashing', 'bucket index', 'collisions', 'bad hash or many collisions'], modelAnswer: 'On average, a key is hashed directly to a bucket. If there are too many collisions or a poor hash function, the bucket chain must be scanned, making worst case O(n).' },
+      { topic: 'DSA', question: 'When can you use Binary Search?', keyPoints: ['sorted data', 'divide search space', 'middle element', 'O(log n)'], modelAnswer: 'Binary Search is only reliable on sorted data. At each step the middle element is compared and the search space is halved, giving O(log n) complexity.' },
+      { topic: 'DSA', question: 'Give real-world use cases of Stack and Queue.', keyPoints: ['LIFO', 'FIFO', 'function call stack', 'task scheduling or buffering'], modelAnswer: 'A Stack follows LIFO, like function calls or undo operations. A Queue follows FIFO, like printer jobs, BFS traversal, or task scheduling.' },
+      { topic: 'DSA', question: 'What are the trade-offs between recursion and iteration?', keyPoints: ['readability', 'call stack', 'base case', 'space overhead'], modelAnswer: 'Recursion can make code elegant but uses extra call stack space. Iteration is generally more memory-efficient but can be less intuitive for naturally recursive problems.' },
+      { topic: 'DSA', question: 'Why is Merge Sort considered stable?', keyPoints: ['relative order', 'equal elements', 'merge step', 'stable sorting'], modelAnswer: 'A stable sort preserves the relative order of equal elements. When the merge step is carefully implemented, equal elements stay in their original order, making Merge Sort stable.' },
+      { topic: 'DSA', question: 'What is Quick Sort\'s worst case and when does it occur?', keyPoints: ['O(n^2)', 'bad pivot', 'already sorted input', 'unbalanced partitions'], modelAnswer: 'Quick Sort\'s worst case is O(n²) when the pivot is repeatedly chosen poorly and partitions are highly unbalanced, such as selecting the first/last element on an already sorted array.' },
+      { topic: 'DSA', question: 'What is the core difference between BFS and DFS?', keyPoints: ['queue', 'stack or recursion', 'level order', 'depth first'], modelAnswer: 'BFS explores level by level using a queue. DFS follows one path all the way to depth using a stack or recursion.' },
+      { topic: 'DSA', question: 'When do you apply Dynamic Programming?', keyPoints: ['overlapping subproblems', 'optimal substructure', 'memoization', 'tabulation'], modelAnswer: 'DP is useful when a problem has both overlapping subproblems and optimal substructure. Memoization or tabulation is used to avoid repeated computation.' },
+      { topic: 'DSA', question: 'How is a Heap used in top-K problems?', keyPoints: ['priority queue', 'maintain K elements', 'min heap or max heap', 'efficient insert remove'], modelAnswer: 'Top-K problems typically use a heap because it efficiently maintains K elements. Whether to use a min-heap or max-heap depends on the problem statement.' },
+      { topic: 'DSA', question: 'What type of problems is a Trie useful for?', keyPoints: ['prefix search', 'dictionary words', 'autocomplete', 'character by character'], modelAnswer: 'A Trie is powerful for prefix-based problems such as autocomplete, word dictionary lookup, prefix matching, and lexicographic search.' },
+      { topic: 'DSA', question: 'What is the intuition behind the Sliding Window pattern?', keyPoints: ['contiguous range', 'expand and shrink', 'reuse previous work', 'subarray substring'], modelAnswer: 'Sliding Window is used for contiguous subarray or substring problems. By expanding and shrinking the window, previous computations are reused, giving better performance than brute force.' },
+
+      { topic: 'OS', question: 'What is the difference between a Process and a Thread?', keyPoints: ['independent memory', 'shared memory within process', 'lightweight', 'context switching'], modelAnswer: 'A process has its own address space, while threads within the same process share memory. Threads are lightweight and context-switching between them is comparatively faster.' },
+      { topic: 'OS', question: 'What is context switching?', keyPoints: ['cpu switches tasks', 'save restore state', 'scheduler', 'overhead'], modelAnswer: 'In context switching, the CPU saves the state of a running task and restores the state of another. It is essential for multitasking but introduces overhead.' },
+      { topic: 'OS', question: 'What are the 4 necessary conditions for a deadlock?', keyPoints: ['mutual exclusion', 'hold and wait', 'no preemption', 'circular wait'], modelAnswer: 'A deadlock is possible only when all four conditions hold simultaneously: mutual exclusion, hold and wait, no preemption, and circular wait.' },
+      { topic: 'OS', question: 'Explain the difference between Paging and Segmentation.', keyPoints: ['fixed size pages', 'variable size segments', 'logical division', 'external fragmentation'], modelAnswer: 'Paging divides memory into fixed-size blocks and reduces external fragmentation. Segmentation is based on logical units, but variable sizes can lead to external fragmentation.' },
+      { topic: 'OS', question: 'What is the main idea behind Virtual Memory?', keyPoints: ['illusion of large memory', 'disk as extension', 'pages swap', 'demand paging'], modelAnswer: 'Virtual memory gives programs the illusion of a larger memory space. Active pages stay in RAM while the rest sit on disk and are loaded on demand.' },
+      { topic: 'OS', question: 'What is the difference between Starvation and Deadlock?', keyPoints: ['indefinite waiting', 'resource allocation unfairness', 'deadlock cycle', 'progress blocked'], modelAnswer: 'Starvation occurs due to unfair scheduling where a task waits indefinitely. In a deadlock, processes are stuck in a circular dependency and no progress is made.' },
+      { topic: 'OS', question: 'What is the difference between a Mutex and a Semaphore?', keyPoints: ['ownership', 'binary vs counting', 'critical section', 'synchronization'], modelAnswer: 'A mutex is an ownership-based lock typically released by the same thread that acquired it. A semaphore is used for signaling or resource counting and can be binary or counting.' },
+      { topic: 'OS', question: 'What is the Round Robin concept in CPU scheduling?', keyPoints: ['time quantum', 'fairness', 'preemption', 'response time'], modelAnswer: 'Round Robin gives each process a fixed time quantum. When the quantum expires, the process is preempted and moved to the end of the queue, improving fairness and response time.' },
+      { topic: 'OS', question: 'What is thrashing?', keyPoints: ['too many page faults', 'cpu low utilization', 'constant swapping', 'memory pressure'], modelAnswer: 'Thrashing occurs when the system spends more time handling page faults than doing actual execution. It is usually caused by memory pressure or a high degree of multiprogramming.' },
+      { topic: 'OS', question: 'What is the difference between User mode and Kernel mode?', keyPoints: ['privileged instructions', 'system calls', 'protection', 'hardware access'], modelAnswer: 'User mode is restricted and cannot run privileged instructions directly. Kernel mode allows full hardware access and is where the OS performs critical operations.' },
+
+      { topic: 'DBMS', question: 'What is the difference between a Primary Key and a Foreign Key?', keyPoints: ['unique identifier', 'referential integrity', 'parent child relation', 'duplicates not allowed in primary key'], modelAnswer: 'A primary key uniquely identifies every row in a table. A foreign key links one table to another and maintains referential integrity.' },
+      { topic: 'DBMS', question: 'What is the purpose of Normalization?', keyPoints: ['reduce redundancy', 'avoid anomalies', 'structured schema', 'decompose tables'], modelAnswer: 'Normalization reduces data redundancy and avoids update, insert, and delete anomalies by logically decomposing tables.' },
+      { topic: 'DBMS', question: 'What is an Index and how does it speed up queries?', keyPoints: ['faster lookup', 'extra storage', 'b-tree or hash', 'avoid full table scan'], modelAnswer: 'An index is an auxiliary structure that speeds up lookups by letting the database avoid a full table scan, though it adds extra cost on writes.' },
+      { topic: 'DBMS', question: 'What is the difference between a Clustered and a Non-clustered Index?', keyPoints: ['physical order', 'separate structure', 'only one clustered', 'multiple non clustered'], modelAnswer: 'A clustered index affects the physical order of the data, so only one can exist per table. A non-clustered index maintains a separate structure and multiple can exist.' },
+      { topic: 'DBMS', question: 'Explain the ACID properties.', keyPoints: ['atomicity', 'consistency', 'isolation', 'durability'], modelAnswer: 'Atomicity ensures a transaction is all-or-nothing. Consistency maintains a valid state. Isolation keeps concurrent transactions safe from each other. Durability guarantees committed data persists.' },
+      { topic: 'DBMS', question: 'What is the idea behind transaction isolation levels?', keyPoints: ['dirty read', 'non repeatable read', 'phantom read', 'tradeoff consistency performance'], modelAnswer: 'Isolation levels define how visible concurrent transactions are to each other. Lower isolation can improve performance but may allow anomalies.' },
+      { topic: 'DBMS', question: 'What is the difference between INNER JOIN and LEFT JOIN?', keyPoints: ['matching rows only', 'left side all rows', 'nulls for missing match', 'join condition'], modelAnswer: 'INNER JOIN returns only matching rows. LEFT JOIN keeps all rows from the left table and fills in nulls where the right side has no match.' },
+      { topic: 'DBMS', question: 'When is Denormalization useful?', keyPoints: ['performance tradeoff', 'redundancy accepted', 'read heavy systems', 'fewer joins'], modelAnswer: 'Denormalization is useful when read performance is critical and extra joins are costly. Accepting some redundancy can make queries simpler and faster.' },
+      { topic: 'DBMS', question: 'When do you use a Composite Key?', keyPoints: ['multiple columns', 'together unique', 'junction tables', 'relationship modeling'], modelAnswer: 'A composite key is used when no single column can guarantee uniqueness and multiple columns together uniquely identify a row, such as in many-to-many junction tables.' },
+      { topic: 'DBMS', question: 'Give 3 practical steps to optimize a SQL query.', keyPoints: ['check execution plan', 'add right indexes', 'avoid select star', 'filter early'], modelAnswer: 'Check the execution plan, add the right indexes, avoid selecting unnecessary columns, and apply filters early. Both query design and schema tuning are important.' },
+
+      { topic: 'CN', question: 'What is the purpose of the OSI model?', keyPoints: ['layered communication', 'modularity', 'standardization', 'troubleshooting'], modelAnswer: 'The OSI model divides networking into layers, making communication modular and standardized. Troubleshooting also becomes easier because the layer where an issue occurs can be isolated.' },
+      { topic: 'CN', question: 'What is the basic difference between TCP and UDP?', keyPoints: ['connection oriented', 'reliable', 'faster but unreliable', 'ordering'], modelAnswer: 'TCP is connection-oriented and reliable, handling ordering and retransmission. UDP is lightweight and fast but does not guarantee delivery.' },
+      { topic: 'CN', question: 'Explain the three-way handshake.', keyPoints: ['syn', 'syn ack', 'ack', 'connection establishment'], modelAnswer: 'To establish a TCP connection, the client sends SYN, the server replies with SYN-ACK, and the client sends a final ACK. This synchronizes both sides.' },
+      { topic: 'CN', question: 'What is the difference between HTTP and HTTPS?', keyPoints: ['encryption', 'tls ssl', 'security', 'certificate'], modelAnswer: 'HTTPS is the secure version of HTTP that uses TLS/SSL to encrypt data, reducing the risk of interception and tampering.' },
+      { topic: 'CN', question: 'What are the roles of an IP address and a MAC address?', keyPoints: ['logical address', 'physical address', 'routing', 'local network delivery'], modelAnswer: 'An IP address is a logical address used for routing. A MAC address is the physical device identifier used for local network delivery.' },
+      { topic: 'CN', question: 'What does DNS do?', keyPoints: ['domain to ip', 'name resolution', 'human friendly', 'distributed system'], modelAnswer: 'DNS resolves domain names into IP addresses so humans can use readable names. It is a distributed, hierarchical system.' },
+      { topic: 'CN', question: 'Why do we use subnetting?', keyPoints: ['network segmentation', 'efficient ip use', 'broadcast reduction', 'security or management'], modelAnswer: 'Subnetting divides a network into smaller logical parts, improving IP management, reducing broadcast traffic, and increasing control.' },
+      { topic: 'CN', question: 'What is the difference between a Router and a Switch?', keyPoints: ['different networks', 'same network frames', 'ip vs mac', 'broadcast domains'], modelAnswer: 'A switch forwards frames within the same LAN based on MAC addresses. A router connects different networks and performs IP routing.' },
+      { topic: 'CN', question: 'What are common reasons for packet loss?', keyPoints: ['congestion', 'hardware issues', 'wireless interference', 'misconfiguration'], modelAnswer: 'Packet loss can be caused by congestion, faulty hardware, wireless interference, cable issues, or misconfiguration. Multiple factors can combine in real systems.' },
+      { topic: 'CN', question: 'What is the basic use case of a CDN?', keyPoints: ['cache content near users', 'lower latency', 'better availability', 'traffic distribution'], modelAnswer: 'A CDN caches content on edge servers closest to users, reducing latency and allowing large amounts of traffic to be handled more effectively.' },
+
+      { topic: 'HR', question: 'Tell me about yourself — how would you answer briefly?', keyPoints: ['present background', 'skills relevant to role', 'projects or impact', 'why fit'], modelAnswer: 'The best answer is concise: current background, relevant skills, 1-2 strong projects or experiences, and why you are a good fit. Structure it like a resume summary.' },
+      { topic: 'HR', question: 'Why should we hire you?', keyPoints: ['role fit', 'evidence from work', 'learning mindset', 'value to company'], modelAnswer: 'This answer needs specific proof, not just generic confidence. Connect role-relevant skills, projects, and fast learning ability to the value you bring to the company.' },
+      { topic: 'HR', question: 'What are your strengths?', keyPoints: ['real strengths', 'evidence', 'relevant to job', 'avoid clichés'], modelAnswer: 'Mention strengths you can back up with examples — like problem solving, ownership, consistency, or fast learning. Adding a short proof for each point is best.' },
+      { topic: 'HR', question: 'What is your weakness and how are you working on it?', keyPoints: ['real but safe weakness', 'self awareness', 'improvement plan', 'not core role blocker'], modelAnswer: 'Your weakness should be honest but controlled. Mention a weakness where you can already describe the practical steps you are taking to improve it.' },
+      { topic: 'HR', question: 'Where do you see yourself in 5 years?', keyPoints: ['growth', 'technical depth', 'ownership', 'alignment with company'], modelAnswer: 'The answer should be aspirational but grounded. Frame it around technical growth, greater ownership, and business impact.' },
+      { topic: 'HR', question: 'Why do you want to join our company?', keyPoints: ['company research', 'product or culture', 'learning opportunity', 'specific reasons'], modelAnswer: 'Give a company-specific answer. Mention concrete reasons such as the product, engineering culture, scale, learning scope, or mission.' },
+      { topic: 'HR', question: 'How would you handle rejection?', keyPoints: ['maturity', 'feedback', 'improvement', 'resilience'], modelAnswer: 'The professional answer is to treat rejection as a feedback signal, identify preparation gaps, and improve for the next attempt.' },
+      { topic: 'HR', question: 'How do you handle team conflict?', keyPoints: ['listen first', 'clarify goal', 'solve professionally', 'communication'], modelAnswer: 'In a conflict, first clarify the problem and expectations, avoid blame, and focus on the shared goal. Professional communication is key.' },
+      { topic: 'HR', question: 'Can you work in a fast-paced environment?', keyPoints: ['prioritization', 'adaptability', 'communication', 'examples'], modelAnswer: 'Just saying yes is not enough. Explain how you handle it with prioritization, ownership, and a concrete past example.' },
+
+      { topic: 'Behavioral', question: 'Give an example of a difficult bug you solved.', keyPoints: ['situation task action result', 'debugging method', 'root cause', 'impact'], modelAnswer: 'Use the STAR structure: what was the issue, what was your role, how did you debug it, what was the root cause, and what was the impact of the fix.' },
+      { topic: 'Behavioral', question: 'Was there a time a deadline was at risk? How did you recover?', keyPoints: ['prioritize work', 'communicate early', 'scope management', 'ownership'], modelAnswer: 'The key is early communication and a recovery plan. Show that you spotted the risk, adjusted scope or approach, and recovered the delivery.' },
+      { topic: 'Behavioral', question: 'Tell me about a time you quickly learned something new.', keyPoints: ['learning speed', 'self driven', 'application', 'result'], modelAnswer: 'A strong answer includes both fast learning and a practical application with an outcome. Simply watching a course is not enough.' },
+      { topic: 'Behavioral', question: 'Tell me about feedback that was tough to hear initially.', keyPoints: ['openness', 'reflection', 'behavior change', 'positive outcome'], modelAnswer: 'Show maturity here: you did not take it personally, you understood it objectively, and you improved your behavior or process as a result.' },
+      { topic: 'Behavioral', question: 'Tell me about a project failure and what you learned.', keyPoints: ['ownership', 'learning', 'what went wrong', 'what changed after'], modelAnswer: 'When discussing a failure, do not shift blame. Focus on what went wrong, what you learned, and how you improved the process next time.' },
+      { topic: 'Behavioral', question: 'How do you approach disagreement within a team?', keyPoints: ['data driven', 'respect', 'shared goal', 'compromise if needed'], modelAnswer: 'Treat disagreement as a decision problem, not a personal one. Lead the discussion based on data, user impact, and team goals.' },
+      { topic: 'Behavioral', question: 'Tell me about a time you showed leadership without a formal title.', keyPoints: ['initiative', 'ownership', 'help others', 'measurable result'], modelAnswer: 'Leadership is not just a title. Taking initiative, removing blockers, coordinating, and driving results is a strong example.' },
+      { topic: 'Behavioral', question: 'How do you manage multiple priorities arriving at the same time?', keyPoints: ['urgency vs importance', 'communication', 'tracking', 'tradeoffs'], modelAnswer: 'Priority management means ranking by impact, deadline, and dependency. Clear communication and a tracking system are important.' },
+      { topic: 'Behavioral', question: 'Tell me about a time you improved a process.', keyPoints: ['identify pain point', 'propose change', 'implementation', 'time or quality impact'], modelAnswer: 'A process improvement answer should clearly show the problem, the change, and a measurable impact — such as time saved, bug reduction, or a smoother workflow.' }
+    ];
+
+    const interviewState = {
+      queue: [],
+      current: null,
+      currentTopic: '',
+      answered: 0,
+      totalScore: 0,
+      streak: 0,
+      bestStreak: 0,
+      timerEnabled: false,
+      timeLeft: 90,
+      timerId: null,
+      submittedForCurrent: false
+    };
+
+    const topicSelect = document.getElementById('topic-select');
+    const timerToggle = document.getElementById('timer-toggle');
+    const startInterviewBtn = document.getElementById('start-interview');
+    const nextQuestionBtn = document.getElementById('next-question');
+    const submitAnswerBtn = document.getElementById('submit-answer');
+    const answerInput = document.getElementById('answer-input');
+    const questionBadge = document.getElementById('question-badge');
+    const timerPill = document.getElementById('timer-pill');
+    const liveQuestion = document.getElementById('live-question');
+    const feedbackCard = document.getElementById('feedback-card');
+    const scoreFeedback = document.getElementById('score-feedback');
+    const keyPointsEl = document.getElementById('key-points');
+    const modelAnswerEl = document.getElementById('model-answer');
+    const questionBankCount = document.getElementById('question-bank-count');
+    const currentTopicLabel = document.getElementById('current-topic-label');
+    const answeredCountEl = document.getElementById('answered-count');
+    const avgScoreEl = document.getElementById('avg-score');
+    const streakCountEl = document.getElementById('streak-count');
+    const bestStreakCountEl = document.getElementById('best-streak-count');
+
+    function shuffle(list) {
+      const clone = [...list];
+      for (let i = clone.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [clone[i], clone[j]] = [clone[j], clone[i]];
+      }
+      return clone;
+    }
+
+    function resetTimer() {
+      clearInterval(interviewState.timerId);
+      interviewState.timerId = null;
+      interviewState.timeLeft = 90;
+      updateTimerPill();
+    }
+
+    function updateTimerPill() {
+      if (!interviewState.timerEnabled) {
+        timerPill.textContent = 'Timer off';
+        timerPill.classList.remove('danger');
+        return;
+      }
+
+      timerPill.textContent = `⏱ ${interviewState.timeLeft}s left`;
+      timerPill.classList.toggle('danger', interviewState.timeLeft <= 20);
+    }
+
+    function startTimer() {
+      resetTimer();
+      if (!interviewState.timerEnabled) return;
+
+      interviewState.timerId = setInterval(() => {
+        interviewState.timeLeft -= 1;
+        updateTimerPill();
+
+        if (interviewState.timeLeft <= 0) {
+          clearInterval(interviewState.timerId);
+          interviewState.timerId = null;
+          if (!interviewState.submittedForCurrent) {
+            submitCurrentAnswer(true);
+          }
+        }
+      }, 1000);
+    }
+
+    function updateInterviewStats() {
+      currentTopicLabel.textContent = interviewState.currentTopic || '—';
+      answeredCountEl.textContent = interviewState.answered;
+      const avg = interviewState.answered ? (interviewState.totalScore / interviewState.answered).toFixed(1) : '0';
+      avgScoreEl.textContent = `${avg}/10`;
+      streakCountEl.textContent = interviewState.streak;
+      bestStreakCountEl.textContent = interviewState.bestStreak;
+      questionBankCount.textContent = interviewQuestions.length;
+    }
+
+    function loadNextQuestion(resetQueueIfNeeded = true) {
+      if (!interviewState.queue.length) {
+        if (!resetQueueIfNeeded) return;
+        interviewState.queue = shuffle(interviewQuestions.filter((q) => q.topic === interviewState.currentTopic));
+      }
+
+      interviewState.current = interviewState.queue.shift() || null;
+      interviewState.submittedForCurrent = false;
+      feedbackCard.classList.remove('show');
+      answerInput.value = '';
+
+      if (!interviewState.current) {
+        liveQuestion.textContent = 'No questions available for this topic.';
+        questionBadge.textContent = 'Empty topic';
+        resetTimer();
+        return;
+      }
+
+      questionBadge.textContent = `${interviewState.current.topic} • Random question`;
+      liveQuestion.textContent = interviewState.current.question;
+      startTimer();
+    }
+
+    function getKeywordCoverage(answer, keyPoints) {
+      const normalized = answer.toLowerCase();
+      let covered = 0;
+
+      keyPoints.forEach((point) => {
+        const words = point.toLowerCase().split(/\s+/).filter((word) => word.length > 2);
+        const hit = words.some((word) => normalized.includes(word));
+        if (hit) covered += 1;
+      });
+
+      return keyPoints.length ? covered / keyPoints.length : 0;
+    }
+
+    function submitCurrentAnswer(timeUp = false) {
+      if (!interviewState.current || interviewState.submittedForCurrent) return;
+
+      interviewState.submittedForCurrent = true;
+      clearInterval(interviewState.timerId);
+      interviewState.timerId = null;
+
+      const answer = answerInput.value.trim();
+      const coverage = getKeywordCoverage(answer, interviewState.current.keyPoints);
+      const score = Math.max(answer ? 1 : 0, Math.round(coverage * 10));
+
+      interviewState.answered += 1;
+      interviewState.totalScore += score;
+
+      if (score >= 7) {
+        interviewState.streak += 1;
+      } else {
+        interviewState.streak = 0;
+      }
+      interviewState.bestStreak = Math.max(interviewState.bestStreak, interviewState.streak);
+      updateInterviewStats();
+
+      const missingPoints = interviewState.current.keyPoints.filter((point) => {
+        const words = point.toLowerCase().split(/\s+/).filter((word) => word.length > 2);
+        return !words.some((word) => answer.toLowerCase().includes(word));
+      });
+
+      scoreFeedback.innerHTML = `
+        <strong>${timeUp ? 'Time up!' : 'Answer reviewed'}</strong>
+        <p style="color:var(--muted);margin-bottom:8px;">Approx score: <span style="color:#BFDBFE;font-weight:700;">${score}/10</span> based on keyword coverage.</p>
+        <p style="color:var(--muted);">${missingPoints.length ? `Missed focus areas: ${missingPoints.join(', ')}` : 'Nice — you covered almost all the core points.'}</p>
+      `;
+
+      keyPointsEl.innerHTML = interviewState.current.keyPoints.map((point) => `<span class="chip">${point}</span>`).join('');
+      modelAnswerEl.innerHTML = `<strong>Model answer / direction</strong><p style="color:var(--muted);">${interviewState.current.modelAnswer}</p>`;
+      feedbackCard.classList.add('show');
+      updateTimerPill();
+    }
+
+    startInterviewBtn.addEventListener('click', () => {
+      interviewState.currentTopic = topicSelect.value;
+      interviewState.timerEnabled = timerToggle.checked;
+      interviewState.queue = shuffle(interviewQuestions.filter((q) => q.topic === interviewState.currentTopic));
+      loadNextQuestion(false);
+      updateInterviewStats();
+    });
+
+    nextQuestionBtn.addEventListener('click', () => {
+      if (!interviewState.currentTopic) {
+        interviewState.currentTopic = topicSelect.value;
+        interviewState.timerEnabled = timerToggle.checked;
+        interviewState.queue = shuffle(interviewQuestions.filter((q) => q.topic === interviewState.currentTopic));
+      }
+      loadNextQuestion();
+      updateInterviewStats();
+    });
+
+    submitAnswerBtn.addEventListener('click', () => submitCurrentAnswer(false));
+    timerToggle.addEventListener('change', () => {
+      interviewState.timerEnabled = timerToggle.checked;
+      updateTimerPill();
+    });
+
+    questionBankCount.textContent = interviewQuestions.length;
+    updateInterviewStats();
+    updateTimerPill();
+
+    window.CWF_AI_TOOLS = {
+      resumeQuestionCount: resumeQuestions.length,
+      interviewQuestionCount: interviewQuestions.length
+    };
+  </script>
+</body>
+</html>

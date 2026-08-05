@@ -1,0 +1,1095 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weekly Challenge — CodeWithFaizan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #080D1A;
+      --bg-2: #0D1526;
+      --bg-card: #111827;
+      --border: rgba(59, 130, 246, 0.15);
+      --blue: #3B82F6;
+      --green: #22C55E;
+      --white: #F8FAFC;
+      --muted: #94A3B8;
+      --dim: #475569;
+      --font-display: "Space Grotesk", sans-serif;
+      --font-body: "Inter", sans-serif;
+      --font-mono: "JetBrains Mono", monospace;
+      --shadow: 0 24px 60px rgba(2, 6, 23, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--white);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(59, 130, 246, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(59, 130, 246, 0.05) 1px, transparent 1px);
+      background-size: 58px 58px;
+      pointer-events: none;
+      z-index: -1;
+    }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+    button, textarea, select { font: inherit; }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-thumb { background: rgba(59, 130, 246, 0.55); border-radius: 999px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: rgba(8, 13, 26, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .logo {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+    .logo-bracket { color: var(--blue); }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    .nav-links a {
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+    .nav-links a:hover,
+    .nav-links a:focus-visible { color: var(--white); }
+    .nav-cta {
+      background: var(--blue);
+      color: var(--white) !important;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 700 !important;
+      box-shadow: 0 10px 24px rgba(59, 130, 246, 0.22);
+    }
+    .hamburger {
+      display: none;
+      background: none;
+      border: 0;
+      cursor: pointer;
+      padding: 6px;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .hamburger span {
+      width: 24px;
+      height: 2px;
+      background: var(--white);
+      border-radius: 999px;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 110px 24px 80px;
+    }
+    .page-hero {
+      display: grid;
+      grid-template-columns: 1.45fr 0.95fr;
+      gap: 28px;
+      align-items: stretch;
+      margin-bottom: 32px;
+    }
+    .hero-card,
+    .card {
+      background: linear-gradient(180deg, rgba(17, 24, 39, 0.96), rgba(13, 21, 38, 0.98));
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+    }
+    .hero-card { padding: 32px; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(59, 130, 246, 0.24);
+      background: rgba(59, 130, 246, 0.1);
+      color: #bfdbfe;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      margin-bottom: 16px;
+    }
+    h1, h2, h3 {
+      font-family: var(--font-display);
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+    }
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 4.1rem);
+      margin-bottom: 16px;
+    }
+    .hero-copy p,
+    .muted { color: var(--muted); }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 22px 0 26px;
+    }
+    .meta-chip {
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: rgba(8, 13, 26, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      font-size: 0.92rem;
+      color: #dbeafe;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border-radius: 12px;
+      padding: 12px 18px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: var(--blue);
+      color: var(--white);
+      box-shadow: 0 12px 32px rgba(59, 130, 246, 0.24);
+    }
+    .btn-secondary {
+      background: rgba(59, 130, 246, 0.12);
+      border-color: rgba(59, 130, 246, 0.22);
+      color: #dbeafe;
+    }
+    .btn-ghost {
+      background: rgba(15, 23, 42, 0.9);
+      border-color: rgba(148, 163, 184, 0.18);
+      color: var(--white);
+    }
+
+    .info-panel {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      justify-content: space-between;
+    }
+    .timer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .timer-box {
+      padding: 16px 12px;
+      border-radius: 18px;
+      background: rgba(8, 13, 26, 0.84);
+      border: 1px solid rgba(59, 130, 246, 0.18);
+      text-align: center;
+    }
+    .timer-box strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: clamp(1.4rem, 4vw, 2rem);
+      color: var(--green);
+    }
+    .timer-box span {
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .challenge-note {
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(34, 197, 94, 0.08);
+      border: 1px solid rgba(34, 197, 94, 0.18);
+      color: #dcfce7;
+      font-size: 0.95rem;
+    }
+
+    .section { margin-top: 34px; }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .section-head h2 { font-size: clamp(1.6rem, 3vw, 2.4rem); }
+    .content-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(290px, 0.9fr);
+      gap: 24px;
+      align-items: start;
+    }
+    .card { padding: 28px; }
+    .card h2 { font-size: 1.8rem; margin-bottom: 12px; }
+    .card h3 { font-size: 1.18rem; margin-bottom: 10px; }
+    .challenge-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: start;
+      margin-bottom: 18px;
+    }
+    .difficulty {
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      background: rgba(34, 197, 94, 0.12);
+      color: #bbf7d0;
+      font-family: var(--font-mono);
+      white-space: nowrap;
+    }
+    .split-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+    .mini-card {
+      padding: 18px;
+      background: rgba(8, 13, 26, 0.7);
+      border: 1px solid rgba(148, 163, 184, 0.12);
+      border-radius: 18px;
+    }
+    .mini-card ul { list-style: disc; padding-left: 18px; color: var(--muted); }
+    .example-block {
+      margin-top: 18px;
+      display: grid;
+      gap: 12px;
+    }
+    .example {
+      padding: 16px;
+      background: rgba(15, 23, 42, 0.94);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      border-radius: 16px;
+    }
+    .example code,
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+    }
+    .bullet-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .bullet-list li {
+      display: flex;
+      gap: 10px;
+      color: var(--muted);
+    }
+    .bullet-list li::before {
+      content: "✓";
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    .side-stack { display: grid; gap: 20px; }
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 18px 0;
+    }
+    .stat-box {
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(8, 13, 26, 0.74);
+      border: 1px solid rgba(148, 163, 184, 0.12);
+    }
+    .stat-box strong {
+      display: block;
+      font-size: 1.5rem;
+      font-family: var(--font-display);
+      color: var(--blue);
+    }
+    .stat-box span {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .small-note {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 10px;
+    }
+    .leaderboard-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .leaderboard-item {
+      display: grid;
+      grid-template-columns: 42px 1fr auto;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(8, 13, 26, 0.74);
+      border: 1px solid rgba(148, 163, 184, 0.12);
+    }
+    .avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(59, 130, 246, 0.18);
+      color: #dbeafe;
+      font-weight: 700;
+      font-family: var(--font-display);
+    }
+    .rank-pill {
+      font-family: var(--font-mono);
+      color: #bbf7d0;
+      font-size: 0.88rem;
+    }
+
+    .editor-shell {
+      position: relative;
+      min-height: 360px;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(59, 130, 246, 0.2);
+      background: #09101d;
+      margin-top: 16px;
+    }
+    .editor-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border-bottom: 1px solid rgba(59, 130, 246, 0.16);
+      background: rgba(13, 21, 38, 0.96);
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .editor-body {
+      position: relative;
+      min-height: 308px;
+    }
+    .code-preview,
+    #codeInput {
+      position: absolute;
+      inset: 0;
+      margin: 0;
+      padding: 18px;
+      width: 100%;
+      height: 100%;
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      line-height: 1.65;
+      white-space: pre-wrap;
+      word-break: break-word;
+      overflow: auto;
+    }
+    .code-preview {
+      pointer-events: none;
+      color: #e2e8f0;
+    }
+    #codeInput {
+      background: transparent;
+      border: 0;
+      outline: none;
+      resize: none;
+      color: transparent;
+      caret-color: var(--white);
+      z-index: 2;
+    }
+    .token-keyword { color: #93c5fd; }
+    .token-string { color: #86efac; }
+    .token-number { color: #fca5a5; }
+    .token-comment { color: #64748b; }
+    .token-function { color: #c4b5fd; }
+    .editor-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: center;
+      margin-top: 18px;
+    }
+    .editor-controls {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    select {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(8, 13, 26, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      color: var(--white);
+    }
+    #submissionStatus { color: var(--muted); font-size: 0.92rem; }
+
+    .archive-grid,
+    .rules-grid,
+    .share-grid {
+      display: grid;
+      gap: 16px;
+    }
+    .archive-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      margin-top: 18px;
+    }
+    .archive-item {
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(17, 24, 39, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.12);
+    }
+    .archive-item span {
+      display: inline-flex;
+      font-family: var(--font-mono);
+      color: #bfdbfe;
+      font-size: 0.8rem;
+      margin-bottom: 10px;
+    }
+    .archive-item p { color: var(--muted); font-size: 0.93rem; margin-top: 8px; }
+
+    .rules-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin-top: 18px;
+    }
+    .rule-card {
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(8, 13, 26, 0.74);
+      border: 1px solid rgba(148, 163, 184, 0.12);
+    }
+    .rule-card strong {
+      display: block;
+      margin-bottom: 8px;
+      color: #dbeafe;
+    }
+    .rule-card p { color: var(--muted); font-size: 0.94rem; }
+
+    .share-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin-top: 14px;
+    }
+    .share-btn {
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      background: rgba(8, 13, 26, 0.74);
+      color: var(--white);
+      padding: 12px 14px;
+      border-radius: 14px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .share-btn:hover { border-color: rgba(59, 130, 246, 0.35); }
+
+    .footer {
+      border-top: 1px solid var(--border);
+      background: rgba(8, 13, 26, 0.96);
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 30px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .footer p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+    .footer-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      color: #dbeafe;
+    }
+
+    @media (max-width: 1024px) {
+      .page-hero,
+      .content-grid,
+      .split-grid,
+      .rules-grid,
+      .archive-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 780px) {
+      .nav-inner { padding: 12px 18px; }
+      .hamburger { display: flex; }
+      .nav-links {
+        position: absolute;
+        top: calc(100% + 1px);
+        left: 16px;
+        right: 16px;
+        background: rgba(13, 21, 38, 0.98);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 18px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(-8px);
+        transition: opacity 0.2s ease, transform 0.2s ease;
+      }
+      .nav-links.open {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0);
+      }
+      main { padding: 98px 16px 60px; }
+      .hero-card,
+      .card,
+      .info-panel { padding: 22px; }
+      .timer-grid,
+      .stat-grid,
+      .share-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 560px) {
+      .timer-grid,
+      .share-grid { grid-template-columns: 1fr 1fr; }
+      .section-head { align-items: start; flex-direction: column; }
+      .challenge-header { flex-direction: column; }
+      .editor-actions { align-items: stretch; }
+      .editor-controls { flex-direction: column; align-items: stretch; }
+      .btn, select { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="logo"><span class="logo-bracket">&lt;</span>CWF<span class="logo-bracket">/&gt;</span></a>
+      <ul class="nav-links">
+        <li><a href="dsa-tracker.html">DSA Tracker</a></li>
+        <li><a href="jobs.html">Jobs</a></li>
+        <li><a href="cs-notes.html">CS Notes</a></li>
+        <li><a href="company-oa.html">OA Prep</a></li>
+        <li><a href="roadmap.html">Roadmap</a></li>
+        <li><a href="ai-tools.html">AI Tools</a></li>
+        <li><a href="https://t.me/codewithfaizan1" target="_blank" class="nav-cta">Join Free</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <main>
+    <section class="page-hero">
+      <div class="hero-card hero-copy">
+        <div class="eyebrow">⚡ Weekly Coding Arena</div>
+        <h1>One problem each week. One new streak each week.</h1>
+        <p>
+          This week's challenge is placement style: smart use of prefix sum + hashmap. Forget easy brute force — this is the pattern that clears surprise rounds in interviews.
+        </p>
+        <div class="hero-meta">
+          <div class="meta-chip">Week <span id="weekLabel">31</span> Live</div>
+          <div class="meta-chip">Topic: Arrays + Prefix Sum</div>
+          <div class="meta-chip">Recommended Time: 35 min</div>
+        </div>
+        <div class="hero-actions">
+          <a href="#challenge" class="btn btn-primary">Solve Current Challenge</a>
+          <a href="#archive" class="btn btn-secondary">See Previous 8 Weeks</a>
+        </div>
+      </div>
+
+      <div class="hero-card info-panel">
+        <div>
+          <div class="eyebrow">⏳ Challenge closes on Sunday midnight</div>
+          <div class="timer-grid">
+            <div class="timer-box"><strong id="days">00</strong><span>Days</span></div>
+            <div class="timer-box"><strong id="hours">00</strong><span>Hours</span></div>
+            <div class="timer-box"><strong id="minutes">00</strong><span>Minutes</span></div>
+            <div class="timer-box"><strong id="seconds">00</strong><span>Seconds</span></div>
+          </div>
+        </div>
+        <div class="challenge-note">
+          Tip: If you solve it today, compare explanations by Sunday and polish your approach.
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="challenge">
+      <div class="content-grid">
+        <article class="card">
+          <div class="challenge-header">
+            <div>
+              <div class="eyebrow">Current Week's Problem</div>
+              <h2>Longest Balanced Binary Subarray</h2>
+            </div>
+            <div class="difficulty">Medium • Interview Favorite</div>
+          </div>
+          <p class="muted">
+            You are given a binary array filled with <span class="mono">0</span>s and <span class="mono">1</span>s.
+            Return the length of the longest contiguous subarray where the count of <span class="mono">0</span>s and <span class="mono">1</span>s is exactly equal.
+          </p>
+
+          <div class="example-block">
+            <div class="example">
+              <strong>Example 1</strong>
+              <p class="mono">Input: nums = [0, 1]</p>
+              <p class="mono">Output: 2</p>
+              <p class="muted">Simple case — the whole array is balanced.</p>
+            </div>
+            <div class="example">
+              <strong>Example 2</strong>
+              <p class="mono">Input: nums = [0, 1, 0]</p>
+              <p class="mono">Output: 2</p>
+              <p class="muted">The longest balanced subarray is either <span class="mono">[0,1]</span> or <span class="mono">[1,0]</span>.</p>
+            </div>
+            <div class="example">
+              <strong>Example 3</strong>
+              <p class="mono">Input: nums = [1, 1, 0, 0, 1, 0, 1, 1]</p>
+              <p class="mono">Output: 6</p>
+              <p class="muted">The longest range is found when a prefix difference repeats.</p>
+            </div>
+          </div>
+
+          <div class="split-grid">
+            <div class="mini-card">
+              <h3>Constraints</h3>
+              <ul>
+                <li><span class="mono">1 ≤ nums.length ≤ 100000</span></li>
+                <li><span class="mono">nums[i]</span> either <span class="mono">0</span> or <span class="mono">1</span></li>
+                <li>Expected time: <span class="mono">O(n)</span></li>
+                <li>Expected space: <span class="mono">O(n)</span></li>
+              </ul>
+            </div>
+            <div class="mini-card">
+              <h3>Hints</h3>
+              <ul>
+                <li>Treat <span class="mono">0</span> as <span class="mono">-1</span> and <span class="mono">1</span> as <span class="mono">+1</span>.</li>
+                <li>When the same prefix sum appears again, the range between them is balanced.</li>
+                <li>Don’t forget to store the first occurrence in a HashMap.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="mini-card" style="margin-top: 18px;">
+            <h3>What interviewer actually checks</h3>
+            <ul class="bullet-list">
+              <li>Can you jump from brute force to the optimized pattern?</li>
+              <li>Can you clearly explain why the first occurrence is stored?</li>
+              <li>Do you handle the edge case when the prefix sum reaches zero?</li>
+            </ul>
+          </div>
+        </article>
+
+        <div class="side-stack">
+          <aside class="card">
+            <div class="eyebrow">🔥 Streak Tracker</div>
+            <h3>Consistency beats motivation</h3>
+            <p class="muted">Participating this week saves your local streak. Your streak resets if you change browsers.</p>
+            <div class="stat-grid">
+              <div class="stat-box">
+                <strong id="weeksJoined">0</strong>
+                <span>Weeks Joined</span>
+              </div>
+              <div class="stat-box">
+                <strong id="currentStreak">0</strong>
+                <span>Current Streak</span>
+              </div>
+            </div>
+            <button class="btn btn-primary" id="markParticipationBtn">Mark This Week as Participated</button>
+            <p class="small-note" id="streakMessage">Mark today's attempt and keep your grind going.</p>
+          </aside>
+
+          <aside class="card">
+            <div class="eyebrow">🏆 Leaderboard</div>
+            <h3>Top coders of the month</h3>
+            <div class="leaderboard-list">
+              <div class="leaderboard-item">
+                <div class="avatar">AR</div>
+                <div>
+                  <strong>Aryan Raj</strong>
+                  <p class="small-note">7/8 solved • Fastest explanation win</p>
+                </div>
+                <div class="rank-pill">🔥 6 streak</div>
+              </div>
+              <div class="leaderboard-item">
+                <div class="avatar">SK</div>
+                <div>
+                  <strong>Sana Khan</strong>
+                  <p class="small-note">6/8 solved • Cleanest JS submission</p>
+                </div>
+                <div class="rank-pill">🔥 5 streak</div>
+              </div>
+              <div class="leaderboard-item">
+                <div class="avatar">VP</div>
+                <div>
+                  <strong>Vivek Patel</strong>
+                  <p class="small-note">6/8 solved • Strong hint breakdown</p>
+                </div>
+                <div class="rank-pill">🔥 4 streak</div>
+              </div>
+              <div class="leaderboard-item">
+                <div class="avatar">ZM</div>
+                <div>
+                  <strong>Zoya M.</strong>
+                  <p class="small-note">5/8 solved • Consistent since Week 24</p>
+                </div>
+                <div class="rank-pill">🔥 4 streak</div>
+              </div>
+            </div>
+          </aside>
+
+          <aside class="card">
+            <div class="eyebrow">📣 Share Challenge</div>
+            <h3>Tag a friend and build some competition</h3>
+            <p class="muted">A little healthy pressure keeps practice regular.</p>
+            <div class="share-grid">
+              <button class="share-btn" data-share="twitter">Share on X</button>
+              <button class="share-btn" data-share="linkedin">LinkedIn</button>
+              <button class="share-btn" data-share="telegram">Telegram</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">💻 Code Submission Area</div>
+          <h2>Practice here, draft save locally</h2>
+        </div>
+        <p class="muted">Syntax highlighting is basic, but enough to keep the editor readable.</p>
+      </div>
+
+      <div class="content-grid">
+        <div class="card">
+          <div class="editor-shell">
+            <div class="editor-topbar">
+              <span>submission.<span id="fileExt">js</span></span>
+              <span>Current mode: <span id="languageLabel">JavaScript</span></span>
+            </div>
+            <div class="editor-body">
+              <pre class="code-preview" id="codePreview" aria-hidden="true"></pre>
+              <textarea id="codeInput" spellcheck="false" aria-label="Code submission textarea"></textarea>
+            </div>
+          </div>
+          <div class="editor-actions">
+            <div class="editor-controls">
+              <select id="languageSelect" aria-label="Language select">
+                <option value="javascript">JavaScript</option>
+                <option value="python">Python</option>
+                <option value="cpp">C++</option>
+                <option value="java">Java</option>
+              </select>
+              <button class="btn btn-secondary" id="saveDraftBtn">Save Draft</button>
+              <button class="btn btn-ghost" id="clearDraftBtn">Clear Draft</button>
+            </div>
+            <div id="submissionStatus">Draft auto-preview ready. Final submission form coming soon on Telegram.</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="eyebrow">📘 Rules</div>
+          <h2>Simple rules, serious learning</h2>
+          <div class="rules-grid">
+            <div class="rule-card">
+              <strong>1. Do the core attempt yourself</strong>
+            </div>
+            <div class="rule-card">
+              <strong>2. Dry run likho</strong>
+              <p>Once the approach makes sense, manually walk through a sample input to verify it.</p>
+            </div>
+            <div class="rule-card">
+              <strong>3. State the time complexity</strong>
+            </div>
+            <div class="rule-card">
+              <strong>4. Streak ≠ speed only</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="archive">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">🗂 Previous Challenges</div>
+          <h2>Past 8 weeks archive</h2>
+        </div>
+        <p class="muted">Want to clear a backlog? Attack these in reverse order from here.</p>
+      </div>
+      <div class="archive-grid">
+        <div class="archive-item"><span>Week 30</span><h3>Two Sum Variants</h3><p>Hashing basics plus follow-up on sorted input.</p></div>
+        <div class="archive-item"><span>Week 29</span><h3>Sliding Window Maximum</h3><p>Deque concept that shows up in both OAs and interviews.</p></div>
+        <div class="archive-item"><span>Week 28</span><h3>Merge Intervals</h3><p>Interval compression logic after sorting.</p></div>
+        <div class="archive-item"><span>Week 27</span><h3>Top K Frequent Elements</h3><p>Heap vs bucket sort decision making.</p></div>
+        <div class="archive-item"><span>Week 26</span><h3>Number of Islands</h3><p>DFS/BFS traversal fundamentals with grid.</p></div>
+        <div class="archive-item"><span>Week 25</span><h3>LRU Cache Lite</h3><p>HashMap + doubly linked list intuition build.</p></div>
+        <div class="archive-item"><span>Week 24</span><h3>Binary Search on Answer</h3><p>Monotonic condition spot karna.</p></div>
+        <div class="archive-item"><span>Week 23</span><h3>Valid Parentheses+</h3><p>Stack warm-up with tricky nested cases.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <a href="index.html" class="logo"><span class="logo-bracket">&lt;</span>CWF<span class="logo-bracket">/&gt;</span></a>
+        <p>Weekly grind for students who want interview confidence, not just bookmarked problems.</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://t.me/codewithfaizan1" target="_blank">Telegram</a>
+        <a href="https://www.linkedin.com/company/codewithfaizan/" target="_blank">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const hamburger = document.getElementById("hamburger");
+    const navLinks = document.querySelector(".nav-links");
+    const nav = document.querySelector(".nav");
+
+    if (hamburger && navLinks) {
+      hamburger.addEventListener("click", () => navLinks.classList.toggle("open"));
+      navLinks.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => navLinks.classList.remove("open"));
+      });
+    }
+
+    window.addEventListener("scroll", () => {
+      nav.style.background = window.scrollY > 48 ? "rgba(8, 13, 26, 0.98)" : "rgba(8, 13, 26, 0.88)";
+    });
+
+    function getISOWeek(date) {
+      const target = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+      const dayNr = (target.getUTCDay() + 6) % 7;
+      target.setUTCDate(target.getUTCDate() - dayNr + 3);
+      const firstThursday = new Date(Date.UTC(target.getUTCFullYear(), 0, 4));
+      const firstDayNr = (firstThursday.getUTCDay() + 6) % 7;
+      firstThursday.setUTCDate(firstThursday.getUTCDate() - firstDayNr + 3);
+      const diff = target - firstThursday;
+      return 1 + Math.round(diff / 604800000);
+    }
+
+    const now = new Date();
+    const currentWeek = getISOWeek(now);
+    const challengeId = now.getFullYear() + "-W" + currentWeek;
+    document.getElementById("weekLabel").textContent = currentWeek;
+
+    function getDeadline() {
+      const current = new Date();
+      const sundayOffset = (7 - current.getDay()) % 7;
+      const deadline = new Date(current);
+      deadline.setDate(current.getDate() + sundayOffset);
+      deadline.setHours(23, 59, 59, 999);
+      return deadline;
+    }
+
+    function updateTimer() {
+      const diff = getDeadline() - new Date();
+      const safeDiff = Math.max(diff, 0);
+      const days = Math.floor(safeDiff / 86400000);
+      const hours = Math.floor((safeDiff % 86400000) / 3600000);
+      const minutes = Math.floor((safeDiff % 3600000) / 60000);
+      const seconds = Math.floor((safeDiff % 60000) / 1000);
+      document.getElementById("days").textContent = String(days).padStart(2, "0");
+      document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+    }
+    updateTimer();
+    setInterval(updateTimer, 1000);
+
+    const storageKey = "cwf-weekly-participation";
+    const codeStoragePrefix = "cwf-weekly-draft-";
+    const markParticipationBtn = document.getElementById("markParticipationBtn");
+    const streakMessage = document.getElementById("streakMessage");
+
+    function getParticipationMap() {
+      try {
+        return JSON.parse(localStorage.getItem(storageKey)) || {};
+      } catch (error) {
+        return {};
+      }
+    }
+
+    function calculateCurrentStreak(map, year, week) {
+      let streak = 0;
+      let cursor = week;
+      while (cursor > 0 && map[year + "-W" + cursor]) {
+        streak += 1;
+        cursor -= 1;
+      }
+      return streak;
+    }
+
+    function refreshStreakUI() {
+      const participation = getParticipationMap();
+      const weeksJoined = Object.keys(participation).length;
+      const currentStreak = calculateCurrentStreak(participation, now.getFullYear(), currentWeek);
+      document.getElementById("weeksJoined").textContent = weeksJoined;
+      document.getElementById("currentStreak").textContent = currentStreak;
+
+      if (participation[challengeId]) {
+        markParticipationBtn.textContent = "Already Marked for This Week";
+        markParticipationBtn.disabled = true;
+        markParticipationBtn.style.opacity = "0.7";
+        streakMessage.textContent = "Solid! Is week ki participation save ho gayi hai.";
+      } else {
+        markParticipationBtn.disabled = false;
+        markParticipationBtn.textContent = "Mark This Week as Participated";
+        markParticipationBtn.style.opacity = "1";
+      }
+    }
+
+    markParticipationBtn.addEventListener("click", () => {
+      const participation = getParticipationMap();
+      participation[challengeId] = new Date().toISOString();
+      localStorage.setItem(storageKey, JSON.stringify(participation));
+      refreshStreakUI();
+    });
+    refreshStreakUI();
+
+    const starterCode = {
+      javascript: `function findMaxLength(nums) {\n  const firstSeen = new Map();\n  let prefix = 0;\n  let best = 0;\n\n  firstSeen.set(0, -1);\n\n  for (let i = 0; i < nums.length; i++) {\n    prefix += nums[i] === 1 ? 1 : -1;\n\n    if (firstSeen.has(prefix)) {\n      best = Math.max(best, i - firstSeen.get(prefix));\n    } else {\n      firstSeen.set(prefix, i);\n    }\n  }\n\n  return best;\n}`,
+      python: `def find_max_length(nums):\n    first_seen = {0: -1}\n    prefix = 0\n    best = 0\n\n    for i, value in enumerate(nums):\n        prefix += 1 if value == 1 else -1\n\n        if prefix in first_seen:\n            best = max(best, i - first_seen[prefix])\n        else:\n            first_seen[prefix] = i\n\n    return best`,
+      cpp: `int findMaxLength(vector<int>& nums) {\n    unordered_map<int, int> firstSeen;\n    firstSeen[0] = -1;\n    int prefix = 0, best = 0;\n\n    for (int i = 0; i < nums.size(); i++) {\n        prefix += nums[i] == 1 ? 1 : -1;\n\n        if (firstSeen.count(prefix)) {\n            best = max(best, i - firstSeen[prefix]);\n        } else {\n            firstSeen[prefix] = i;\n        }\n    }\n\n    return best;\n}`,
+      java: `class Solution {\n    public int findMaxLength(int[] nums) {\n        Map<Integer, Integer> firstSeen = new HashMap<>();\n        firstSeen.put(0, -1);\n        int prefix = 0;\n        int best = 0;\n\n        for (int i = 0; i < nums.length; i++) {\n            prefix += nums[i] == 1 ? 1 : -1;\n\n            if (firstSeen.containsKey(prefix)) {\n                best = Math.max(best, i - firstSeen.get(prefix));\n            } else {\n                firstSeen.put(prefix, i);\n            }\n        }\n\n        return best;\n    }\n}`
+    };
+
+    const codeInput = document.getElementById("codeInput");
+    const codePreview = document.getElementById("codePreview");
+    const languageSelect = document.getElementById("languageSelect");
+    const fileExt = document.getElementById("fileExt");
+    const languageLabel = document.getElementById("languageLabel");
+    const submissionStatus = document.getElementById("submissionStatus");
+    const extMap = { javascript: "js", python: "py", cpp: "cpp", java: "java" };
+    const prettyMap = { javascript: "JavaScript", python: "Python", cpp: "C++", java: "Java" };
+
+    function escapeHtml(text) {
+      return text
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    function highlightCode(source) {
+      let html = escapeHtml(source);
+      html = html.replace(/(\/\/.*$|#.*$)/gm, '<span class="token-comment">$1</span>');
+      html = html.replace(/(".*?"|'.*?')/g, '<span class="token-string">$1</span>');
+      html = html.replace(/\b(\d+)\b/g, '<span class="token-number">$1</span>');
+      html = html.replace(/\b(function|return|const|let|var|if|else|for|while|class|public|int|Map|new|def|in|elif|None|True|False|static|void|unordered_map)\b/g, '<span class="token-keyword">$1</span>');
+      html = html.replace(/\b([A-Za-z_][A-Za-z0-9_]*)\s*(?=\()/g, '<span class="token-function">$1</span>');
+      return html;
+    }
+
+    function loadEditorCode(language, fromSelectChange) {
+      const draftKey = codeStoragePrefix + language;
+      const savedDraft = localStorage.getItem(draftKey);
+      if (savedDraft) {
+        codeInput.value = savedDraft;
+        if (fromSelectChange) {
+          submissionStatus.textContent = "Saved draft load ho gaya. Continue from where you left.";
+        }
+      } else {
+        codeInput.value = starterCode[language];
+        if (fromSelectChange) {
+          submissionStatus.textContent = "Fresh starter template loaded.";
+        }
+      }
+      renderPreview();
+    }
+
+    function renderPreview() {
+      codePreview.innerHTML = highlightCode(codeInput.value) || " ";
+      codePreview.scrollTop = codeInput.scrollTop;
+      codePreview.scrollLeft = codeInput.scrollLeft;
+      fileExt.textContent = extMap[languageSelect.value];
+      languageLabel.textContent = prettyMap[languageSelect.value];
+    }
+
+    codeInput.addEventListener("input", renderPreview);
+    codeInput.addEventListener("scroll", () => {
+      codePreview.scrollTop = codeInput.scrollTop;
+      codePreview.scrollLeft = codeInput.scrollLeft;
+    });
+    languageSelect.addEventListener("change", () => loadEditorCode(languageSelect.value, true));
+
+    document.getElementById("saveDraftBtn").addEventListener("click", () => {
+      localStorage.setItem(codeStoragePrefix + languageSelect.value, codeInput.value);
+      submissionStatus.textContent = prettyMap[languageSelect.value] + " draft draft saved to localStorage.";
+    });
+
+    document.getElementById("clearDraftBtn").addEventListener("click", () => {
+      localStorage.removeItem(codeStoragePrefix + languageSelect.value);
+      loadEditorCode(languageSelect.value, false);
+      submissionStatus.textContent = "Saved draft clear ho gaya. Starter template reset ho gaya.";
+    });
+
+    loadEditorCode("javascript", false);
+
+    const shareText = encodeURIComponent("Weekly Challenge live on CodeWithFaizan — prefix sum wali problem solve karein? 🔥");
+    const shareUrl = encodeURIComponent(window.location.href);
+    document.querySelectorAll("[data-share]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const type = button.dataset.share;
+        let url = "";
+        if (type === "twitter") {
+          url = "https://twitter.com/intent/tweet?text=" + shareText + "&url=" + shareUrl;
+        } else if (type === "linkedin") {
+          url = "https://www.linkedin.com/sharing/share-offsite/?url=" + shareUrl;
+        } else {
+          url = "https://t.me/share/url?url=" + shareUrl + "&text=" + shareText;
+        }
+        window.open(url, "_blank", "noopener,noreferrer");
+      });
+    });
+  </script>
+</body>
+</html>
+
+

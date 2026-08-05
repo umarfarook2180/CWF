@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mentorship & Resources — CodeWithFaizan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #080D1A;
+      --bg-2: #0D1526;
+      --bg-card: #111827;
+      --border: rgba(59, 130, 246, 0.15);
+      --blue: #3B82F6;
+      --green: #22C55E;
+      --white: #F8FAFC;
+      --muted: #94A3B8;
+      --font-display: "Space Grotesk", sans-serif;
+      --font-body: "Inter", sans-serif;
+      --font-mono: "JetBrains Mono", monospace;
+      --shadow: 0 24px 60px rgba(2, 6, 23, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--white);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background-image:
+        linear-gradient(rgba(59, 130, 246, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(59, 130, 246, 0.04) 1px, transparent 1px);
+      background-size: 58px 58px;
+    }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    button { font: inherit; }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-thumb { background: rgba(59, 130, 246, 0.45); border-radius: 999px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: rgba(8, 13, 26, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .logo {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 1.15rem;
+    }
+    .logo-bracket { color: var(--blue); }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    .nav-links a {
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-cta {
+      background: var(--blue);
+      color: var(--white) !important;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 700 !important;
+    }
+    .hamburger {
+      display: none;
+      background: none;
+      border: 0;
+      cursor: pointer;
+      padding: 6px;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .hamburger span {
+      width: 24px;
+      height: 2px;
+      border-radius: 999px;
+      background: var(--white);
+    }
+
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 110px 24px 80px;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+    .card {
+      background: linear-gradient(180deg, rgba(17, 24, 39, 0.96), rgba(13, 21, 38, 0.98));
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      padding: 28px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-family: var(--font-mono);
+      color: #bfdbfe;
+      background: rgba(59, 130, 246, 0.1);
+      border: 1px solid rgba(59, 130, 246, 0.24);
+      margin-bottom: 14px;
+    }
+    h1, h2, h3 {
+      font-family: var(--font-display);
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+    h1 { font-size: clamp(2.2rem, 5vw, 4rem); margin-bottom: 16px; }
+    h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); margin-bottom: 12px; }
+    h3 { font-size: 1.3rem; margin-bottom: 10px; }
+    p, li { color: var(--muted); }
+    .hero-actions,
+    .card-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      transition: transform 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: var(--blue);
+      color: var(--white);
+      box-shadow: 0 12px 32px rgba(59, 130, 246, 0.24);
+    }
+    .btn-secondary {
+      background: rgba(59, 130, 246, 0.12);
+      color: #dbeafe;
+      border: 1px solid rgba(59, 130, 246, 0.22);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 22px;
+    }
+    .mini-box {
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(8, 13, 26, 0.74);
+      border: 1px solid rgba(148, 163, 184, 0.12);
+    }
+    .mini-box strong {
+      display: block;
+      font-family: var(--font-display);
+      color: var(--blue);
+      font-size: 1.4rem;
+    }
+    .hero-note {
+      padding: 20px;
+      border-radius: 20px;
+      background: rgba(34, 197, 94, 0.08);
+      border: 1px solid rgba(34, 197, 94, 0.18);
+      color: #dcfce7;
+    }
+
+    .section { margin-top: 34px; }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .section-head p { max-width: 540px; }
+    .mentorship-grid,
+    .benefits-grid,
+    .testimonial-grid,
+    .products-grid {
+      display: grid;
+      gap: 20px;
+    }
+    .mentorship-grid,
+    .products-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .benefits-grid,
+    .testimonial-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+    .price-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid rgba(34, 197, 94, 0.2);
+      color: #bbf7d0;
+      font-family: var(--font-mono);
+      margin-bottom: 12px;
+    }
+    .feature-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .feature-list li {
+      display: flex;
+      gap: 10px;
+      color: var(--muted);
+    }
+    .feature-list li::before {
+      content: "✓";
+      color: var(--green);
+      font-weight: 700;
+    }
+    .duration {
+      color: #dbeafe;
+      font-size: 0.95rem;
+      margin-top: 6px;
+    }
+    .session-card,
+    .benefit-card,
+    .testimonial-card,
+    .product-card {
+      background: rgba(17, 24, 39, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.12);
+      border-radius: 22px;
+      padding: 24px;
+      height: 100%;
+    }
+    .benefit-card strong,
+    .testimonial-card strong {
+      color: var(--white);
+    }
+    .benefit-icon,
+    .product-thumb {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(59, 130, 246, 0.18);
+      font-size: 1.35rem;
+      margin-bottom: 14px;
+    }
+    .guarantee {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid rgba(34, 197, 94, 0.18);
+      color: #bbf7d0;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+    }
+    .testimonial-role {
+      display: inline-flex;
+      margin: 10px 0 12px;
+      color: #bfdbfe;
+      font-size: 0.86rem;
+      font-family: var(--font-mono);
+    }
+    .rating {
+      color: #fbbf24;
+      letter-spacing: 0.1em;
+      margin-bottom: 12px;
+    }
+    .product-thumb {
+      width: 64px;
+      height: 64px;
+      font-size: 1.55rem;
+      background: rgba(34, 197, 94, 0.09);
+      border-color: rgba(34, 197, 94, 0.18);
+    }
+    .price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 18px 0;
+    }
+    .price-row strong {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      color: var(--white);
+    }
+
+    .footer {
+      border-top: 1px solid var(--border);
+      background: rgba(8, 13, 26, 0.96);
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 30px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: center;
+    }
+    .footer-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      color: #dbeafe;
+    }
+    .footer p { color: var(--muted); font-size: 0.94rem; }
+
+    @media (max-width: 1024px) {
+      .hero,
+      .mentorship-grid,
+      .benefits-grid,
+      .testimonial-grid,
+      .products-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 780px) {
+      .nav-inner { padding: 12px 18px; }
+      .hamburger { display: flex; }
+      .nav-links {
+        position: absolute;
+        top: calc(100% + 1px);
+        left: 16px;
+        right: 16px;
+        padding: 18px;
+        border-radius: 18px;
+        background: rgba(13, 21, 38, 0.98);
+        border: 1px solid var(--border);
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(-8px);
+        transition: opacity 0.2s ease, transform 0.2s ease;
+      }
+      .nav-links.open {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0);
+      }
+      main { padding: 98px 16px 60px; }
+      .card, .session-card, .benefit-card, .testimonial-card, .product-card { padding: 22px; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .section-head { flex-direction: column; align-items: start; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="logo"><span class="logo-bracket">&lt;</span>CWF<span class="logo-bracket">/&gt;</span></a>
+      <ul class="nav-links">
+        <li><a href="dsa-tracker.html">DSA Tracker</a></li>
+        <li><a href="jobs.html">Jobs</a></li>
+        <li><a href="cs-notes.html">CS Notes</a></li>
+        <li><a href="company-oa.html">OA Prep</a></li>
+        <li><a href="roadmap.html">Roadmap</a></li>
+        <li><a href="ai-tools.html">AI Tools</a></li>
+        <li><a href="https://t.me/codewithfaizan1" target="_blank" class="nav-cta">Join Free</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <div class="card">
+        <div class="eyebrow">🎯 Mentorship & Resources</div>
+        <h1>Not a shortcut — smart guidance to get you moving. Start here.</h1>
+        <p>
+          Sometimes the problem isn’t DSA — it’s direction. Once your resume flow, interview confidence,
+          and job strategy are clear, momentum picks up fast.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://t.me/codewithfaizan1" target="_blank">Book via Telegram</a>
+          <a class="btn btn-secondary" href="#products">View Digital Products</a>
+        </div>
+        <div class="hero-grid">
+          <div class="mini-box"><strong>300+</strong><span>Students guided across resumes & prep plans</span></div>
+          <div class="mini-box"><strong>Actionable</strong><span>No generic gyaan — practical next steps only</span></div>
+          <div class="mini-box"><strong>1:1</strong><span>Personalized feedback based on your profile</span></div>
+          <div class="mini-box"><strong>Telegram-first</strong><span>Easy booking, simple follow-up, quick updates</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="eyebrow">💬 Why people book sessions</div>
+        <div class="hero-note">
+          <p><strong>Resume issue:</strong> Projects are solid, but bullet points are weak.</p>
+          <p><strong>Interview issue:</strong> Knowledge is there, but articulation breaks down.</p>
+          <p><strong>Career issue:</strong> Where to start — dev, data, product, or service company?</p>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-primary" href="https://t.me/codewithfaizan1" target="_blank">Message for Slot</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">1:1 Sessions</div>
+          <h2>Mentorship that actually moves the needle</h2>
+        </div>
+        <p>Every session should leave you with clear next steps. That’s the benchmark these packs are designed around.</p>
+      </div>
+
+      <div class="mentorship-grid">
+        <article class="session-card">
+          <div class="price-tag">₹299 • Resume Review</div>
+          <h3>Resume Review Sprint</h3>
+          <p class="duration">Duration: 25–30 minutes</p>
+          <ul class="feature-list">
+            <li>Structure review with an ATS-score mindset</li>
+            <li>Guidance to rewrite project bullets in impact language</li>
+            <li>Resume priority mapping based on your internship or job role</li>
+            <li>Quick action list: what to change today itself</li>
+          </ul>
+          <div class="card-actions">
+            <a class="btn btn-primary" href="https://t.me/codewithfaizan1" target="_blank">Book on Telegram</a>
+          </div>
+        </article>
+
+        <article class="session-card">
+          <div class="price-tag">₹499 • Mock Interview</div>
+          <h3>Mock Interview Drill</h3>
+          <p class="duration">Duration: 40–45 minutes</p>
+          <ul class="feature-list">
+            <li>DSA/CS/HR style mixed interview simulation</li>
+            <li>Communication, approach clarity, and answer depth feedback</li>
+            <li>Real-time follow-up questions to test pressure handling</li>
+            <li>Post-call improvement sheet: weak points + practice plan</li>
+          </ul>
+          <div class="card-actions">
+            <a class="btn btn-primary" href="https://t.me/codewithfaizan1" target="_blank">Reserve Slot</a>
+          </div>
+        </article>
+
+        <article class="session-card">
+          <div class="price-tag">₹999 • Career Guidance</div>
+          <h3>Career Strategy Call</h3>
+          <p class="duration">Duration: 55–60 minutes</p>
+          <ul class="feature-list">
+            <li>Realistic roadmap based on your current semester and profile</li>
+            <li>Dev vs data vs service company prep path breakdown</li>
+            <li>Portfolio, LinkedIn, resume, and interview preparation alignment</li>
+            <li>30-day action plan with focus priorities</li>
+          </ul>
+          <div class="card-actions">
+            <a class="btn btn-primary" href="https://t.me/codewithfaizan1" target="_blank">Start Discussion</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Why Mentorship?</div>
+          <h2>Because random YouTube advice is the same for everyone</h2>
+        </div>
+        <p>The value of personalized feedback shows when you know exactly what to do in the next 7 days.</p>
+      </div>
+      <div class="benefits-grid">
+        <article class="benefit-card">
+          <div class="benefit-icon">🧭</div>
+          <strong>Clear Direction</strong>
+          <p>The prep roadmap is role-specific. Resume review and interview prep don’t get the same priority for every profile.</p>
+        </article>
+        <article class="benefit-card">
+          <div class="benefit-icon">⚡</div>
+          <strong>Faster Corrections</strong>
+          <p>Highlighting wrong projects, weak bullets, or vague answers — catching these mistakes early gives the best return on your time.</p>
+        </article>
+        <article class="benefit-card">
+          <div class="benefit-icon">🎤</div>
+          <strong>Confidence Build</strong>
+          <p>Answering in a mock environment becomes natural, so panic in a real interview drops considerably.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Student Testimonials</div>
+          <h2>Sample feedback from sessions</h2>
+        </div>
+        <p>These examples show the intent — honest feedback plus a clear action plan.</p>
+      </div>
+      <div class="testimonial-grid">
+        <article class="testimonial-card">
+          <div class="rating">★★★★★</div>
+          <strong>"Resume finally recruiter-friendly."</strong>
+          <div class="testimonial-role">Aastha • 2026 Batch • Internship seeker</div>
+          <p>"After restructuring the bullet points, I started getting shortlisted. The session was short but super practical."</p>
+        </article>
+        <article class="testimonial-card">
+          <div class="rating">★★★★★</div>
+          <strong>"Mock interview exposed my weak areas."</strong>
+          <div class="testimonial-role">Harshit • Final Year • Product prep</div>
+          <p>"I knew the answers but my explanations were vague. The follow-up questions pushed me to work on clarity."</p>
+        </article>
+        <article class="testimonial-card">
+          <div class="rating">★★★★★</div>
+          <strong>"Career call sorted my roadmap."</strong>
+          <div class="testimonial-role">Mariya • 3rd Year • Switching to data track</div>
+          <p>"I was just consuming content. After the session I got an exact plan: SQL → Python → projects."</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="products">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Digital Products</div>
+          <h2>Low-cost resources, high-use value</h2>
+        </div>
+        <div class="guarantee">🛡 24h delivery support • Promise not met? Money-back</div>
+      </div>
+
+      <div class="products-grid">
+        <article class="product-card">
+          <div class="product-thumb">📦</div>
+          <h3>Ultimate Placement Pack</h3>
+          <p>DSA cheatsheet + HR questions + CS fundamentals PDF. A compact bundle that speeds up revision.</p>
+          <ul class="feature-list">
+            <li>Quick revision format for last-minute prep</li>
+            <li>HR answers framing examples</li>
+            <li>OS, DBMS, CN essentials in crisp notes</li>
+          </ul>
+          <div class="price-row">
+            <strong>₹99</strong>
+            <span class="guarantee">Best Seller</span>
+          </div>
+          <a class="btn btn-primary" href="https://t.me/codewithfaizan1" target="_blank">Buy Now</a>
+        </article>
+
+        <article class="product-card">
+          <div class="product-thumb">📝</div>
+          <h3>Resume Template Pack</h3>
+          <p>5 ATS-friendly templates for fresher, internship, off-campus, project-heavy, and minimal profiles.</p>
+          <ul class="feature-list">
+            <li>Clean layouts with recruiter-friendly spacing</li>
+            <li>Easy to edit in common tools</li>
+            <li>Good starting point if your current resume feels cluttered</li>
+          </ul>
+          <div class="price-row">
+            <strong>₹49</strong>
+            <span class="guarantee">Quick Win</span>
+          </div>
+          <a class="btn btn-primary" href="https://t.me/codewithfaizan1" target="_blank">Buy Now</a>
+        </article>
+
+        <article class="product-card">
+          <div class="product-thumb">🏢</div>
+          <h3>Company-wise Prep Guide</h3>
+          <p>Rounds, topics, and practical prep order for your target company. Converts scattered study into focused preparation.</p>
+          <ul class="feature-list">
+            <li>Round-wise expectation breakdown</li>
+            <li>Topic priority lists for product + service companies</li>
+            <li>Revision plan ideas before test/interview week</li>
+          </ul>
+          <div class="price-row">
+            <strong>₹149</strong>
+            <span class="guarantee">Focused Prep</span>
+          </div>
+          <a class="btn btn-primary" href="https://t.me/codewithfaizan1" target="_blank">Buy Now</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <a href="index.html" class="logo"><span class="logo-bracket">&lt;</span>CWF<span class="logo-bracket">/&gt;</span></a>
+        <p>Personal guidance + practical resources for students who want faster progress.</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://t.me/codewithfaizan1" target="_blank">Telegram</a>
+        <a href="https://www.linkedin.com/company/codewithfaizan/" target="_blank">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const hamburger = document.getElementById("hamburger");
+    const navLinks = document.querySelector(".nav-links");
+    const nav = document.querySelector(".nav");
+
+    if (hamburger && navLinks) {
+      hamburger.addEventListener("click", () => navLinks.classList.toggle("open"));
+      navLinks.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => navLinks.classList.remove("open"));
+      });
+    }
+
+    window.addEventListener("scroll", () => {
+      nav.style.background = window.scrollY > 48 ? "rgba(8, 13, 26, 0.98)" : "rgba(8, 13, 26, 0.88)";
+    });
+  </script>
+</body>
+</html>

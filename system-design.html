@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>System Design Notes — CodeWithFaizan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #080D1A;
+      --bg-2: #0D1526;
+      --bg-card: #111827;
+      --border: rgba(59, 130, 246, 0.15);
+      --blue: #3B82F6;
+      --green: #22C55E;
+      --white: #F8FAFC;
+      --muted: #94A3B8;
+      --font-display: "Space Grotesk", sans-serif;
+      --font-body: "Inter", sans-serif;
+      --font-mono: "JetBrains Mono", monospace;
+      --shadow: 0 24px 60px rgba(2, 6, 23, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--white);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background-image:
+        linear-gradient(rgba(59, 130, 246, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(59, 130, 246, 0.04) 1px, transparent 1px);
+      background-size: 58px 58px;
+    }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+    button { font: inherit; }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-thumb { background: rgba(59, 130, 246, 0.45); border-radius: 999px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+
+    .nav {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 1000;
+      background: rgba(8, 13, 26, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .logo {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 1.15rem;
+    }
+    .logo-bracket { color: var(--blue); }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    .nav-links a {
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-cta {
+      background: var(--blue);
+      color: var(--white) !important;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 700 !important;
+    }
+    .hamburger {
+      display: none;
+      background: none;
+      border: 0;
+      cursor: pointer;
+      padding: 6px;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .hamburger span {
+      width: 24px;
+      height: 2px;
+      border-radius: 999px;
+      background: var(--white);
+    }
+
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 110px 24px 80px;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+    .card {
+      background: linear-gradient(180deg, rgba(17, 24, 39, 0.96), rgba(13, 21, 38, 0.98));
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      padding: 28px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-family: var(--font-mono);
+      color: #bfdbfe;
+      background: rgba(59, 130, 246, 0.1);
+      border: 1px solid rgba(59, 130, 246, 0.24);
+      margin-bottom: 14px;
+    }
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+    h1 { font-size: clamp(2.2rem, 5vw, 4rem); margin-bottom: 16px; }
+    h2 { font-size: clamp(1.65rem, 3.4vw, 2.4rem); margin-bottom: 12px; }
+    h3 { font-size: 1.3rem; margin-bottom: 10px; }
+    p, li { color: var(--muted); }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 22px;
+    }
+    .stat-box {
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(8, 13, 26, 0.74);
+      border: 1px solid rgba(148, 163, 184, 0.12);
+    }
+    .stat-box strong {
+      display: block;
+      font-family: var(--font-display);
+      color: var(--blue);
+      font-size: 1.4rem;
+    }
+    .hero-tip {
+      padding: 20px;
+      border-radius: 20px;
+      background: rgba(34, 197, 94, 0.08);
+      border: 1px solid rgba(34, 197, 94, 0.18);
+      color: #dcfce7;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+      position: sticky;
+      top: 82px;
+      z-index: 50;
+      padding: 12px;
+      border-radius: 20px;
+      background: rgba(8, 13, 26, 0.92);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(59, 130, 246, 0.12);
+    }
+    .tab-btn {
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      background: rgba(17, 24, 39, 0.9);
+      color: var(--muted);
+      border-radius: 14px;
+      padding: 12px 16px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .tab-btn.active {
+      background: rgba(59, 130, 246, 0.14);
+      color: var(--white);
+      border-color: rgba(59, 130, 246, 0.25);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .topic-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .topic-card {
+      background: rgba(17, 24, 39, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.12);
+      border-radius: 22px;
+      padding: 24px;
+      height: 100%;
+    }
+    .topic-card.wide { grid-column: 1 / -1; }
+    .point-list,
+    .question-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .point-list li,
+    .question-list li {
+      display: flex;
+      gap: 10px;
+    }
+    .point-list li::before {
+      content: "•";
+      color: var(--green);
+      font-weight: 700;
+    }
+    .question-list li::before {
+      content: "?";
+      color: var(--blue);
+      font-weight: 700;
+    }
+    .code-block {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(8, 13, 26, 0.82);
+      border: 1px solid rgba(59, 130, 246, 0.14);
+      overflow-x: auto;
+    }
+    .code-block pre {
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      color: #dbeafe;
+      white-space: pre-wrap;
+    }
+    .diagram-flow,
+    .diagram-column {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+    .diagram-column {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .diagram-box {
+      padding: 14px 16px;
+      border-radius: 16px;
+      min-width: 110px;
+      text-align: center;
+      border: 1px solid rgba(59, 130, 246, 0.18);
+      background: rgba(8, 13, 26, 0.82);
+      color: #dbeafe;
+      font-weight: 600;
+    }
+    .diagram-arrow {
+      color: var(--blue);
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .compare-card {
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(8, 13, 26, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.12);
+    }
+    .footer {
+      border-top: 1px solid var(--border);
+      background: rgba(8, 13, 26, 0.96);
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 30px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: center;
+    }
+    .footer-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      color: #dbeafe;
+    }
+    .footer p { color: var(--muted); font-size: 0.94rem; }
+
+    @media (max-width: 1024px) {
+      .hero,
+      .topic-grid,
+      .compare-grid { grid-template-columns: 1fr; }
+      .topic-card.wide { grid-column: auto; }
+    }
+    @media (max-width: 780px) {
+      .nav-inner { padding: 12px 18px; }
+      .hamburger { display: flex; }
+      .nav-links {
+        position: absolute;
+        top: calc(100% + 1px);
+        left: 16px;
+        right: 16px;
+        padding: 18px;
+        border-radius: 18px;
+        background: rgba(13, 21, 38, 0.98);
+        border: 1px solid var(--border);
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(-8px);
+        transition: opacity 0.2s ease, transform 0.2s ease;
+      }
+      .nav-links.open {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0);
+      }
+      main { padding: 98px 16px 60px; }
+      .card, .topic-card { padding: 22px; }
+      .hero-stats { grid-template-columns: 1fr; }
+      .tabs { top: 74px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="logo"><span class="logo-bracket">&lt;</span>CWF<span class="logo-bracket">/&gt;</span></a>
+      <ul class="nav-links">
+        <li><a href="dsa-tracker.html">DSA Tracker</a></li>
+        <li><a href="jobs.html">Jobs</a></li>
+        <li><a href="cs-notes.html">CS Notes</a></li>
+        <li><a href="company-oa.html">OA Prep</a></li>
+        <li><a href="roadmap.html">Roadmap</a></li>
+        <li><a href="ai-tools.html">AI Tools</a></li>
+        <li><a href="https://t.me/codewithfaizan1" target="_blank" class="nav-cta">Join Free</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <div class="card">
+        <div class="eyebrow">🧠 System Design Notes</div>
+        <h1>From LLD to HLD — interview-ready clarity.</h1>
+        <p>
+          The goal is not to memorize, but to build mental models. When an interviewer says
+          "design this", you can confidently discuss components, trade-offs, and constraints.
+        </p>
+        <div class="hero-stats">
+          <div class="stat-box"><strong>3</strong><span>Major tracks: LLD, HLD, Case Studies</span></div>
+          <div class="stat-box"><strong>14+</strong><span>Core concepts & cases covered</span></div>
+          <div class="stat-box"><strong>Interview-first</strong><span>Notes focused on what companies ask</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="eyebrow">📌 How to study this?</div>
+        <div class="hero-tip">
+          <p><strong>Step 1:</strong> Clear your vocabulary from the LLD tab.</p>
+          <p><strong>Step 2:</strong> Understand the infra pieces in the HLD tab.</p>
+          <p><strong>Step 3:</strong> Revise case studies like a 10-minute whiteboard pitch.</p>
+        </div>
+        <div class="diagram-flow">
+          <div class="diagram-box">Requirements</div>
+          <div class="diagram-arrow">→</div>
+          <div class="diagram-box">Components</div>
+          <div class="diagram-arrow">→</div>
+          <div class="diagram-box">Trade-offs</div>
+          <div class="diagram-arrow">→</div>
+          <div class="diagram-box">Scale</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="lld">LLD Basics</button>
+      <button class="tab-btn" data-tab="hld">HLD Basics</button>
+      <button class="tab-btn" data-tab="cases">Case Studies</button>
+    </div>
+
+    <section class="tab-panel active" id="lld">
+      <div class="topic-grid">
+        <article class="topic-card">
+          <h2>LLD Basics — SOLID Principles</h2>
+          <p>
+            The purpose of SOLID is to make code “future-friendly”. In plain terms:
+            write today’s code so that adding a feature tomorrow doesn’t blow up existing classes.
+          </p>
+          <ul class="point-list">
+            <li><strong>S:</strong> Single Responsibility — a class should do only one thing.</li>
+            <li><strong>O:</strong> Open/Closed — extend it, don’t repeatedly modify the core code.</li>
+            <li><strong>L:</strong> Liskov — a child class should be replaceable for its parent.</li>
+            <li><strong>I:</strong> Interface Segregation — avoid fat interfaces; give focused contracts.</li>
+            <li><strong>D:</strong> Dependency Inversion — depend on abstractions, not concrete classes.</li>
+          </ul>
+          <div class="diagram-flow">
+            <div class="diagram-box">Controller</div>
+            <div class="diagram-arrow">→</div>
+            <div class="diagram-box">PaymentService</div>
+            <div class="diagram-arrow">→</div>
+            <div class="diagram-box">IPaymentGateway</div>
+          </div>
+          <div class="code-block">
+            <pre>[CheckoutController]
+     |
+     v
+[PaymentService]
+     |
+     v
+[IPaymentGateway] ---> [RazorpayGateway]
+                   ---> [StripeGateway]</pre>
+          </div>
+          <ul class="question-list">
+            <li>How would you identify a code smell when Single Responsibility is being violated?</li>
+            <li>What is the relationship between dependency injection and DIP?</li>
+          </ul>
+        </article>
+
+        <article class="topic-card">
+          <h2>Design Patterns — Singleton, Factory, Observer, Strategy</h2>
+          <p>Patterns are not ready-made answers — they are reusable templates for recurring problems.</p>
+          <ul class="point-list">
+            <li><strong>Singleton:</strong> one shared instance. Good for config/logger, but risks around testability and global state.</li>
+            <li><strong>Factory:</strong> hides object creation. The client should not need to know about concrete classes.</li>
+            <li><strong>Observer:</strong> an event fires and multiple listeners react. Notifications, stock alerts, pub-sub vibes.</li>
+            <li><strong>Strategy:</strong> swap multiple algorithms for the same task. Example: payment method or pricing rule.</li>
+          </ul>
+          <div class="diagram-flow">
+            <div class="diagram-box">Client</div>
+            <div class="diagram-arrow">→</div>
+            <div class="diagram-box">Factory</div>
+            <div class="diagram-arrow">→</div>
+            <div class="diagram-box">UPI / Card / Wallet</div>
+          </div>
+          <div class="code-block">
+            <pre>[Order]
+  | notify()
+  +----> [EmailObserver]
+  +----> [SmsObserver]
+  +----> [AnalyticsObserver]</pre>
+          </div>
+          <ul class="question-list">
+            <li>If both Factory and Strategy are in use, how would you explain their roles?</li>
+            <li>When is it better to avoid Singleton?</li>
+          </ul>
+        </article>
+
+        <article class="topic-card wide">
+          <h2>UML Basics</h2>
+          <p>
+            You don’t need the full UML syllabus — just the diagrams that make a discussion clear.
+            In an interview, clean boxes and arrows are enough.
+          </p>
+          <div class="compare-grid">
+            <div class="compare-card">
+              <h3>Class Diagram</h3>
+              <p>Static view: classes, attributes, methods, relationships. The base for LLD discussions.</p>
+            </div>
+            <div class="compare-card">
+              <h3>Sequence Diagram</h3>
+              <p>Runtime flow: who is calling which component, and in what order.</p>
+            </div>
+            <div class="compare-card">
+              <h3>Use Case Diagram</h3>
+              <p>Actors and system interactions. Useful for product understanding and scope discussions.</p>
+            </div>
+            <div class="compare-card">
+              <h3>Relationship Basics</h3>
+              <p>Association = linked, aggregation = has-a, composition = strong ownership, inheritance = is-a.</p>
+            </div>
+          </div>
+          <div class="code-block">
+            <pre>Customer --> BookingService --> PaymentGateway
+   |               |
+   |               +--> TicketRepository
+   +--> NotificationService</pre>
+          </div>
+          <ul class="question-list">
+            <li>How would you show an async queue in a sequence diagram?</li>
+            <li>Give a practical example of composition vs aggregation.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="hld">
+      <div class="topic-grid">
+        <article class="topic-card">
+          <h2>Load Balancer</h2>
+          <p>Distributes traffic across multiple servers so no single server gets choked.</p>
+          <ul class="point-list">
+            <li>Without health checks, a load balancer can become useless.</li>
+            <li>Round robin is simple; least connections can be better for dynamic loads.</li>
+            <li>Sticky sessions add convenience but can make scaling and failover harder.</li>
+          </ul>
+          <div class="diagram-flow">
+            <div class="diagram-box">Users</div><div class="diagram-arrow">→</div>
+            <div class="diagram-box">LB</div><div class="diagram-arrow">→</div>
+            <div class="diagram-box">App A / B / C</div>
+          </div>
+          <div class="code-block"><pre>Client -> Load Balancer -> Healthy Servers
+                 x
+            Unhealthy node ignored</pre></div>
+          <ul class="question-list">
+            <li>What is the difference between an L4 and L7 load balancer?</li>
+            <li>Why should sticky sessions be avoided?</li>
+          </ul>
+        </article>
+
+        <article class="topic-card">
+          <h2>CDN</h2>
+          <p>Serves static content from an edge location close to the user, reducing latency.</p>
+          <ul class="point-list">
+            <li>Images, CSS, JS, video chunks — the best CDN candidates.</li>
+            <li>Always discuss your cache invalidation strategy.</li>
+            <li>Whether to serve stale content when the origin is down is a business decision.</li>
+          </ul>
+          <div class="diagram-flow">
+            <div class="diagram-box">Browser</div><div class="diagram-arrow">→</div>
+            <div class="diagram-box">Edge CDN</div><div class="diagram-arrow">→</div>
+            <div class="diagram-box">Origin</div>
+          </div>
+          <div class="code-block"><pre>User (Mumbai)
+   |
+   +--> Mumbai Edge Cache
+          |
+          +--> Origin (only on miss)</pre></div>
+          <ul class="question-list">
+            <li>How would you improve the cache hit ratio?</li>
+            <li>Why is serving personalized content from a CDN tricky?</li>
+          </ul>
+        </article>
+
+        <article class="topic-card">
+          <h2>Caching</h2>
+          <p>The best friend of read-heavy systems. Frequently accessed data is kept in fast memory storage.</p>
+          <ul class="point-list">
+            <li>Read-through is simple; write-through improves consistency.</li>
+            <li>Always mention TTL, eviction policy, and cache stampede.</li>
+            <li>Hot keys can overload the system.</li>
+          </ul>
+          <div class="diagram-flow">
+            <div class="diagram-box">App</div><div class="diagram-arrow">→</div>
+            <div class="diagram-box">Redis</div><div class="diagram-arrow">→</div>
+            <div class="diagram-box">DB</div>
+          </div>
+          <div class="code-block"><pre>GET key
+  |-- hit  -> return fast
+  |-- miss -> DB read -> cache set -> return</pre></div>
+          <ul class="question-list">
+            <li>When would you invalidate the cache vs letting it expire via TTL?</li>
+            <li>Read-after-write consistency kaise maintain hogi?</li>
+          </ul>
+        </article>
+
+        <article class="topic-card">
+          <h2>Database Sharding</h2>
+          <p>When a single database gets too large, data is split across multiple shards.</p>
+          <ul class="point-list">
+            <li>Choosing the shard key is the most critical decision.</li>
+            <li>User ID-based sharding is common, but celebrity users can cause skew.</li>
+            <li>Cross-shard joins can feel expensive or impossible.</li>
+          </ul>
+          <div class="diagram-flow">
+            <div class="diagram-box">Shard Router</div><div class="diagram-arrow">→</div>
+            <div class="diagram-box">Shard 1</div><div class="diagram-arrow">→</div>
+            <div class="diagram-box">Shard 2+</div>
+          </div>
+          <div class="code-block"><pre>user_id % 4
+0 -> shard A
+1 -> shard B
+2 -> shard C
+3 -> shard D</pre></div>
+          <ul class="question-list">
+            <li>Why is re-sharding painful?</li>
+            <li>What are the trade-offs when choosing a shard key?</li>
+          </ul>
+        </article>
+
+        <article class="topic-card">
+          <h2>Message Queue</h2>
+          <p>Decouples producers and consumers. Give an instant reply to a user request and push the heavy work to the background.</p>
+          <ul class="point-list">
+            <li>Retry, dead-letter queue, idempotency — must-have topics for a production discussion.</li>
+            <li>Queues absorb burst traffic.</li>
+            <li>Ordering guarantees are not free in every queue system.</li>
+          </ul>
+          <div class="diagram-flow">
+            <div class="diagram-box">Producer</div><div class="diagram-arrow">→</div>
+            <div class="diagram-box">Queue</div><div class="diagram-arrow">→</div>
+            <div class="diagram-box">Consumer</div>
+          </div>
+          <div class="code-block"><pre>Checkout API -> Queue -> Email Worker
+                   |
+                   +-> Analytics Worker</pre></div>
+          <ul class="question-list">
+            <li>What is the practical difference between at-least-once and exactly-once delivery?</li>
+            <li>How would you handle duplicate processing when a consumer fails?</li>
+          </ul>
+        </article>
+
+        <article class="topic-card">
+          <h2>Microservices vs Monolith</h2>
+          <p>Microservices look shiny, but not every startup needs them from day one.</p>
+          <div class="compare-grid">
+            <div class="compare-card">
+              <h3>Monolith</h3>
+              <p>Simple deploy, simple debug, strong transactions. Small teams ke liye fast start.</p>
+            </div>
+            <div class="compare-card">
+              <h3>Microservices</h3>
+              <p>Independent scaling, tech freedom, fault isolation — but higher ops complexity.</p>
+            </div>
+          </div>
+          <div class="code-block"><pre>Monolith: UI + Auth + Payments + Orders in one deploy
+Microservices: separate deploys + network calls + observability need</pre></div>
+          <ul class="question-list">
+            <li>When should a monolith be split?</li>
+            <li>How would you explain the risk of distributed transactions?</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="cases">
+      <div class="topic-grid">
+        <article class="topic-card">
+          <h2>Design URL Shortener</h2>
+          <p>Goal: convert a long URL into a short code, serve fast redirects, and optionally track analytics.</p>
+          <ul class="point-list">
+            <li>Core APIs: create short URL, redirect, optional stats.</li>
+            <li>Short code generation: hash, counter + base62, or random with collision check.</li>
+            <li>Read-heavy path: make the redirect cache-friendly.</li>
+          </ul>
+          <div class="diagram-flow">
+            <div class="diagram-box">User</div><div class="diagram-arrow">→</div>
+            <div class="diagram-box">API</div><div class="diagram-arrow">→</div>
+            <div class="diagram-box">Cache</div><div class="diagram-arrow">→</div>
+            <div class="diagram-box">DB</div>
+          </div>
+          <div class="code-block"><pre>POST /shorten -> generate code -> store mapping
+GET /abc123   -> cache lookup -> DB fallback -> 302 redirect</pre></div>
+          <ul class="question-list">
+            <li>How would you avoid collisions?</li>
+            <li>What is the scaling plan for hot short links?</li>
+          </ul>
+        </article>
+
+        <article class="topic-card">
+          <h2>Design Twitter Feed</h2>
+          <p>The main challenge of a home feed is low latency + huge fan-out. The follow graph is the heart of it.</p>
+          <ul class="point-list">
+            <li>Discuss the tweet write path and the feed read path separately.</li>
+            <li>Fan-out on write: can create the celebrity problem.</li>
+            <li>Fan-out on read: assemble at query time, but read latency increases.</li>
+          </ul>
+          <div class="diagram-flow">
+            <div class="diagram-box">Tweet Service</div><div class="diagram-arrow">→</div>
+            <div class="diagram-box">Queue</div><div class="diagram-arrow">→</div>
+            <div class="diagram-box">Feed Fanout Workers</div>
+          </div>
+          <div class="code-block"><pre>User follows list -> fetch candidate tweets
+rank them -> merge -> return top N feed items</pre></div>
+          <ul class="question-list">
+            <li>How would you handle tweets from a celebrity account?</li>
+            <li>How would you combine ranking and recency?</li>
+          </ul>
+        </article>
+
+        <article class="topic-card">
+          <h2>Design WhatsApp</h2>
+          <p>In realtime messaging, the major pieces are connection handling, delivery guarantees, and media flow.</p>
+          <ul class="point-list">
+            <li>Maintain a WebSocket or persistent connection for realtime delivery.</li>
+            <li>Message states: sent, delivered, seen.</li>
+            <li>For offline users, durable storage and a retry queue are needed.</li>
+          </ul>
+          <div class="diagram-flow">
+            <div class="diagram-box">Sender App</div><div class="diagram-arrow">→</div>
+            <div class="diagram-box">Chat Gateway</div><div class="diagram-arrow">→</div>
+            <div class="diagram-box">Recipient App</div>
+          </div>
+          <div class="code-block"><pre>Sender -> gateway -> message store
+              |
+              +-> push to recipient connection
+              +-> offline queue if user absent</pre></div>
+          <ul class="question-list">
+            <li>How much detail should you give on end-to-end encryption in a design pitch?</li>
+            <li>How would you guarantee ordering across devices?</li>
+          </ul>
+        </article>
+
+        <article class="topic-card">
+          <h2>Design Parking Lot</h2>
+          <p>This is a classic LLD case: entities and the allocation strategy need to be clearly defined.</p>
+          <ul class="point-list">
+            <li>Core entities: ParkingLot, Floor, Spot, Vehicle, Ticket, Gate.</li>
+            <li>Rules: spot type mapping for bike/car/truck.</li>
+            <li>Strategy: nearest spot, first available, or floor-priority.</li>
+          </ul>
+          <div class="diagram-column">
+            <div class="diagram-flow">
+              <div class="diagram-box">Entry Gate</div><div class="diagram-arrow">→</div>
+              <div class="diagram-box">Allocator</div><div class="diagram-arrow">→</div>
+              <div class="diagram-box">Spot</div>
+            </div>
+            <div class="diagram-flow">
+              <div class="diagram-box">Exit Gate</div><div class="diagram-arrow">→</div>
+              <div class="diagram-box">Ticket</div><div class="diagram-arrow">→</div>
+              <div class="diagram-box">Bill</div>
+            </div>
+          </div>
+          <div class="code-block"><pre>Vehicle -> check spot availability -> assign ticket
+Exit -> compute duration -> payment -> free spot</pre></div>
+          <ul class="question-list">
+            <li>How would you extend the design to support VIP spots or reserved slots?</li>
+            <li>How do you handle the concurrency issue when two cars request the same spot?</li>
+          </ul>
+        </article>
+
+        <article class="topic-card wide">
+          <h2>Design BookMyShow</h2>
+          <p>
+            The most important concern: avoiding double booking of seats. Clearly explain the race conditions in the search → lock → payment → confirmation flow.
+          </p>
+          <ul class="point-list">
+            <li>The search service returns city + movie + theatre listings.</li>
+            <li>Keep the seat lock for a short TTL; otherwise an abandoned cart will block seats.</li>
+            <li>After payment succeeds, convert the lock into a confirmed booking.</li>
+          </ul>
+          <div class="diagram-flow">
+            <div class="diagram-box">Search</div><div class="diagram-arrow">→</div>
+            <div class="diagram-box">Seat Lock</div><div class="diagram-arrow">→</div>
+            <div class="diagram-box">Payment</div><div class="diagram-arrow">→</div>
+            <div class="diagram-box">Ticket</div>
+          </div>
+          <div class="code-block">
+            <pre>User selects seats
+   -> lock seats for 5 min
+   -> payment success
+   -> booking confirmed
+   -> payment fail / timeout => release seats</pre>
+          </div>
+          <ul class="question-list">
+            <li>Would you implement seat locking at the DB row level or with Redis?</li>
+            <li>How would you handle high contention for a flash-sale showtime?</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <a href="index.html" class="logo"><span class="logo-bracket">&lt;</span>CWF<span class="logo-bracket">/&gt;</span></a>
+        <p>Quick notes for interviews: clear concepts, clean diagrams, crisp answers.</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://t.me/codewithfaizan1" target="_blank">Telegram</a>
+        <a href="https://www.linkedin.com/company/codewithfaizan/" target="_blank">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const hamburger = document.getElementById("hamburger");
+    const navLinks = document.querySelector(".nav-links");
+    const nav = document.querySelector(".nav");
+
+    if (hamburger && navLinks) {
+      hamburger.addEventListener("click", () => navLinks.classList.toggle("open"));
+      navLinks.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => navLinks.classList.remove("open"));
+      });
+    }
+
+    window.addEventListener("scroll", () => {
+      nav.style.background = window.scrollY > 48 ? "rgba(8, 13, 26, 0.98)" : "rgba(8, 13, 26, 0.88)";
+    });
+
+    const tabButtons = document.querySelectorAll(".tab-btn");
+    const tabPanels = document.querySelectorAll(".tab-panel");
+
+    tabButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const target = button.dataset.tab;
+        tabButtons.forEach((item) => item.classList.toggle("active", item === button));
+        tabPanels.forEach((panel) => panel.classList.toggle("active", panel.id === target));
+        window.scrollTo({ top: document.querySelector(".tabs").offsetTop - 80, behavior: "smooth" });
+      });
+    });
+  </script>
+</body>
+</html>

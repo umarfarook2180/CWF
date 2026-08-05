@@ -1,0 +1,1678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080D1A" />
+  <title>DSA Tracker Sheet — CodeWithFaizan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #080D1A;
+      --bg-2: #0D1526;
+      --bg-card: #111827;
+      --blue: #3B82F6;
+      --green: #22C55E;
+      --white: #F8FAFC;
+      --muted: #94A3B8;
+      --easy: #22C55E;
+      --medium: #F59E0B;
+      --hard: #EF4444;
+      --border: rgba(59, 130, 246, 0.16);
+      --dim: #475569;
+      --shadow: 0 22px 60px rgba(0, 0, 0, 0.36);
+      --font-display: "Space Grotesk", sans-serif;
+      --font-body: "Inter", sans-serif;
+      --font-mono: "JetBrains Mono", monospace;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: radial-gradient(circle at top right, rgba(59, 130, 246, 0.12), transparent 28%), var(--bg);
+      color: var(--white);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: rgba(59, 130, 246, 0.55); border-radius: 999px; }
+
+    .page-grid {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(59, 130, 246, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(59, 130, 246, 0.04) 1px, transparent 1px);
+      background-size: 56px 56px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(8, 13, 26, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.25s ease;
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-family: var(--font-mono);
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--white);
+      letter-spacing: -0.02em;
+    }
+
+    .logo-bracket { color: var(--blue); }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .nav-links li a {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--muted);
+      transition: color 0.2s ease;
+    }
+
+    .nav-links li a:hover,
+    .nav-links li a[href="dsa-tracker.html"] {
+      color: var(--white);
+    }
+
+    .nav-cta {
+      background: var(--blue) !important;
+      color: var(--white) !important;
+      padding: 8px 20px;
+      border-radius: 8px;
+      font-weight: 600 !important;
+      transition: transform 0.2s ease, background 0.2s ease !important;
+    }
+
+    .nav-cta:hover {
+      background: #2563EB !important;
+      transform: translateY(-1px);
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: 0;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      width: 24px;
+      height: 2px;
+      display: block;
+      background: var(--white);
+      border-radius: 999px;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .main {
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 104px 24px 88px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(320px, 0.95fr);
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    .hero-card,
+    .panel,
+    .stat-card,
+    .topic-card,
+    .footer-card {
+      background: linear-gradient(180deg, rgba(17, 24, 39, 0.95), rgba(10, 18, 34, 0.95));
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-copy {
+      padding: 34px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero-copy::after {
+      content: "";
+      position: absolute;
+      right: -70px;
+      top: -70px;
+      width: 180px;
+      height: 180px;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.18), transparent 70%);
+      pointer-events: none;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(59, 130, 246, 0.28);
+      color: var(--blue);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      margin-bottom: 18px;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 5vw, 4.5rem);
+      line-height: 1.02;
+      letter-spacing: -0.04em;
+      margin-bottom: 16px;
+    }
+
+    .hero-title .accent { color: var(--blue); }
+
+    .hero-sub {
+      max-width: 720px;
+      color: var(--muted);
+      font-size: 1.04rem;
+      margin-bottom: 24px;
+    }
+
+    .hero-points {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      list-style: none;
+      margin-bottom: 28px;
+    }
+
+    .hero-points li {
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: rgba(13, 21, 38, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.08);
+      color: var(--white);
+      font-size: 0.92rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 12px;
+      padding: 12px 18px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+
+    .btn-primary {
+      background: var(--blue);
+      color: var(--white);
+    }
+
+    .btn-secondary {
+      background: rgba(59, 130, 246, 0.08);
+      color: var(--white);
+      border: 1px solid rgba(59, 130, 246, 0.18);
+    }
+
+    .hero-side {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .hero-side h2 {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      letter-spacing: -0.03em;
+    }
+
+    .hero-side p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .progress-card {
+      padding: 22px;
+      border-radius: 20px;
+      background: rgba(8, 13, 26, 0.62);
+      border: 1px solid rgba(59, 130, 246, 0.14);
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .progress-label {
+      font-size: 0.84rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      font-family: var(--font-mono);
+    }
+
+    .progress-count {
+      font-family: var(--font-display);
+      font-size: clamp(1.7rem, 3vw, 2.5rem);
+      line-height: 1;
+    }
+
+    .progress-count span {
+      color: var(--blue);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 14px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.14);
+      overflow: hidden;
+      border: 1px solid rgba(148, 163, 184, 0.08);
+    }
+
+    .progress-fill {
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--green), var(--blue));
+      transition: width 0.45s ease;
+    }
+
+    .progress-foot {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .mono { font-family: var(--font-mono); }
+
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .mini-pill {
+      padding: 14px;
+      border-radius: 18px;
+      background: rgba(13, 21, 38, 0.82);
+      border: 1px solid rgba(148, 163, 184, 0.08);
+    }
+
+    .mini-pill strong {
+      display: block;
+      font-size: 1.15rem;
+      margin-bottom: 4px;
+    }
+
+    .mini-pill span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .panel {
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+
+    .controls-head,
+    .tracker-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .controls-head h2,
+    .tracker-head h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.45rem, 2.6vw, 2rem);
+      letter-spacing: -0.03em;
+    }
+
+    .controls-head p,
+    .tracker-head p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .controls-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr auto;
+      gap: 14px;
+      align-items: end;
+    }
+
+    .field-label {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 14px 16px;
+      background: rgba(8, 13, 26, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.12);
+      border-radius: 14px;
+      color: var(--white);
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .search-input:focus {
+      border-color: rgba(59, 130, 246, 0.45);
+      box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.12);
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .chip {
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      background: rgba(8, 13, 26, 0.78);
+      color: var(--muted);
+      padding: 11px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+    }
+
+    .chip:hover {
+      transform: translateY(-1px);
+      color: var(--white);
+    }
+
+    .chip.active {
+      color: var(--white);
+      background: rgba(59, 130, 246, 0.18);
+      border-color: rgba(59, 130, 246, 0.36);
+      box-shadow: inset 0 0 0 1px rgba(59, 130, 246, 0.14);
+    }
+
+    .reset-btn {
+      align-self: end;
+      background: rgba(239, 68, 68, 0.08);
+      border: 1px solid rgba(239, 68, 68, 0.22);
+      color: var(--white);
+      min-width: 150px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      padding: 22px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(59, 130, 246, 0.26);
+    }
+
+    .stat-label {
+      display: block;
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-family: var(--font-mono);
+    }
+
+    .stat-value {
+      display: block;
+      font-family: var(--font-display);
+      font-size: clamp(1.55rem, 2.5vw, 2.2rem);
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+
+    .stat-note {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .tracker-shell { margin-top: 8px; }
+
+    .tracker-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      background: rgba(13, 21, 38, 0.7);
+      border: 1px solid rgba(148, 163, 184, 0.1);
+      padding: 10px 14px;
+      border-radius: 999px;
+    }
+
+    .topic-list {
+      display: grid;
+      gap: 16px;
+    }
+
+    .topic-card {
+      overflow: hidden;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .topic-card:hover {
+      border-color: rgba(59, 130, 246, 0.24);
+    }
+
+    .topic-toggle {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      text-align: left;
+      padding: 22px 22px 18px;
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .topic-heading {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .topic-icon {
+      width: 48px;
+      height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 16px;
+      background: rgba(59, 130, 246, 0.12);
+      color: var(--blue);
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+
+    .topic-title {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      letter-spacing: -0.03em;
+      margin-bottom: 6px;
+    }
+
+    .topic-caption {
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    .topic-summary {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .topic-metric {
+      min-width: 76px;
+      text-align: right;
+    }
+
+    .topic-metric strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      line-height: 1;
+    }
+
+    .topic-metric span {
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    .chevron {
+      width: 42px;
+      height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 14px;
+      background: rgba(13, 21, 38, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.1);
+      color: var(--muted);
+      transition: transform 0.28s ease, color 0.2s ease;
+      font-size: 1.15rem;
+    }
+
+    .topic-card.is-open .chevron {
+      transform: rotate(180deg);
+      color: var(--white);
+    }
+
+    .topic-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.38s ease;
+    }
+
+    .topic-body-inner {
+      padding: 0 22px 22px;
+    }
+
+    .topic-tip {
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: rgba(8, 13, 26, 0.76);
+      border: 1px solid rgba(148, 163, 184, 0.08);
+      color: var(--muted);
+      margin-bottom: 16px;
+      font-size: 0.95rem;
+    }
+
+    .topic-tip strong { color: var(--white); }
+
+    .topic-progress {
+      margin-bottom: 16px;
+    }
+
+    .topic-progress-bar {
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.12);
+      overflow: hidden;
+    }
+
+    .topic-progress-fill {
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, rgba(34, 197, 94, 0.92), rgba(59, 130, 246, 0.92));
+      transition: width 0.4s ease;
+    }
+
+    .problem-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .problem-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 14px;
+      align-items: center;
+      padding: 15px 16px;
+      border-radius: 18px;
+      background: rgba(13, 21, 38, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.08);
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .problem-row:hover {
+      transform: translateY(-1px);
+      border-color: rgba(59, 130, 246, 0.2);
+    }
+
+    .problem-row.is-done {
+      background: rgba(34, 197, 94, 0.08);
+      border-color: rgba(34, 197, 94, 0.18);
+    }
+
+    .problem-main {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+      min-width: 0;
+    }
+
+    .problem-checkbox {
+      margin-top: 2px;
+      width: 18px;
+      height: 18px;
+      accent-color: var(--green);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .problem-copy {
+      min-width: 0;
+    }
+
+    .problem-name {
+      display: block;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 3px;
+      word-break: break-word;
+    }
+
+    .problem-row.is-done .problem-name {
+      color: #C7F9D7;
+      text-decoration: line-through;
+      text-decoration-color: rgba(199, 249, 215, 0.6);
+    }
+
+    .problem-source {
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-family: var(--font-mono);
+    }
+
+    .problem-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .difficulty {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .difficulty.easy {
+      color: var(--easy);
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.24);
+    }
+
+    .difficulty.medium {
+      color: var(--medium);
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.24);
+    }
+
+    .difficulty.hard {
+      color: var(--hard);
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.24);
+    }
+
+    .solve-link {
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: rgba(59, 130, 246, 0.12);
+      color: var(--white);
+      font-size: 0.86rem;
+      font-weight: 600;
+      white-space: nowrap;
+      border: 1px solid rgba(59, 130, 246, 0.2);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .solve-link:hover {
+      transform: translateY(-1px);
+      background: rgba(59, 130, 246, 0.18);
+    }
+
+    .empty-state {
+      padding: 34px 22px;
+      text-align: center;
+      color: var(--muted);
+      background: linear-gradient(180deg, rgba(17, 24, 39, 0.95), rgba(10, 18, 34, 0.95));
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .empty-state strong {
+      display: block;
+      color: var(--white);
+      margin-bottom: 8px;
+      font-size: 1.05rem;
+    }
+
+    .footer {
+      position: relative;
+      z-index: 1;
+      padding: 0 24px 36px;
+    }
+
+    .footer-card {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px 28px;
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .footer-card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 1024px) {
+      .hero { grid-template-columns: 1fr; }
+      .controls-grid { grid-template-columns: 1fr; }
+      .reset-btn { width: 100%; }
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 64px;
+        left: 0;
+        right: 0;
+        padding: 20px 24px;
+        background: var(--bg-2);
+        border-bottom: 1px solid var(--border);
+        gap: 16px;
+      }
+
+      .hamburger { display: flex; }
+      .main { padding-top: 96px; }
+      .hero-copy, .hero-side, .panel, .stat-card { padding: 22px; }
+      .controls-head, .tracker-head, .topic-toggle { grid-template-columns: 1fr; }
+      .controls-head, .tracker-head, .footer-card {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .topic-toggle {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .topic-summary {
+        justify-content: space-between;
+        width: 100%;
+      }
+      .mini-grid { grid-template-columns: 1fr; }
+      .problem-row { grid-template-columns: 1fr; }
+      .problem-meta { justify-content: flex-start; }
+    }
+
+    @media (max-width: 560px) {
+      .stats-grid { grid-template-columns: 1fr; }
+      .hero-actions { flex-direction: column; }
+      .btn { width: 100%; }
+      .chip-row { gap: 8px; }
+      .chip { padding: 10px 12px; }
+      .topic-heading { flex-direction: column; }
+      .topic-summary { flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid"></div>
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="logo"><span class="logo-bracket">&lt;</span>CWF<span class="logo-bracket">/&gt;</span></a>
+      <ul class="nav-links">
+        <li><a href="dsa-tracker.html">DSA Tracker</a></li>
+        <li><a href="jobs.html">Jobs</a></li>
+        <li><a href="cs-notes.html">CS Notes</a></li>
+        <li><a href="company-oa.html">OA Prep</a></li>
+        <li><a href="roadmap.html">Roadmap</a></li>
+        <li><a href="ai-tools.html">AI Tools</a></li>
+        <li><a href="https://t.me/codewithfaizan1" target="_blank" class="nav-cta">Join Free</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <main class="main">
+    <section class="hero">
+      <article class="hero-card hero-copy reveal">
+        <div class="badge">⚡CodeWithFaizan tracker</div>
+        <h1 class="hero-title">DSA Tracker <span class="accent">Sheet</span></h1>
+        <p class="hero-sub">
+          15 core topics, 165 handpicked problems, difficulty filters, local progress save, and short guidance for each section.
+          Solve a few problems daily — consistency is the biggest unlock in the placement game.
+        </p>
+        <ul class="hero-points">  
+          <li>✅ Topic-wise roadmap</li>
+          <li>✅ Easy / Medium / Hard filter</li>
+          <li>✅ Search + localStorage sync</li>
+          <li>✅ Reset anytime</li>
+        </ul>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#tracker">Start Solving</a>
+          <button type="button" class="btn btn-secondary" id="expandAllBtn">Open Matching Topics</button>
+        </div>
+      </article>
+
+      <aside class="hero-card hero-side reveal">
+        <div>
+          <h2>Your current run</h2>
+          <p>Every checkbox is saved using <span class="mono">localStorage</span>, so your progress won't disappear even after a page refresh.</p>
+        </div>
+
+        <div class="progress-card">
+          <div class="progress-top">
+            <div>
+              <div class="progress-label">Overall Progress</div>
+              <div class="progress-count"><span id="solvedCount">0</span>/<span id="totalCount">0</span></div>
+            </div>
+            <div class="mono" id="progressPercent">0%</div>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="overallProgressFill"></div>
+          </div>
+          <div class="progress-foot">
+            <span id="progressSummary">Just getting started.</span>
+            <span class="mono" id="topicCountLabel">15 topics</span>
+          </div>
+        </div>
+
+        <div class="mini-grid">
+          <div class="mini-pill">
+            <strong id="heroEasy">0/0</strong>
+            <span>Easy cleared</span>
+          </div>
+          <div class="mini-pill">
+            <strong id="heroMedium">0/0</strong>
+            <span>Medium cleared</span>
+          </div>
+          <div class="mini-pill">
+            <strong id="heroHard">0/0</strong>
+            <span>Hard cleared</span>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="panel reveal">
+      <div class="controls-head">
+        <div>
+          <h2>Search & Filter</h2>
+          <p>Search by topic or problem name, then apply a difficulty filter to build a smart practice plan.</p>
+        </div>
+      </div>
+
+      <div class="controls-grid">
+        <div>
+          <label class="field-label" for="searchInput">Search problems</label>
+          <input id="searchInput" class="search-input" type="search" placeholder="e.g. binary search, palindrome, graph..." />
+        </div>
+
+        <div>
+          <span class="field-label">Filter by difficulty</span>
+          <div class="chip-row" id="difficultyFilters">
+            <button type="button" class="chip active" data-difficulty="All">All</button>
+            <button type="button" class="chip" data-difficulty="Easy">Easy</button>
+            <button type="button" class="chip" data-difficulty="Medium">Medium</button>
+            <button type="button" class="chip" data-difficulty="Hard">Hard</button>
+          </div>
+        </div>
+
+        <button type="button" class="btn reset-btn" id="resetProgressBtn">Reset Progress</button>
+      </div>
+    </section>
+
+    <section class="stats-grid reveal">
+      <article class="stat-card">
+        <span class="stat-label">Total Solved</span>
+        <strong class="stat-value" id="statTotal">0 / 0</strong>
+        <p class="stat-note">Every problem you check off builds real revision strength.</p>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">Easy Breakdown</span>
+        <strong class="stat-value" id="statEasy">0 / 0</strong>
+        <p class="stat-note">Keep your foundation strong — speed is built right here.</p>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">Medium Breakdown</span>
+        <strong class="stat-value" id="statMedium">0 / 0</strong>
+        <p class="stat-note">The real bulk of most interviews comes from here.</p>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">Hard Breakdown</span>
+        <strong class="stat-value" id="statHard">0 / 0</strong>
+        <p class="stat-note">The perfect finisher for pattern depth and confidence.</p>
+      </article>
+    </section>
+
+    <section class="tracker-shell" id="tracker">
+      <div class="tracker-head">
+        <div>
+          <h2>Topic-wise Problem Tracker</h2>
+          <p>Open a section, solve the problems, tick the checkboxes. This loop is how DSA mastery is built.</p>
+        </div>
+        <div class="tracker-meta">
+          <span>Visible now:</span>
+          <strong class="mono" id="visibleCount">0 problems</strong>
+        </div>
+      </div>
+
+      <div id="topicsContainer" class="topic-list"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-card">
+      <div>
+        <a href="index.html" class="logo"><span class="logo-bracket">&lt;</span>CWF<span class="logo-bracket">/&gt;</span></a>
+        <p>CodeWithFaizan DSA sheet — consistency > random grinding. Even 2-3 problems daily make a massive difference in the long run.</p>
+      </div>
+      <p class="mono">localStorage key: cwf-dsa-progress</p>
+    </div>
+  </footer>
+
+  <script>
+    const trackerData = [
+      {
+        slug: "arrays",
+        title: "Arrays",
+        icon: "📦",
+        tip: "In array problems, check the constraints first. Write the brute force, then think whether a prefix sum, hash map, or two pointers can optimize time or memory. Never skip the dry run.",
+        problems: [
+          { name: "Two Sum", difficulty: "Easy", slug: "two-sum" },
+          { name: "Best Time to Buy and Sell Stock", difficulty: "Easy", slug: "best-time-to-buy-and-sell-stock" },
+          { name: "Contains Duplicate", difficulty: "Easy", slug: "contains-duplicate" },
+          { name: "Product of Array Except Self", difficulty: "Medium", slug: "product-of-array-except-self" },
+          { name: "Maximum Subarray", difficulty: "Medium", slug: "maximum-subarray" },
+          { name: "Maximum Product Subarray", difficulty: "Medium", slug: "maximum-product-subarray" },
+          { name: "Find Minimum in Rotated Sorted Array", difficulty: "Medium", slug: "find-minimum-in-rotated-sorted-array" },
+          { name: "Search in Rotated Sorted Array", difficulty: "Medium", slug: "search-in-rotated-sorted-array" },
+          { name: "3Sum", difficulty: "Medium", slug: "3sum" },
+          { name: "Container With Most Water", difficulty: "Medium", slug: "container-with-most-water" },
+          { name: "Trapping Rain Water", difficulty: "Hard", slug: "trapping-rain-water" }
+        ]
+      },
+      {
+        slug: "strings",
+        title: "Strings",
+        icon: "🔤",
+        tip: "In string problems, index movement and frequency tracking matter a lot. Instead of building substrings each time, use pointers, counts, and pattern observation.",
+        problems: [
+          { name: "Valid Anagram", difficulty: "Easy", slug: "valid-anagram" },
+          { name: "Valid Palindrome", difficulty: "Easy", slug: "valid-palindrome" },
+          { name: "Longest Common Prefix", difficulty: "Easy", slug: "longest-common-prefix" },
+          { name: "Group Anagrams", difficulty: "Medium", slug: "group-anagrams" },
+          { name: "Longest Substring Without Repeating Characters", difficulty: "Medium", slug: "longest-substring-without-repeating-characters" },
+          { name: "Longest Repeating Character Replacement", difficulty: "Medium", slug: "longest-repeating-character-replacement" },
+          { name: "Minimum Window Substring", difficulty: "Hard", slug: "minimum-window-substring" },
+          { name: "Palindromic Substrings", difficulty: "Medium", slug: "palindromic-substrings" },
+          { name: "Longest Palindromic Substring", difficulty: "Medium", slug: "longest-palindromic-substring" },
+          { name: "String to Integer (atoi)", difficulty: "Medium", slug: "string-to-integer-atoi" },
+          { name: "Zigzag Conversion", difficulty: "Medium", slug: "zigzag-conversion" }
+        ]
+      },
+      {
+        slug: "linked-list",
+        title: "Linked List",
+        icon: "🔗",
+        tip: "In linked list problems, draw a pointer diagram mentally or on paper. Once the prev, curr, next relationship is clear, half the bugs disappear right there.",
+        problems: [
+          { name: "Reverse Linked List", difficulty: "Easy", slug: "reverse-linked-list" },
+          { name: "Merge Two Sorted Lists", difficulty: "Easy", slug: "merge-two-sorted-lists" },
+          { name: "Linked List Cycle", difficulty: "Easy", slug: "linked-list-cycle" },
+          { name: "Reorder List", difficulty: "Medium", slug: "reorder-list" },
+          { name: "Remove Nth Node From End of List", difficulty: "Medium", slug: "remove-nth-node-from-end-of-list" },
+          { name: "Copy List with Random Pointer", difficulty: "Medium", slug: "copy-list-with-random-pointer" },
+          { name: "Add Two Numbers", difficulty: "Medium", slug: "add-two-numbers" },
+          { name: "Odd Even Linked List", difficulty: "Medium", slug: "odd-even-linked-list" },
+          { name: "Sort List", difficulty: "Medium", slug: "sort-list" },
+          { name: "Merge k Sorted Lists", difficulty: "Hard", slug: "merge-k-sorted-lists" },
+          { name: "Reverse Nodes in k-Group", difficulty: "Hard", slug: "reverse-nodes-in-k-group" }
+        ]
+      },
+      {
+        slug: "stack-queue",
+        title: "Stack & Queue",
+        icon: "📚",
+        tip: "Wherever order matters or previous state needs tracking, bring in the stack/queue thought process. For monotonic stack problems, always write out the push-pop condition before moving ahead.",
+        problems: [
+          { name: "Valid Parentheses", difficulty: "Easy", slug: "valid-parentheses" },
+          { name: "Min Stack", difficulty: "Medium", slug: "min-stack" },
+          { name: "Evaluate Reverse Polish Notation", difficulty: "Medium", slug: "evaluate-reverse-polish-notation" },
+          { name: "Generate Parentheses", difficulty: "Medium", slug: "generate-parentheses" },
+          { name: "Daily Temperatures", difficulty: "Medium", slug: "daily-temperatures" },
+          { name: "Car Fleet", difficulty: "Medium", slug: "car-fleet" },
+          { name: "Largest Rectangle in Histogram", difficulty: "Hard", slug: "largest-rectangle-in-histogram" },
+          { name: "Implement Queue using Stacks", difficulty: "Easy", slug: "implement-queue-using-stacks" },
+          { name: "Implement Stack using Queues", difficulty: "Easy", slug: "implement-stack-using-queues" },
+          { name: "Next Greater Element I", difficulty: "Easy", slug: "next-greater-element-i" },
+          { name: "Asteroid Collision", difficulty: "Medium", slug: "asteroid-collision" }
+        ]
+      },
+      {
+        slug: "trees",
+        title: "Trees",
+        icon: "🌳",
+        tip: "In tree problems, recursion is almost always the default weapon. Define what each node should return and the problem structure becomes much simpler.",
+        problems: [
+          { name: "Invert Binary Tree", difficulty: "Easy", slug: "invert-binary-tree" },
+          { name: "Maximum Depth of Binary Tree", difficulty: "Easy", slug: "maximum-depth-of-binary-tree" },
+          { name: "Diameter of Binary Tree", difficulty: "Easy", slug: "diameter-of-binary-tree" },
+          { name: "Balanced Binary Tree", difficulty: "Easy", slug: "balanced-binary-tree" },
+          { name: "Same Tree", difficulty: "Easy", slug: "same-tree" },
+          { name: "Subtree of Another Tree", difficulty: "Easy", slug: "subtree-of-another-tree" },
+          { name: "Binary Tree Level Order Traversal", difficulty: "Medium", slug: "binary-tree-level-order-traversal" },
+          { name: "Binary Tree Right Side View", difficulty: "Medium", slug: "binary-tree-right-side-view" },
+          { name: "Validate Binary Search Tree", difficulty: "Medium", slug: "validate-binary-search-tree" },
+          { name: "Kth Smallest Element in a BST", difficulty: "Medium", slug: "kth-smallest-element-in-a-bst" },
+          { name: "Binary Tree Maximum Path Sum", difficulty: "Hard", slug: "binary-tree-maximum-path-sum" }
+        ]
+      },
+      {
+        slug: "graphs",
+        title: "Graphs",
+        icon: "🕸️",
+        tip: "In graph problems, first identify whether DFS or BFS is better for the traversal. Forgetting the visited set will cause TLE or an infinite loop.",
+        problems: [
+          { name: "Number of Islands", difficulty: "Medium", slug: "number-of-islands" },
+          { name: "Clone Graph", difficulty: "Medium", slug: "clone-graph" },
+          { name: "Max Area of Island", difficulty: "Medium", slug: "max-area-of-island" },
+          { name: "Pacific Atlantic Water Flow", difficulty: "Medium", slug: "pacific-atlantic-water-flow" },
+          { name: "Surrounded Regions", difficulty: "Medium", slug: "surrounded-regions" },
+          { name: "Rotting Oranges", difficulty: "Medium", slug: "rotting-oranges" },
+          { name: "Course Schedule", difficulty: "Medium", slug: "course-schedule" },
+          { name: "Course Schedule II", difficulty: "Medium", slug: "course-schedule-ii" },
+          { name: "Graph Valid Tree", difficulty: "Medium" },
+          { name: "Number of Connected Components in an Undirected Graph", difficulty: "Medium" },
+          { name: "Word Ladder", difficulty: "Hard", slug: "word-ladder" }
+        ]
+      },
+      {
+        slug: "dp",
+        title: "Dynamic Programming",
+        icon: "🧠",
+        tip: "Don't fear DP — learn to define the state. If you spot repeated subproblems, think about 1D DP, 2D DP, or memoized recursion.",
+        problems: [
+          { name: "Climbing Stairs", difficulty: "Easy", slug: "climbing-stairs" },
+          { name: "Min Cost Climbing Stairs", difficulty: "Easy", slug: "min-cost-climbing-stairs" },
+          { name: "House Robber", difficulty: "Medium", slug: "house-robber" },
+          { name: "House Robber II", difficulty: "Medium", slug: "house-robber-ii" },
+          { name: "Coin Change", difficulty: "Medium", slug: "coin-change" },
+          { name: "Longest Increasing Subsequence", difficulty: "Medium", slug: "longest-increasing-subsequence" },
+          { name: "Partition Equal Subset Sum", difficulty: "Medium", slug: "partition-equal-subset-sum" },
+          { name: "Unique Paths", difficulty: "Medium", slug: "unique-paths" },
+          { name: "Longest Common Subsequence", difficulty: "Medium", slug: "longest-common-subsequence" },
+          { name: "Decode Ways", difficulty: "Medium", slug: "decode-ways" },
+          { name: "Edit Distance", difficulty: "Hard", slug: "edit-distance" }
+        ]
+      },
+      {
+        slug: "binary-search",
+        title: "Binary Search",
+        icon: "🎯",
+        tip: "Binary search is not limited to sorted arrays. The answer space itself can be binary-searched — just identify the monotonic condition.",
+        problems: [
+          { name: "Binary Search", difficulty: "Easy", slug: "binary-search" },
+          { name: "Search Insert Position", difficulty: "Easy", slug: "search-insert-position" },
+          { name: "Guess Number Higher or Lower", difficulty: "Easy", slug: "guess-number-higher-or-lower" },
+          { name: "First Bad Version", difficulty: "Easy", slug: "first-bad-version" },
+          { name: "Search a 2D Matrix", difficulty: "Medium", slug: "search-a-2d-matrix" },
+          { name: "Koko Eating Bananas", difficulty: "Medium", slug: "koko-eating-bananas" },
+          { name: "Find Peak Element", difficulty: "Medium", slug: "find-peak-element" },
+          { name: "Time Based Key-Value Store", difficulty: "Medium", slug: "time-based-key-value-store" },
+          { name: "Median of Two Sorted Arrays", difficulty: "Hard", slug: "median-of-two-sorted-arrays" },
+          { name: "Capacity To Ship Packages Within D Days", difficulty: "Medium", slug: "capacity-to-ship-packages-within-d-days" },
+          { name: "Split Array Largest Sum", difficulty: "Hard", slug: "split-array-largest-sum" }
+        ]
+      },
+      {
+        slug: "heap",
+        title: "Heap",
+        icon: "⛰️",
+        tip: "In heap problems, look for top-k, running min/max, or live-stream type hints. Choosing between a min heap and a max heap is already half the solution.",
+        problems: [
+          { name: "Kth Largest Element in an Array", difficulty: "Medium", slug: "kth-largest-element-in-an-array" },
+          { name: "Top K Frequent Elements", difficulty: "Medium", slug: "top-k-frequent-elements" },
+          { name: "Find Median from Data Stream", difficulty: "Hard", slug: "find-median-from-data-stream" },
+          { name: "Last Stone Weight", difficulty: "Easy", slug: "last-stone-weight" },
+          { name: "K Closest Points to Origin", difficulty: "Medium", slug: "k-closest-points-to-origin" },
+          { name: "Reorganize String", difficulty: "Medium", slug: "reorganize-string" },
+          { name: "Sort Characters By Frequency", difficulty: "Medium", slug: "sort-characters-by-frequency" },
+          { name: "Smallest Number in Infinite Set", difficulty: "Medium", slug: "smallest-number-in-infinite-set" },
+          { name: "Find K Pairs with Smallest Sums", difficulty: "Medium", slug: "find-k-pairs-with-smallest-sums" },
+          { name: "Task Scheduler", difficulty: "Medium", slug: "task-scheduler" },
+          { name: "IPO", difficulty: "Hard", slug: "ipo" }
+        ]
+      },
+      {
+        slug: "backtracking",
+        title: "Backtracking",
+        icon: "🧩",
+        tip: "In backtracking, think of a decision tree: choose, explore, un-choose. If you don't cleanly roll back state, you'll get wrong answers or duplicates.",
+        problems: [
+          { name: "Subsets", difficulty: "Medium", slug: "subsets" },
+          { name: "Combination Sum", difficulty: "Medium", slug: "combination-sum" },
+          { name: "Permutations", difficulty: "Medium", slug: "permutations" },
+          { name: "Subsets II", difficulty: "Medium", slug: "subsets-ii" },
+          { name: "Combination Sum II", difficulty: "Medium", slug: "combination-sum-ii" },
+          { name: "Word Search", difficulty: "Medium", slug: "word-search" },
+          { name: "Palindrome Partitioning", difficulty: "Medium", slug: "palindrome-partitioning" },
+          { name: "Letter Combinations of a Phone Number", difficulty: "Medium", slug: "letter-combinations-of-a-phone-number" },
+          { name: "N-Queens", difficulty: "Hard", slug: "n-queens" },
+          { name: "Sudoku Solver", difficulty: "Hard", slug: "sudoku-solver" },
+          { name: "Restore IP Addresses", difficulty: "Medium", slug: "restore-ip-addresses" }
+        ]
+      },
+      {
+        slug: "greedy",
+        title: "Greedy",
+        icon: "🏃",
+        tip: "Use greedy when the locally best choice doesn't spoil future decisions. Thinking through the proof verbally is very important — relying on intuition alone is risky.",
+        problems: [
+          { name: "Jump Game", difficulty: "Medium", slug: "jump-game" },
+          { name: "Jump Game II", difficulty: "Medium", slug: "jump-game-ii" },
+          { name: "Gas Station", difficulty: "Medium", slug: "gas-station" },
+          { name: "Hand of Straights", difficulty: "Medium", slug: "hand-of-straights" },
+          { name: "Merge Triplets to Form Target Triplet", difficulty: "Medium", slug: "merge-triplets-to-form-target-triplet" },
+          { name: "Partition Labels", difficulty: "Medium", slug: "partition-labels" },
+          { name: "Valid Parenthesis String", difficulty: "Medium", slug: "valid-parenthesis-string" },
+          { name: "Non-overlapping Intervals", difficulty: "Medium", slug: "non-overlapping-intervals" },
+          { name: "Minimum Number of Arrows to Burst Balloons", difficulty: "Medium", slug: "minimum-number-of-arrows-to-burst-balloons" },
+          { name: "Candy", difficulty: "Hard", slug: "candy" },
+          { name: "Best Time to Buy and Sell Stock II", difficulty: "Medium", slug: "best-time-to-buy-and-sell-stock-ii" }
+        ]
+      },
+      {
+        slug: "sliding-window",
+        title: "Sliding Window",
+        icon: "🪟",
+        tip: "In window problems, the core logic is knowing when to move the left pointer and when to expand the right. Keep the window's invariant clear at every step.",
+        problems: [
+          { name: "Maximum Average Subarray I", difficulty: "Easy", slug: "maximum-average-subarray-i" },
+          { name: "Permutation in String", difficulty: "Medium", slug: "permutation-in-string" },
+          { name: "Find All Anagrams in a String", difficulty: "Medium", slug: "find-all-anagrams-in-a-string" },
+          { name: "Minimum Size Subarray Sum", difficulty: "Medium", slug: "minimum-size-subarray-sum" },
+          { name: "Sliding Window Maximum", difficulty: "Hard", slug: "sliding-window-maximum" },
+          { name: "Fruit Into Baskets", difficulty: "Medium", slug: "fruit-into-baskets" },
+          { name: "Subarray Product Less Than K", difficulty: "Medium", slug: "subarray-product-less-than-k" },
+          { name: "Longest Subarray of 1's After Deleting One Element", difficulty: "Medium", slug: "longest-subarray-of-1s-after-deleting-one-element" },
+          { name: "Grumpy Bookstore Owner", difficulty: "Medium", slug: "grumpy-bookstore-owner" },
+          { name: "Substring with Concatenation of All Words", difficulty: "Hard", slug: "substring-with-concatenation-of-all-words" },
+          { name: "Max Consecutive Ones III", difficulty: "Medium", slug: "max-consecutive-ones-iii" }
+        ]
+      },
+      {
+        slug: "two-pointers",
+        title: "Two Pointers",
+        icon: "↔️",
+        tip: "Two pointers mostly work for sorted arrays, palindrome checks, or shrink-expand setups. Decide whether the pointers move in the same or opposite direction, then lock down the invariant.",
+        problems: [
+          { name: "Valid Palindrome", difficulty: "Easy", slug: "valid-palindrome" },
+          { name: "Two Sum II - Input Array Is Sorted", difficulty: "Medium", slug: "two-sum-ii-input-array-is-sorted" },
+          { name: "4Sum", difficulty: "Medium", slug: "4sum" },
+          { name: "Move Zeroes", difficulty: "Easy", slug: "move-zeroes" },
+          { name: "Squares of a Sorted Array", difficulty: "Easy", slug: "squares-of-a-sorted-array" },
+          { name: "Remove Duplicates from Sorted Array", difficulty: "Easy", slug: "remove-duplicates-from-sorted-array" },
+          { name: "Boats to Save People", difficulty: "Medium", slug: "boats-to-save-people" },
+          { name: "Sort Colors", difficulty: "Medium", slug: "sort-colors" },
+          { name: "Backspace String Compare", difficulty: "Easy", slug: "backspace-string-compare" },
+          { name: "Is Subsequence", difficulty: "Easy", slug: "is-subsequence" },
+          { name: "Linked List Cycle II", difficulty: "Medium", slug: "linked-list-cycle-ii" }
+        ]
+      },
+      {
+        slug: "recursion",
+        title: "Recursion",
+        icon: "♻️",
+        tip: "In recursion, the base case and return value must be crystal clear. Once you understand what goes on the call stack, recursive code becomes both readable and powerful.",
+        problems: [
+          { name: "Fibonacci Number", difficulty: "Easy", slug: "fibonacci-number" },
+          { name: "Pow(x, n)", difficulty: "Medium", slug: "powx-n" },
+          { name: "K-th Symbol in Grammar", difficulty: "Medium", slug: "k-th-symbol-in-grammar" },
+          { name: "Different Ways to Add Parentheses", difficulty: "Medium", slug: "different-ways-to-add-parentheses" },
+          { name: "Letter Tile Possibilities", difficulty: "Medium", slug: "letter-tile-possibilities" },
+          { name: "Binary Tree Inorder Traversal", difficulty: "Easy", slug: "binary-tree-inorder-traversal" },
+          { name: "Construct Binary Tree from Preorder and Inorder Traversal", difficulty: "Medium", slug: "construct-binary-tree-from-preorder-and-inorder-traversal" },
+          { name: "Flatten Binary Tree to Linked List", difficulty: "Medium", slug: "flatten-binary-tree-to-linked-list" },
+          { name: "Unique Binary Search Trees", difficulty: "Medium", slug: "unique-binary-search-trees" },
+          { name: "Tower of Hanoi", difficulty: "Medium", platform: "GFG" },
+          { name: "Josephus Problem", difficulty: "Medium", platform: "GFG" }
+        ]
+      },
+      {
+        slug: "math-bit",
+        title: "Math & Bit Manipulation",
+        icon: "🧮",
+        tip: "Bit manipulation feels simple when you visualize the binary representation. In math problems, don't forget to specially test for overflow, sign, and edge cases.",
+        problems: [
+          { name: "Single Number", difficulty: "Easy", slug: "single-number" },
+          { name: "Number of 1 Bits", difficulty: "Easy", slug: "number-of-1-bits" },
+          { name: "Counting Bits", difficulty: "Easy", slug: "counting-bits" },
+          { name: "Reverse Bits", difficulty: "Easy", slug: "reverse-bits" },
+          { name: "Missing Number", difficulty: "Easy", slug: "missing-number" },
+          { name: "Sum of Two Integers", difficulty: "Medium", slug: "sum-of-two-integers" },
+          { name: "Reverse Integer", difficulty: "Medium", slug: "reverse-integer" },
+          { name: "Happy Number", difficulty: "Easy", slug: "happy-number" },
+          { name: "Plus One", difficulty: "Easy", slug: "plus-one" },
+          { name: "Excel Sheet Column Number", difficulty: "Easy", slug: "excel-sheet-column-number" },
+          { name: "Bitwise AND of Numbers Range", difficulty: "Medium", slug: "bitwise-and-of-numbers-range" }
+        ]
+      }
+    ];
+
+    const STORAGE_KEY = "cwf-dsa-progress";
+    const topicsContainer = document.getElementById("topicsContainer");
+    const searchInput = document.getElementById("searchInput");
+    const difficultyFilters = document.getElementById("difficultyFilters");
+    const resetProgressBtn = document.getElementById("resetProgressBtn");
+    const expandAllBtn = document.getElementById("expandAllBtn");
+    const overallProgressFill = document.getElementById("overallProgressFill");
+    const solvedCountEl = document.getElementById("solvedCount");
+    const totalCountEl = document.getElementById("totalCount");
+    const progressPercentEl = document.getElementById("progressPercent");
+    const progressSummaryEl = document.getElementById("progressSummary");
+    const topicCountLabel = document.getElementById("topicCountLabel");
+    const visibleCount = document.getElementById("visibleCount");
+    const statTotal = document.getElementById("statTotal");
+    const statEasy = document.getElementById("statEasy");
+    const statMedium = document.getElementById("statMedium");
+    const statHard = document.getElementById("statHard");
+    const heroEasy = document.getElementById("heroEasy");
+    const heroMedium = document.getElementById("heroMedium");
+    const heroHard = document.getElementById("heroHard");
+
+    let progress = loadProgress();
+    let searchTerm = "";
+    let activeDifficulty = "All";
+    const accordionState = {};
+
+    trackerData.forEach((topic, topicIndex) => {
+      topic.defaultOpen = topicIndex < 2;
+      topic.problems = topic.problems.map((problem, problemIndex) => ({
+        ...problem,
+        platform: problem.platform || "LeetCode",
+        id: `${topic.slug}-${problemIndex + 1}`
+      }));
+    });
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch {
+        return {};
+      }
+    }
+
+    function saveProgress() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+    }
+
+    function problemUrl(problem) {
+      if (problem.platform === "GFG") {
+        return `https://www.geeksforgeeks.org/?s=${encodeURIComponent(problem.name)}`;
+      }
+      if (problem.slug) {
+        return `https://leetcode.com/problems/${problem.slug}/`;
+      }
+      return `https://leetcode.com/problemset/?search=${encodeURIComponent(problem.name)}`;
+    }
+
+    function isSolved(problem) {
+      return Boolean(progress[problem.id]);
+    }
+
+    function matchesFilters(problem, topic) {
+      const byDifficulty = activeDifficulty === "All" || problem.difficulty === activeDifficulty;
+      const keyword = searchTerm.trim().toLowerCase();
+      const bySearch = !keyword
+        || problem.name.toLowerCase().includes(keyword)
+        || topic.title.toLowerCase().includes(keyword)
+        || problem.platform.toLowerCase().includes(keyword);
+      return byDifficulty && bySearch;
+    }
+
+    function getTotals() {
+      const totals = {
+        total: 0,
+        solved: 0,
+        easyTotal: 0,
+        easySolved: 0,
+        mediumTotal: 0,
+        mediumSolved: 0,
+        hardTotal: 0,
+        hardSolved: 0
+      };
+
+      trackerData.forEach((topic) => {
+        topic.problems.forEach((problem) => {
+          const solved = isSolved(problem);
+          totals.total += 1;
+          if (solved) totals.solved += 1;
+
+          if (problem.difficulty === "Easy") {
+            totals.easyTotal += 1;
+            if (solved) totals.easySolved += 1;
+          }
+          if (problem.difficulty === "Medium") {
+            totals.mediumTotal += 1;
+            if (solved) totals.mediumSolved += 1;
+          }
+          if (problem.difficulty === "Hard") {
+            totals.hardTotal += 1;
+            if (solved) totals.hardSolved += 1;
+          }
+        });
+      });
+
+      return totals;
+    }
+
+    function getSummaryText(percent, solved) {
+      if (solved === 0) return "Just getting started.";
+      if (percent < 25) return "Momentum is building — keep going.";
+      if (percent < 50) return "Solid progress — keep up the pace.";
+      if (percent < 75) return "Your interview prep foundation is getting really solid.";
+      if (percent < 100) return "Almost done with the sheet — finish strong.";
+      return "Beast mode unlocked. Pure sheet complete! 🔥";
+    }
+
+    function renderStats() {
+      const totals = getTotals();
+      const percent = totals.total ? Math.round((totals.solved / totals.total) * 100) : 0;
+
+      solvedCountEl.textContent = totals.solved;
+      totalCountEl.textContent = totals.total;
+      progressPercentEl.textContent = `${percent}%`;
+      overallProgressFill.style.width = `${percent}%`;
+      progressSummaryEl.textContent = getSummaryText(percent, totals.solved);
+      topicCountLabel.textContent = `${trackerData.length} topics`;
+
+      statTotal.textContent = `${totals.solved} / ${totals.total}`;
+      statEasy.textContent = `${totals.easySolved} / ${totals.easyTotal}`;
+      statMedium.textContent = `${totals.mediumSolved} / ${totals.mediumTotal}`;
+      statHard.textContent = `${totals.hardSolved} / ${totals.hardTotal}`;
+
+      heroEasy.textContent = `${totals.easySolved}/${totals.easyTotal}`;
+      heroMedium.textContent = `${totals.mediumSolved}/${totals.mediumTotal}`;
+      heroHard.textContent = `${totals.hardSolved}/${totals.hardTotal}`;
+    }
+
+    function renderTopics() {
+      let visibleProblemsTotal = 0;
+
+      const html = trackerData.map((topic) => {
+        const solvedInTopic = topic.problems.filter(isSolved).length;
+        const percentage = Math.round((solvedInTopic / topic.problems.length) * 100);
+        const visibleProblems = topic.problems.filter((problem) => matchesFilters(problem, topic));
+
+        if (!visibleProblems.length) return "";
+
+        visibleProblemsTotal += visibleProblems.length;
+
+        const forceOpen = Boolean(searchTerm.trim()) || activeDifficulty !== "All";
+        const isOpen = forceOpen ? true : (accordionState[topic.slug] ?? topic.defaultOpen);
+        const solvedVisible = visibleProblems.filter(isSolved).length;
+        const caption = `${topic.problems.length} problems • ${solvedInTopic}/${topic.problems.length} done${visibleProblems.length !== topic.problems.length ? ` • showing ${visibleProblems.length}` : ""}`;
+
+        return `
+          <article class="topic-card reveal ${isOpen ? "is-open" : ""}">
+            <button class="topic-toggle" type="button" data-topic="${topic.slug}" aria-expanded="${isOpen}">
+              <div class="topic-heading">
+                <span class="topic-icon">${topic.icon}</span>
+                <div>
+                  <h3 class="topic-title">${topic.title}</h3>
+                  <p class="topic-caption">${caption}</p>
+                </div>
+              </div>
+              <div class="topic-summary">
+                <div class="topic-metric">
+                  <strong>${percentage}%</strong>
+                  <span>complete</span>
+                </div>
+                <div class="topic-metric">
+                  <strong>${solvedVisible}</strong>
+                  <span>visible done</span>
+                </div>
+                <span class="chevron">⌄</span>
+              </div>
+            </button>
+            <div class="topic-body">
+              <div class="topic-body-inner">
+                <div class="topic-tip"><strong>Faizan tip:</strong> ${topic.tip}</div>
+                <div class="topic-progress">
+                  <div class="topic-progress-bar">
+                    <div class="topic-progress-fill" style="width: ${percentage}%;"></div>
+                  </div>
+                </div>
+                <div class="problem-list">
+                  ${visibleProblems.map((problem) => {
+                    const solved = isSolved(problem);
+                    const difficultyClass = problem.difficulty.toLowerCase();
+                    return `
+                      <div class="problem-row ${solved ? "is-done" : ""}">
+                        <label class="problem-main">
+                          <input class="problem-checkbox" type="checkbox" data-problem-id="${problem.id}" ${solved ? "checked" : ""} />
+                          <div class="problem-copy">
+                            <span class="problem-name">${problem.name}</span>
+                            <span class="problem-source">${problem.platform}</span>
+                          </div>
+                        </label>
+                        <div class="problem-meta">
+                          <span class="difficulty ${difficultyClass}">${problem.difficulty}</span>
+                          <a class="solve-link" href="${problemUrl(problem)}" target="_blank" rel="noopener noreferrer">${problem.platform === "GFG" ? "Solve on GFG" : "Solve on LC"} ↗</a>
+                        </div>
+                      </div>
+                    `;
+                  }).join("")}
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      visibleCount.textContent = `${visibleProblemsTotal} problems`;
+
+      if (!html.trim()) {
+        topicsContainer.innerHTML = `
+          <div class="empty-state reveal in-view">
+            <strong>No problems matched.</strong>
+            <span>Try changing the search term or difficulty filter.</span>
+          </div>
+        `;
+        return;
+      }
+
+      topicsContainer.innerHTML = html;
+      syncAccordionHeights();
+      setupReveal();
+    }
+
+    function syncAccordionHeights() {
+      requestAnimationFrame(() => {
+        document.querySelectorAll(".topic-card").forEach((card) => {
+          const body = card.querySelector(".topic-body");
+          if (!body) return;
+          body.style.maxHeight = card.classList.contains("is-open") ? `${body.scrollHeight}px` : "0px";
+        });
+      });
+    }
+
+    function setupReveal() {
+      const nodes = document.querySelectorAll(".reveal");
+      if (!("IntersectionObserver" in window)) {
+        nodes.forEach((node) => node.classList.add("in-view"));
+        return;
+      }
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in-view");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      nodes.forEach((node) => {
+        if (!node.classList.contains("in-view")) {
+          observer.observe(node);
+        }
+      });
+    }
+
+    function renderAll() {
+      renderStats();
+      renderTopics();
+    }
+
+    difficultyFilters.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-difficulty]");
+      if (!button) return;
+      activeDifficulty = button.dataset.difficulty;
+      difficultyFilters.querySelectorAll(".chip").forEach((chip) => {
+        chip.classList.toggle("active", chip === button);
+      });
+      renderTopics();
+    });
+
+    searchInput.addEventListener("input", (event) => {
+      searchTerm = event.target.value || "";
+      renderTopics();
+    });
+
+    topicsContainer.addEventListener("change", (event) => {
+      const checkbox = event.target.closest("[data-problem-id]");
+      if (!checkbox) return;
+      const problemId = checkbox.dataset.problemId;
+      if (checkbox.checked) {
+        progress[problemId] = true;
+      } else {
+        delete progress[problemId];
+      }
+      saveProgress();
+      renderAll();
+    });
+
+    topicsContainer.addEventListener("click", (event) => {
+      const toggle = event.target.closest(".topic-toggle");
+      if (!toggle) return;
+      event.preventDefault();
+      const slug = toggle.dataset.topic;
+      const card = toggle.closest(".topic-card");
+      const willOpen = !card.classList.contains("is-open");
+      accordionState[slug] = willOpen;
+      card.classList.toggle("is-open", willOpen);
+      toggle.setAttribute("aria-expanded", String(willOpen));
+      syncAccordionHeights();
+    });
+
+    resetProgressBtn.addEventListener("click", () => {
+      const shouldReset = window.confirm("Are you sure you want to reset all your DSA tracker progress?");
+      if (!shouldReset) return;
+      progress = {};
+      localStorage.removeItem(STORAGE_KEY);
+      renderAll();
+    });
+
+    expandAllBtn.addEventListener("click", () => {
+      trackerData.forEach((topic) => {
+        accordionState[topic.slug] = true;
+      });
+      renderTopics();
+      document.getElementById("tracker").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    const hamburger = document.getElementById("hamburger");
+    const navLinks = document.querySelector(".nav-links");
+
+    if (hamburger && navLinks) {
+      hamburger.addEventListener("click", () => {
+        navLinks.classList.toggle("open");
+      });
+
+      navLinks.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => navLinks.classList.remove("open"));
+      });
+    }
+
+    window.addEventListener("resize", syncAccordionHeights);
+
+    const nav = document.querySelector(".nav");
+    window.addEventListener("scroll", () => {
+      nav.style.background = window.scrollY > 50 ? "rgba(8, 13, 26, 0.98)" : "rgba(8, 13, 26, 0.85)";
+    });
+
+    renderAll();
+    setupReveal();
+  </script>
+</body>
+</html>

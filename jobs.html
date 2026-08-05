@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verified Jobs Board — CodeWithFaizan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #080D1A;
+      --bg-2: #0D1526;
+      --bg-card: #111827;
+      --border: rgba(59, 130, 246, 0.15);
+      --blue: #3B82F6;
+      --green: #22C55E;
+      --white: #F8FAFC;
+      --muted: #94A3B8;
+      --shadow: 0 24px 60px rgba(8, 13, 26, 0.45);
+      --radius: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(59, 130, 246, 0.18), transparent 32%),
+        radial-gradient(circle at top right, rgba(34, 197, 94, 0.10), transparent 24%),
+        linear-gradient(180deg, #091122 0%, var(--bg) 38%, #060A14 100%);
+      color: var(--white);
+      min-height: 100vh;
+      line-height: 1.55;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    .container,
+    .nav-inner,
+    .hero,
+    .stats-strip,
+    .board-layout,
+    .submit-section,
+    .footer {
+      width: min(1200px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(16px);
+      background: rgba(8, 13, 26, 0.78);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .logo,
+    h1,
+    h2,
+    h3,
+    .section-title {
+      font-family: "Space Grotesk", sans-serif;
+    }
+
+    .logo {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .logo-bracket {
+      color: var(--blue);
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a[href="jobs.html"] {
+      color: var(--white);
+    }
+
+    .nav-cta,
+    .btn-primary,
+    .apply-btn {
+      background: linear-gradient(135deg, rgba(59, 130, 246, 1), rgba(29, 78, 216, 0.96));
+      color: var(--white) !important;
+      box-shadow: 0 12px 28px rgba(59, 130, 246, 0.26);
+    }
+
+    .nav-cta,
+    .btn {
+      padding: 11px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(59, 130, 246, 0.28);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-weight: 600;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn:hover,
+    .nav-cta:hover,
+    .apply-btn:hover,
+    .submit-link:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px rgba(59, 130, 246, 0.22);
+    }
+
+    .btn-secondary,
+    .ghost-btn,
+    .filter-chip,
+    .tag,
+    .type-chip,
+    .meta-chip,
+    .powered-badge,
+    .search-icon {
+      border: 1px solid var(--border);
+      background: rgba(17, 24, 39, 0.72);
+    }
+
+    .hamburger {
+      display: none;
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(17, 24, 39, 0.8);
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .hamburger span {
+      width: 18px;
+      height: 2px;
+      border-radius: 999px;
+      background: var(--white);
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .hero {
+      padding: 72px 0 34px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.9fr);
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .hero-copy,
+    .hero-panel,
+    .filter-panel,
+    .toolbar,
+    .job-card,
+    .submit-card,
+    .footer-card {
+      background: linear-gradient(180deg, rgba(17, 24, 39, 0.92), rgba(13, 21, 38, 0.92));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-copy {
+      padding: 32px;
+    }
+
+    .powered-badge,
+    .eyebrow,
+    .mono {
+      font-family: "JetBrains Mono", monospace;
+    }
+
+    .powered-badge {
+      width: fit-content;
+      padding: 10px 14px;
+      border-radius: 999px;
+      color: #BFDBFE;
+      font-size: 0.82rem;
+      margin-bottom: 18px;
+    }
+
+    .eyebrow {
+      color: var(--green);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 0.78rem;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.3rem, 4vw, 4.6rem);
+      line-height: 1;
+      margin-bottom: 18px;
+      letter-spacing: -0.04em;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 62ch;
+      font-size: 1.02rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin: 26px 0 20px;
+    }
+
+    .hero-note {
+      color: #CBD5E1;
+      font-size: 0.96rem;
+    }
+
+    .hero-panel {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-panel::before {
+      content: "";
+      position: absolute;
+      inset: auto -60px -80px auto;
+      width: 180px;
+      height: 180px;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.36), transparent 70%);
+      pointer-events: none;
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .panel-head strong {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.2rem;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #BBF7D0;
+      font-size: 0.84rem;
+      font-family: "JetBrains Mono", monospace;
+    }
+
+    .live-pill::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 6px rgba(34, 197, 94, 0.14);
+    }
+
+    .panel-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .panel-metric {
+      padding: 18px;
+      border-radius: 18px;
+      border: 1px solid rgba(148, 163, 184, 0.1);
+      background: rgba(8, 13, 26, 0.6);
+    }
+
+    .panel-metric strong {
+      display: block;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.75rem;
+      margin-bottom: 6px;
+    }
+
+    .panel-metric span {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .mini-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .mini-list li {
+      padding: 12px 14px;
+      border-radius: 16px;
+      border: 1px solid rgba(148, 163, 184, 0.12);
+      background: rgba(8, 13, 26, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      color: #D7E2F1;
+      font-size: 0.94rem;
+    }
+
+    .mini-list span {
+      color: var(--muted);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.82rem;
+    }
+
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .stat-pill {
+      padding: 18px 20px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: rgba(13, 21, 38, 0.88);
+      color: #DCE8FF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 10px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.94rem;
+    }
+
+    .stat-pill strong {
+      color: var(--white);
+      font-size: 1rem;
+    }
+
+    .board-layout {
+      display: grid;
+      grid-template-columns: 300px minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+      padding-bottom: 56px;
+    }
+
+    .filter-panel {
+      padding: 24px;
+      position: sticky;
+      top: 96px;
+    }
+
+    .panel-title {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.28rem;
+      margin-bottom: 8px;
+    }
+
+    .panel-subtitle {
+      color: var(--muted);
+      margin-bottom: 22px;
+      font-size: 0.93rem;
+    }
+
+    .filter-group {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .filter-group label {
+      color: #D9E4F6;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .filter-group select,
+    .search-input {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      background: rgba(8, 13, 26, 0.72);
+      color: var(--white);
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .filter-group select:focus,
+    .search-input:focus {
+      border-color: rgba(59, 130, 246, 0.55);
+      box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.12);
+    }
+
+    .filter-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .ghost-btn,
+    .submit-link {
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      color: var(--white);
+      background: rgba(8, 13, 26, 0.78);
+      padding: 12px 14px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .ghost-btn:hover {
+      border-color: rgba(59, 130, 246, 0.3);
+    }
+
+    .jobs-panel {
+      display: grid;
+      gap: 18px;
+    }
+
+    .toolbar {
+      padding: 22px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .toolbar-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .toolbar-head h2 {
+      font-size: clamp(1.5rem, 2vw, 2rem);
+      margin-bottom: 4px;
+    }
+
+    .toolbar-head p {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .toolbar-stats {
+      text-align: right;
+    }
+
+    .toolbar-stats strong {
+      display: block;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.9rem;
+      line-height: 1;
+    }
+
+    .toolbar-stats span {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .search-wrap {
+      position: relative;
+    }
+
+    .search-input {
+      padding-left: 48px;
+      font-size: 0.97rem;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      color: #BFDBFE;
+      display: grid;
+      place-items: center;
+      font-size: 0.82rem;
+    }
+
+    .active-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      min-height: 10px;
+    }
+
+    .filter-chip,
+    .tag,
+    .type-chip,
+    .meta-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border-radius: 999px;
+      padding: 7px 11px;
+      color: #D7E3F8;
+      font-size: 0.8rem;
+    }
+
+    .tag-new {
+      color: #BBF7D0;
+      border-color: rgba(34, 197, 94, 0.2);
+      background: rgba(34, 197, 94, 0.1);
+    }
+
+    .tag-hot {
+      color: #FDE68A;
+      border-color: rgba(245, 158, 11, 0.2);
+      background: rgba(245, 158, 11, 0.12);
+    }
+
+    .tag-verified {
+      color: #BFDBFE;
+    }
+
+    .type-chip {
+      color: #E2E8F0;
+    }
+
+    .jobs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+    }
+
+    .job-card {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      min-height: 100%;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .job-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(59, 130, 246, 0.28);
+      box-shadow: 0 28px 70px rgba(8, 13, 26, 0.56);
+    }
+
+    .job-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .company-wrap {
+      display: flex;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .company-mark {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      color: var(--white);
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1rem;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      flex-shrink: 0;
+    }
+
+    .company-meta h3 {
+      font-size: 1.16rem;
+      margin-bottom: 3px;
+    }
+
+    .company-meta p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .job-title {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.25rem;
+      line-height: 1.2;
+    }
+
+    .job-summary {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .job-meta {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .meta-item {
+      padding: 12px;
+      border-radius: 16px;
+      background: rgba(8, 13, 26, 0.58);
+      border: 1px solid rgba(148, 163, 184, 0.08);
+    }
+
+    .meta-item span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.78rem;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-family: "JetBrains Mono", monospace;
+    }
+
+    .meta-item strong {
+      font-size: 0.95rem;
+      color: #E8F0FD;
+    }
+
+    .job-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-top: auto;
+      flex-wrap: wrap;
+    }
+
+    .apply-btn {
+      padding: 11px 15px;
+      border-radius: 14px;
+      border: 1px solid rgba(59, 130, 246, 0.26);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+    }
+
+    .empty-state {
+      padding: 32px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: rgba(17, 24, 39, 0.86);
+      text-align: center;
+    }
+
+    .empty-state h3 {
+      margin-bottom: 8px;
+      font-size: 1.4rem;
+    }
+
+    .empty-state p {
+      color: var(--muted);
+      max-width: 48ch;
+      margin: 0 auto;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .submit-section {
+      padding: 0 0 70px;
+    }
+
+    .submit-card,
+    .footer-card {
+      padding: 28px;
+    }
+
+    .submit-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .submit-card h2 {
+      font-size: clamp(1.5rem, 2vw, 2rem);
+      margin-bottom: 8px;
+    }
+
+    .submit-card p,
+    .footer-card p {
+      color: var(--muted);
+    }
+
+    .submit-link {
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.14), rgba(34, 197, 94, 0.10));
+      color: var(--white);
+      white-space: nowrap;
+    }
+
+    .footer {
+      padding-bottom: 42px;
+    }
+
+    .footer-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .footer-brand {
+      display: grid;
+      gap: 8px;
+    }
+
+    .footer-note {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 1024px) {
+      .hero,
+      .board-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .filter-panel {
+        position: static;
+        order: -1;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .hamburger {
+        display: inline-flex;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: calc(100% + 10px);
+        left: 16px;
+        right: 16px;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 16px;
+        border-radius: 18px;
+        background: rgba(13, 21, 38, 0.96);
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links li {
+        width: 100%;
+      }
+
+      .nav-links a {
+        display: block;
+        width: 100%;
+        padding: 10px 6px;
+      }
+
+      .stats-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .submit-card,
+      .footer-card,
+      .toolbar-top {
+        grid-template-columns: 1fr;
+      }
+
+      .toolbar-stats {
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero {
+        padding-top: 48px;
+      }
+
+      .hero-copy,
+      .hero-panel,
+      .toolbar,
+      .filter-panel,
+      .submit-card,
+      .footer-card,
+      .job-card {
+        padding: 20px;
+      }
+
+      .panel-grid,
+      .job-meta {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-actions,
+      .filter-actions {
+        flex-direction: column;
+      }
+
+      .btn,
+      .ghost-btn,
+      .submit-link,
+      .apply-btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="logo"><span class="logo-bracket">&lt;</span>CWF<span class="logo-bracket">/&gt;</span></a>
+      <ul class="nav-links">
+        <li><a href="dsa-tracker.html">DSA Tracker</a></li>
+        <li><a href="jobs.html">Jobs</a></li>
+        <li><a href="cs-notes.html">CS Notes</a></li>
+        <li><a href="company-oa.html">OA Prep</a></li>
+        <li><a href="roadmap.html">Roadmap</a></li>
+        <li><a href="ai-tools.html">AI Tools</a></li>
+        <li><a href="https://t.me/codewithfaizan1" target="_blank" rel="noreferrer" class="nav-cta">Join Free</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-copy">
+      <a class="powered-badge" href="https://t.me/codewithfaizan1" target="_blank" rel="noreferrer">Powered by Telegram Channel ↗</a>
+      <div class="eyebrow">Verified • Curated • Updated Daily</div>
+      <h1>Verified Jobs Board</h1>
+      <p>
+        Discover high-quality internships, full-time openings, and contract roles picked for the CodeWithFaizan community.
+        Search fast, filter by batch, and apply directly to trusted company career pages.
+      </p>
+      <div class="hero-actions">
+        <a href="#jobs-board" class="btn btn-primary">Explore Active Jobs</a>
+        <a href="https://t.me/codewithfaizan1" target="_blank" rel="noreferrer" class="btn btn-secondary">Join Free Channel</a>
+      </div>
+      <div class="hero-note">Direct apply links • Product + service companies • Batch 2021–2029 coverage</div>
+    </div>
+
+    <div class="hero-panel">
+      <div class="panel-head">
+        <div>
+          <div class="eyebrow" style="margin-bottom: 6px;">Board Snapshot</div>
+          <strong>What’s live right now</strong>
+        </div>
+        <div class="live-pill">Verified feed</div>
+      </div>
+
+      <div class="panel-grid">
+        <div class="panel-metric">
+          <strong id="heroTotalJobs">0</strong>
+          <span>active jobs</span>
+        </div>
+        <div class="panel-metric">
+          <strong id="heroHotJobs">0</strong>
+          <span>hot listings</span>
+        </div>
+        <div class="panel-metric">
+          <strong id="heroNewJobs">0</strong>
+          <span>new this week</span>
+        </div>
+        <div class="panel-metric">
+          <strong>2021–2029</strong>
+          <span>eligible batches</span>
+        </div>
+      </div>
+
+      <ul class="mini-list">
+        <li><strong>Top roles</strong> <span>SDE • Data • QA • DevOps</span></li>
+        <li><strong>Hiring mix</strong> <span>Internships • Full-time • Contract</span></li>
+        <li><strong>Best for</strong> <span>Freshers, grads, and interns</span></li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="stats-strip" aria-label="Jobs board stats">
+    <div class="stat-pill"><strong id="activeJobsStat">0 Active Jobs</strong></div>
+    <div class="stat-pill"><strong>Updated Daily</strong></div>
+    <div class="stat-pill"><strong>Batch 2021-2029</strong></div>
+  </section>
+
+  <main class="board-layout" id="jobs-board">
+    <aside class="filter-panel">
+      <h2 class="panel-title">Filter openings</h2>
+      <p class="panel-subtitle">Refine by role, company, location, eligible batch, and job type.</p>
+
+      <div class="filter-group">
+        <label for="roleFilter">Role Type</label>
+        <select id="roleFilter">
+          <option value="">All role types</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="companyFilter">Company</label>
+        <select id="companyFilter">
+          <option value="">All companies</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="locationFilter">Location</label>
+        <select id="locationFilter">
+          <option value="">All locations</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="batchFilter">Batch Year</label>
+        <select id="batchFilter">
+          <option value="">All batches</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="typeFilter">Job Type</label>
+        <select id="typeFilter">
+          <option value="">All job types</option>
+        </select>
+      </div>
+
+      <div class="filter-actions">
+        <button class="ghost-btn" id="clearFilters" type="button">Reset Filters</button>
+      </div>
+    </aside>
+
+    <section class="jobs-panel">
+      <div class="toolbar">
+        <div class="toolbar-top">
+          <div class="toolbar-head">
+            <h2>Verified jobs & internships</h2>
+            <p>Realistic openings from top product, fintech, SaaS, and service companies.</p>
+          </div>
+          <div class="toolbar-stats">
+            <strong id="resultsCount">0</strong>
+            <span>matching opportunities</span>
+          </div>
+        </div>
+
+        <div class="search-wrap">
+          <span class="search-icon">⌕</span>
+          <input id="searchInput" class="search-input" type="search" placeholder="Search by company, role, skill area, or location..." />
+        </div>
+
+        <div class="active-filters" id="activeFilters"></div>
+      </div>
+
+      <div class="jobs-grid" id="jobsGrid"></div>
+
+      <div class="empty-state hidden" id="emptyState">
+        <h3>No jobs match these filters</h3>
+        <p>Try clearing a few filters or search for a broader role like SDE, Data, QA, or DevOps.</p>
+      </div>
+    </section>
+  </main>
+
+  <section class="submit-section">
+    <div class="submit-card">
+      <div>
+        <div class="eyebrow" style="margin-bottom: 8px;">Submit a Job</div>
+        <h2>Want your opportunity featured here?</h2>
+        <p>Share verified openings with CodeWithFaizan on Telegram and help more students discover the right role faster.</p>
+      </div>
+      <a href="https://t.me/codewithfaizan1" target="_blank" rel="noreferrer" class="submit-link">Send via Telegram ↗</a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-card">
+      <div class="footer-brand">
+        <a href="index.html" class="logo"><span class="logo-bracket">&lt;</span>CWF<span class="logo-bracket">/&gt;</span></a>
+        <p>Beautifully curated opportunities for the CodeWithFaizan community.</p>
+      </div>
+      <div class="footer-note">Verified Jobs Board • Searchable • Responsive • Built for CS students</div>
+    </div>
+  </footer>
+
+  <script>
+    const jobsData = [
+      { company: "Google", role: "Software Engineer Intern — Summer 2027", roleType: "SDE", location: "Bengaluru / Hyderabad", compensation: "₹1.25L/month", batchYears: [2027, 2028], jobType: "Internship", postedAt: "2026-07-31", applyUrl: "https://careers.google.com/jobs/results/", hot: true },
+      { company: "Microsoft", role: "Software Engineer I — University Hiring", roleType: "SDE", location: "Hyderabad / Noida", compensation: "₹18-22 LPA", batchYears: [2024, 2025, 2026], jobType: "Full-time", postedAt: "2026-07-30", applyUrl: "https://jobs.careers.microsoft.com/global/en/search", hot: true },
+      { company: "Amazon", role: "Quality Assurance Engineer Intern", roleType: "QA", location: "Chennai / Bengaluru", compensation: "₹70K/month", batchYears: [2026, 2027, 2028], jobType: "Internship", postedAt: "2026-07-29", applyUrl: "https://www.amazon.jobs/en/search", hot: false },
+      { company: "Adobe", role: "MTS Intern — Computer Science", roleType: "SDE", location: "Noida / Bengaluru", compensation: "₹1.10L/month", batchYears: [2027, 2028], jobType: "Internship", postedAt: "2026-07-29", applyUrl: "https://careers.adobe.com/us/en/search-results", hot: true },
+      { company: "Flipkart", role: "Associate Product Engineer", roleType: "SDE", location: "Bengaluru", compensation: "₹19-24 LPA", batchYears: [2024, 2025, 2026], jobType: "Full-time", postedAt: "2026-07-28", applyUrl: "https://www.flipkartcareers.com/#!/joblist", hot: true },
+      { company: "PhonePe", role: "Backend Engineering Intern", roleType: "SDE", location: "Bengaluru", compensation: "₹80K/month", batchYears: [2026, 2027, 2028], jobType: "Internship", postedAt: "2026-07-28", applyUrl: "https://www.phonepe.com/careers/", hot: true },
+      { company: "Razorpay", role: "Software Development Engineer I", roleType: "SDE", location: "Bengaluru", compensation: "₹20-26 LPA", batchYears: [2023, 2024, 2025], jobType: "Full-time", postedAt: "2026-07-27", applyUrl: "https://razorpay.com/jobs/", hot: true },
+      { company: "CRED", role: "QA Automation Engineer", roleType: "QA", location: "Bengaluru", compensation: "₹13-18 LPA", batchYears: [2022, 2023, 2024], jobType: "Full-time", postedAt: "2026-07-27", applyUrl: "https://careers.cred.club/", hot: false },
+      { company: "Swiggy", role: "Data Analyst Intern", roleType: "Data", location: "Bengaluru", compensation: "₹55K/month", batchYears: [2026, 2027, 2028], jobType: "Internship", postedAt: "2026-07-26", applyUrl: "https://careers.swiggy.com/#/joblist", hot: false },
+      { company: "Zomato", role: "DevOps Engineer — Platform", roleType: "DevOps", location: "Gurugram / Remote", compensation: "₹16-21 LPA", batchYears: [2022, 2023, 2024], jobType: "Full-time", postedAt: "2026-07-26", applyUrl: "https://www.zomato.com/careers", hot: true },
+      { company: "TCS", role: "Digital Prime Engineer", roleType: "SDE", location: "Pan India", compensation: "₹7-9 LPA", batchYears: [2023, 2024, 2025, 2026], jobType: "Full-time", postedAt: "2026-07-25", applyUrl: "https://www.tcs.com/careers", hot: false },
+      { company: "Infosys", role: "Specialist Programmer", roleType: "SDE", location: "Bengaluru / Pune / Hyderabad", compensation: "₹9.5 LPA", batchYears: [2023, 2024, 2025], jobType: "Full-time", postedAt: "2026-07-25", applyUrl: "https://career.infosys.com/", hot: true },
+      { company: "Wipro", role: "Project Engineer Trainee", roleType: "SDE", location: "Hyderabad / Pune / Chennai", compensation: "₹4.5-6.5 LPA", batchYears: [2024, 2025, 2026], jobType: "Full-time", postedAt: "2026-07-24", applyUrl: "https://careers.wipro.com/careers-home/", hot: false },
+      { company: "Atlassian", role: "Graduate Software Engineer", roleType: "SDE", location: "Bengaluru", compensation: "₹24-30 LPA", batchYears: [2024, 2025, 2026], jobType: "Full-time", postedAt: "2026-07-24", applyUrl: "https://www.atlassian.com/company/careers/all-jobs", hot: true },
+      { company: "Paytm", role: "Android Developer Intern", roleType: "Mobile", location: "Noida", compensation: "₹45K/month", batchYears: [2027, 2028, 2029], jobType: "Internship", postedAt: "2026-07-23", applyUrl: "https://jobs.lever.co/paytm", hot: false },
+      { company: "Deloitte", role: "Cloud Support Analyst", roleType: "Cloud", location: "Hyderabad / Bengaluru", compensation: "₹6.5-8.5 LPA", batchYears: [2023, 2024, 2025], jobType: "Full-time", postedAt: "2026-07-23", applyUrl: "https://apply.deloitte.com/careers", hot: false },
+      { company: "Accenture", role: "Associate Software Engineer", roleType: "SDE", location: "Pan India", compensation: "₹4.5-6 LPA", batchYears: [2024, 2025, 2026], jobType: "Full-time", postedAt: "2026-07-22", applyUrl: "https://www.accenture.com/in-en/careers", hot: false },
+      { company: "Capgemini", role: "Graduate Data Engineer", roleType: "Data", location: "Mumbai / Pune / Bengaluru", compensation: "₹5.5-7.5 LPA", batchYears: [2023, 2024, 2025], jobType: "Full-time", postedAt: "2026-07-22", applyUrl: "https://www.capgemini.com/careers/", hot: false },
+      { company: "HCLTech", role: "Cyber Security Analyst", roleType: "Security", location: "Noida / Chennai", compensation: "₹6-8 LPA", batchYears: [2022, 2023, 2024], jobType: "Full-time", postedAt: "2026-07-21", applyUrl: "https://www.hcltech.com/careers", hot: false },
+      { company: "Cognizant", role: "Programmer Analyst Trainee", roleType: "SDE", location: "Bengaluru / Coimbatore / Kolkata", compensation: "₹4-5.5 LPA", batchYears: [2024, 2025, 2026], jobType: "Full-time", postedAt: "2026-07-21", applyUrl: "https://careers.cognizant.com/in/en", hot: false },
+      { company: "Zoho", role: "Technical Support Engineer", roleType: "Support", location: "Chennai / Salem", compensation: "₹5.5-7 LPA", batchYears: [2023, 2024, 2025, 2026], jobType: "Full-time", postedAt: "2026-07-21", applyUrl: "https://www.zoho.com/careers/", hot: false },
+      { company: "IBM", role: "Software Developer Intern", roleType: "SDE", location: "Bengaluru / Remote", compensation: "₹50K/month", batchYears: [2026, 2027, 2028], jobType: "Internship", postedAt: "2026-07-20", applyUrl: "https://www.ibm.com/careers/search", hot: false },
+      { company: "Oracle", role: "Associate QA Engineer", roleType: "QA", location: "Bengaluru", compensation: "₹10-14 LPA", batchYears: [2023, 2024, 2025], jobType: "Full-time", postedAt: "2026-07-20", applyUrl: "https://careers.oracle.com/en/sites/jobsearch/jobs", hot: false },
+      { company: "SAP", role: "Associate Developer — ABAP / Cloud", roleType: "Cloud", location: "Bengaluru", compensation: "₹12-16 LPA", batchYears: [2023, 2024, 2025], jobType: "Full-time", postedAt: "2026-07-20", applyUrl: "https://jobs.sap.com/", hot: true },
+      { company: "JPMorgan Chase", role: "Software Engineer Program Analyst", roleType: "SDE", location: "Mumbai / Bengaluru", compensation: "₹15-20 LPA", batchYears: [2023, 2024, 2025], jobType: "Full-time", postedAt: "2026-07-19", applyUrl: "https://careers.jpmorgan.com/in/en/students/programs", hot: true },
+      { company: "American Express", role: "Data Science Intern", roleType: "Data", location: "Gurugram / Bengaluru", compensation: "₹65K/month", batchYears: [2026, 2027, 2028], jobType: "Internship", postedAt: "2026-07-19", applyUrl: "https://www.americanexpress.com/en-us/careers/job-search/", hot: false },
+      { company: "Meesho", role: "Site Reliability Engineering Intern", roleType: "SRE", location: "Bengaluru", compensation: "₹75K/month", batchYears: [2026, 2027, 2028], jobType: "Internship", postedAt: "2026-07-19", applyUrl: "https://jobs.ashbyhq.com/meesho", hot: true },
+      { company: "Walmart Global Tech", role: "Graduate Software Engineer", roleType: "SDE", location: "Bengaluru / Chennai", compensation: "₹15-19 LPA", batchYears: [2024, 2025, 2026], jobType: "Full-time", postedAt: "2026-07-18", applyUrl: "https://careers.walmart.com/technology", hot: true },
+      { company: "Freshworks", role: "Product Support Engineer", roleType: "Support", location: "Chennai", compensation: "₹8-10 LPA", batchYears: [2023, 2024, 2025, 2026], jobType: "Full-time", postedAt: "2026-07-18", applyUrl: "https://www.freshworks.com/company/careers/", hot: false },
+      { company: "Cisco", role: "Network Automation Intern", roleType: "DevOps", location: "Bengaluru", compensation: "₹60K/month", batchYears: [2027, 2028, 2029], jobType: "Internship", postedAt: "2026-07-18", applyUrl: "https://jobs.cisco.com/jobs/SearchJobs/", hot: false },
+      { company: "ServiceNow", role: "Software QA Analyst", roleType: "QA", location: "Hyderabad", compensation: "₹11-15 LPA", batchYears: [2023, 2024, 2025], jobType: "Full-time", postedAt: "2026-07-18", applyUrl: "https://careers.servicenow.com/careers/jobs", hot: false },
+      { company: "NVIDIA", role: "AI / ML Intern", roleType: "AI/ML", location: "Pune / Bengaluru", compensation: "₹90K/month", batchYears: [2026, 2027, 2028], jobType: "Internship", postedAt: "2026-07-18", applyUrl: "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite", hot: true },
+      { company: "Salesforce", role: "Associate Technical Support Engineer", roleType: "Support", location: "Hyderabad / Bengaluru", compensation: "₹9-13 LPA", batchYears: [2023, 2024, 2025], jobType: "Full-time", postedAt: "2026-07-18", applyUrl: "https://careers.salesforce.com/en/jobs/", hot: false },
+      { company: "Uber", role: "Software Engineer Intern", roleType: "SDE", location: "Bengaluru", compensation: "₹1.00L/month", batchYears: [2026, 2027], jobType: "Internship", postedAt: "2026-07-17", applyUrl: "https://www.uber.com/us/en/careers/list/", hot: true },
+      { company: "Airtel Digital", role: "Frontend Developer Contract", roleType: "Frontend", location: "Gurugram / Remote", compensation: "₹55K/month · 6 months", batchYears: [2022, 2023, 2024, 2025], jobType: "Contract", postedAt: "2026-07-17", applyUrl: "https://www.airtel.in/careers/", hot: false },
+      { company: "Siemens", role: "Graduate Engineer Trainee", roleType: "Embedded", location: "Bengaluru / Pune", compensation: "₹6.5-8 LPA", batchYears: [2024, 2025, 2026], jobType: "Full-time", postedAt: "2026-07-17", applyUrl: "https://jobs.siemens.com/careers", hot: false },
+      { company: "Bosch", role: "Embedded Software Intern", roleType: "Embedded", location: "Coimbatore / Bengaluru", compensation: "₹40K/month", batchYears: [2027, 2028, 2029], jobType: "Internship", postedAt: "2026-07-17", applyUrl: "https://careers.smartrecruiters.com/BoschGroup", hot: false },
+      { company: "Oracle", role: "Database Engineer Contract", roleType: "Data", location: "Remote", compensation: "₹85K/month · 12 months", batchYears: [2021, 2022, 2023, 2024], jobType: "Contract", postedAt: "2026-07-16", applyUrl: "https://careers.oracle.com/en/sites/jobsearch/jobs", hot: false },
+      { company: "Accenture", role: "DevOps Analyst Contract", roleType: "DevOps", location: "Remote / Bengaluru", compensation: "₹70K/month · 9 months", batchYears: [2021, 2022, 2023, 2024], jobType: "Contract", postedAt: "2026-07-16", applyUrl: "https://www.accenture.com/in-en/careers", hot: false }
+    ];
+
+    const REFERENCE_DATE = new Date("2026-07-31T00:00:00");
+    const roleFilter = document.getElementById("roleFilter");
+    const companyFilter = document.getElementById("companyFilter");
+    const locationFilter = document.getElementById("locationFilter");
+    const batchFilter = document.getElementById("batchFilter");
+    const typeFilter = document.getElementById("typeFilter");
+    const searchInput = document.getElementById("searchInput");
+    const jobsGrid = document.getElementById("jobsGrid");
+    const activeFilters = document.getElementById("activeFilters");
+    const resultsCount = document.getElementById("resultsCount");
+    const activeJobsStat = document.getElementById("activeJobsStat");
+    const emptyState = document.getElementById("emptyState");
+    const heroTotalJobs = document.getElementById("heroTotalJobs");
+    const heroHotJobs = document.getElementById("heroHotJobs");
+    const heroNewJobs = document.getElementById("heroNewJobs");
+
+    function getDaysAgo(dateString) {
+      const posted = new Date(dateString + "T00:00:00");
+      const diff = REFERENCE_DATE.getTime() - posted.getTime();
+      return Math.max(0, Math.floor(diff / (1000 * 60 * 60 * 24)));
+    }
+
+    function isNewJob(job) {
+      return getDaysAgo(job.postedAt) <= 6;
+    }
+
+    function formatPostedDate(dateString) {
+      const date = new Date(dateString + "T00:00:00");
+      return date.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+    }
+
+    function formatBatchYears(batchYears) {
+      if (!batchYears.length) return "—";
+      const sorted = [...batchYears].sort((a, b) => a - b);
+      const isContinuous = sorted.every((year, index) => index === 0 || year - sorted[index - 1] === 1);
+      if (isContinuous && sorted.length >= 3) {
+        return sorted[0] + "–" + sorted[sorted.length - 1];
+      }
+      return sorted.join(", ");
+    }
+
+    function getInitials(company) {
+      const parts = company.replace(/[^A-Za-z0-9 ]/g, "").split(/\s+/).filter(Boolean);
+      if (parts.length === 1) {
+        return parts[0].slice(0, 2).toUpperCase();
+      }
+      return (parts[0][0] + parts[1][0]).toUpperCase();
+    }
+
+    function getLogoStyle(name) {
+      let hash = 0;
+      for (let i = 0; i < name.length; i += 1) {
+        hash = name.charCodeAt(i) + ((hash << 5) - hash);
+      }
+      const hue = Math.abs(hash) % 360;
+      return "linear-gradient(135deg, hsl(" + hue + ", 70%, 56%), hsl(" + ((hue + 38) % 360) + ", 70%, 44%))";
+    }
+
+    function createOptions(selectElement, values) {
+      values.forEach(function (value) {
+        const option = document.createElement("option");
+        option.value = String(value);
+        option.textContent = String(value);
+        selectElement.appendChild(option);
+      });
+    }
+
+    function buildFilterOptions() {
+      createOptions(roleFilter, [...new Set(jobsData.map(function (job) { return job.roleType; }))].sort());
+      createOptions(companyFilter, [...new Set(jobsData.map(function (job) { return job.company; }))].sort());
+      createOptions(locationFilter, [...new Set(jobsData.map(function (job) { return job.location; }))].sort());
+      createOptions(batchFilter, [...new Set(jobsData.flatMap(function (job) { return job.batchYears; }))].sort(function (a, b) { return a - b; }));
+      createOptions(typeFilter, [...new Set(jobsData.map(function (job) { return job.jobType; }))].sort());
+    }
+
+    function getFilteredJobs() {
+      const roleValue = roleFilter.value;
+      const companyValue = companyFilter.value;
+      const locationValue = locationFilter.value;
+      const batchValue = batchFilter.value;
+      const typeValue = typeFilter.value;
+      const searchValue = searchInput.value.trim().toLowerCase();
+
+      return jobsData
+        .filter(function (job) {
+          const matchesRole = !roleValue || job.roleType === roleValue;
+          const matchesCompany = !companyValue || job.company === companyValue;
+          const matchesLocation = !locationValue || job.location === locationValue;
+          const matchesBatch = !batchValue || job.batchYears.includes(Number(batchValue));
+          const matchesType = !typeValue || job.jobType === typeValue;
+          const searchableText = [job.company, job.role, job.location, job.roleType, job.jobType, job.compensation, formatBatchYears(job.batchYears)].join(" ").toLowerCase();
+          const matchesSearch = !searchValue || searchableText.includes(searchValue);
+          return matchesRole && matchesCompany && matchesLocation && matchesBatch && matchesType && matchesSearch;
+        })
+        .sort(function (a, b) {
+          if (a.hot !== b.hot) return a.hot ? -1 : 1;
+          return new Date(b.postedAt) - new Date(a.postedAt);
+        });
+    }
+
+    function renderActiveFilters() {
+      const chips = [];
+      if (searchInput.value.trim()) chips.push("Search: " + searchInput.value.trim());
+      if (roleFilter.value) chips.push("Role: " + roleFilter.value);
+      if (companyFilter.value) chips.push("Company: " + companyFilter.value);
+      if (locationFilter.value) chips.push("Location: " + locationFilter.value);
+      if (batchFilter.value) chips.push("Batch: " + batchFilter.value);
+      if (typeFilter.value) chips.push("Type: " + typeFilter.value);
+
+      activeFilters.innerHTML = chips.map(function (chip) {
+        return '<span class="filter-chip">' + chip + '</span>';
+      }).join("");
+    }
+
+    function renderJobs() {
+      const filteredJobs = getFilteredJobs();
+      resultsCount.textContent = String(filteredJobs.length);
+      activeJobsStat.textContent = filteredJobs.length + " Active Jobs";
+      renderActiveFilters();
+
+      if (!filteredJobs.length) {
+        jobsGrid.innerHTML = "";
+        emptyState.classList.remove("hidden");
+        return;
+      }
+
+      emptyState.classList.add("hidden");
+      jobsGrid.innerHTML = filteredJobs.map(function (job) {
+        const tags = ['<span class="tag tag-verified">Verified</span>', '<span class="tag">' + job.roleType + '</span>'];
+        if (isNewJob(job)) tags.push('<span class="tag tag-new">New</span>');
+        if (job.hot) tags.push('<span class="tag tag-hot">Hot</span>');
+
+        return (
+          '<article class="job-card">' +
+            '<div class="job-head">' +
+              '<div class="company-wrap">' +
+                '<div class="company-mark" style="background:' + getLogoStyle(job.company) + ';">' + getInitials(job.company) + '</div>' +
+                '<div class="company-meta">' +
+                  '<h3>' + job.company + '</h3>' +
+                  '<p>' + job.location + '</p>' +
+                '</div>' +
+              '</div>' +
+              '<span class="type-chip">' + job.jobType + '</span>' +
+            '</div>' +
+            '<div>' +
+              '<div class="card-tags">' + tags.join("") + '</div>' +
+            '</div>' +
+            '<div>' +
+              '<div class="job-title">' + job.role + '</div>' +
+              '<p class="job-summary">Curated opening with direct apply access, batch clarity, and role-specific filtering for faster applications.</p>' +
+            '</div>' +
+            '<div class="job-meta">' +
+              '<div class="meta-item"><span>Compensation</span><strong>' + job.compensation + '</strong></div>' +
+              '<div class="meta-item"><span>Eligible Batch</span><strong>' + formatBatchYears(job.batchYears) + '</strong></div>' +
+              '<div class="meta-item"><span>Posted Date</span><strong>' + formatPostedDate(job.postedAt) + '</strong></div>' +
+              '<div class="meta-item"><span>Role Area</span><strong>' + job.roleType + '</strong></div>' +
+            '</div>' +
+            '<div class="job-footer">' +
+              '<span class="meta-chip">Apply via career page</span>' +
+              '<a class="apply-btn" href="' + job.applyUrl + '" target="_blank" rel="noreferrer">Apply Now ↗</a>' +
+            '</div>' +
+          '</article>'
+        );
+      }).join("");
+    }
+
+    function updateHeroStats() {
+      const total = jobsData.length;
+      const hot = jobsData.filter(function (job) { return job.hot; }).length;
+      const fresh = jobsData.filter(isNewJob).length;
+
+      heroTotalJobs.textContent = String(total);
+      heroHotJobs.textContent = String(hot);
+      heroNewJobs.textContent = String(fresh);
+      activeJobsStat.textContent = total + " Active Jobs";
+    }
+
+    function resetFilters() {
+      roleFilter.value = "";
+      companyFilter.value = "";
+      locationFilter.value = "";
+      batchFilter.value = "";
+      typeFilter.value = "";
+      searchInput.value = "";
+      renderJobs();
+    }
+
+    buildFilterOptions();
+    updateHeroStats();
+    renderJobs();
+
+    [roleFilter, companyFilter, locationFilter, batchFilter, typeFilter].forEach(function (element) {
+      element.addEventListener("change", renderJobs);
+    });
+    searchInput.addEventListener("input", renderJobs);
+    document.getElementById("clearFilters").addEventListener("click", resetFilters);
+
+    const hamburger = document.getElementById("hamburger");
+    const navLinks = document.querySelector(".nav-links");
+    hamburger.addEventListener("click", function () {
+      navLinks.classList.toggle("open");
+      hamburger.classList.toggle("open");
+    });
+
+    navLinks.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        navLinks.classList.remove("open");
+      });
+    });
+  </script>
+</body>
+</html>

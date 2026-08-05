@@ -1,0 +1,1805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CS Notes Hub — CodeWithFaizan</title>
+  <meta name="description" content="Interview-focused CS fundamentals notes for OS, DBMS, Networks, OOP, and SQL." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #080D1A;
+      --bg-2: #0D1526;
+      --bg-card: #111827;
+      --border: rgba(59, 130, 246, 0.15);
+      --blue: #3B82F6;
+      --green: #22C55E;
+      --white: #F8FAFC;
+      --muted: #94A3B8;
+      --font-display: 'Space Grotesk', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --shadow: 0 24px 64px rgba(2, 6, 23, 0.45);
+      --blue-soft: rgba(59, 130, 246, 0.12);
+      --green-soft: rgba(34, 197, 94, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background:
+        radial-gradient(circle at top right, rgba(59, 130, 246, 0.08), transparent 22%),
+        linear-gradient(180deg, #080D1A 0%, #0B1120 52%, #080D1A 100%);
+      color: var(--white);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    ul { list-style: none; }
+
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: rgba(59, 130, 246, 0.4); border-radius: 999px; }
+
+    .grid-bg {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(59, 130, 246, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(59, 130, 246, 0.04) 1px, transparent 1px);
+      background-size: 56px 56px;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(8, 13, 26, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner,
+    .container {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .nav-inner {
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      font-size: 1.15rem;
+    }
+
+    .logo-bracket { color: var(--blue); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 0.93rem;
+      font-weight: 500;
+      transition: color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a[aria-current="page"] {
+      color: var(--white);
+    }
+
+    .nav-links a[href="cs-notes.html"] {
+      color: var(--white);
+    }
+
+    .nav-cta {
+      background: var(--blue);
+      color: var(--white) !important;
+      padding: 10px 18px;
+      border-radius: 12px;
+      box-shadow: 0 14px 28px rgba(59, 130, 246, 0.22);
+    }
+
+    .hamburger {
+      display: none;
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+      padding: 6px 2px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      border-radius: 99px;
+      background: var(--white);
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .hamburger span + span { margin-top: 5px; }
+
+    .hero {
+      padding: 72px 0 28px;
+    }
+
+    .hero-card {
+      background:
+        linear-gradient(180deg, rgba(17, 24, 39, 0.95), rgba(13, 21, 38, 0.96));
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 36px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      inset: auto -60px -80px auto;
+      width: 220px;
+      height: 220px;
+      background: radial-gradient(circle, rgba(34, 197, 94, 0.16), transparent 70%);
+      pointer-events: none;
+    }
+
+    .eyebrow,
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(59, 130, 246, 0.24);
+      background: var(--blue-soft);
+      color: var(--blue);
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      font-weight: 500;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    .hero-copy { max-width: 720px; }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.6rem, 6vw, 4.5rem);
+      line-height: 1.03;
+      letter-spacing: -0.04em;
+      margin: 18px 0 16px;
+    }
+
+    .hero-title .accent { color: var(--blue); }
+
+    .hero-sub {
+      font-size: 1.04rem;
+      color: var(--muted);
+      max-width: 660px;
+    }
+
+    .hero-side {
+      min-width: 260px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .stat-box {
+      background: rgba(8, 13, 26, 0.8);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px 18px;
+    }
+
+    .stat-box .label {
+      font-size: 0.84rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .stat-box strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      margin-top: 6px;
+    }
+
+    .hero-actions,
+    .meta-row,
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-actions { margin-top: 28px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border-radius: 14px;
+      padding: 13px 18px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: var(--blue);
+      color: var(--white);
+      box-shadow: 0 14px 28px rgba(59, 130, 246, 0.22);
+    }
+
+    .btn-secondary {
+      background: rgba(148, 163, 184, 0.08);
+      border-color: rgba(148, 163, 184, 0.12);
+      color: var(--white);
+    }
+
+    .meta-row {
+      margin-top: 26px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .meta-chip {
+      background: rgba(148, 163, 184, 0.08);
+      border: 1px solid rgba(148, 163, 184, 0.12);
+      border-radius: 999px;
+      padding: 8px 12px;
+    }
+
+    .toolbar {
+      padding: 6px 0 24px;
+    }
+
+    .toolbar-inner {
+      display: grid;
+      gap: 18px;
+      background: rgba(13, 21, 38, 0.82);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .search-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(8, 13, 26, 0.92);
+      border: 1px solid rgba(59, 130, 246, 0.18);
+      border-radius: 16px;
+      padding: 14px 16px;
+    }
+
+    .search-box span {
+      font-size: 1rem;
+      color: var(--blue);
+    }
+
+    .search-box input {
+      width: 100%;
+      border: 0;
+      outline: none;
+      background: transparent;
+      color: var(--white);
+    }
+
+    .search-box input::placeholder { color: var(--muted); }
+
+    .result-badge {
+      justify-self: end;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .filter-label {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .filter-btn {
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.12);
+      background: rgba(148, 163, 184, 0.06);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      color: var(--white);
+      background: var(--blue-soft);
+      border-color: rgba(59, 130, 246, 0.28);
+      box-shadow: inset 0 0 0 1px rgba(59, 130, 246, 0.08);
+    }
+
+    .guide-strip {
+      padding: 4px 0 30px;
+    }
+
+    .guide-card {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .mini-card {
+      background: rgba(17, 24, 39, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+    }
+
+    .mini-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+    }
+
+    .mini-card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .subjects {
+      padding: 8px 0 64px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      max-width: 720px;
+      margin-bottom: 28px;
+    }
+
+    .subject-list {
+      display: grid;
+      gap: 22px;
+    }
+
+    .subject-card {
+      background: linear-gradient(180deg, rgba(17, 24, 39, 0.96), rgba(13, 21, 38, 0.96));
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .subject-card.matching {
+      border-color: rgba(59, 130, 246, 0.28);
+    }
+
+    .subject-card.hidden,
+    .topic-card.hidden { display: none; }
+
+    .subject-header {
+      padding: 24px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .subject-topline {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .subject-main {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .subject-icon {
+      flex: 0 0 54px;
+      width: 54px;
+      height: 54px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      font-size: 1.7rem;
+      background: var(--blue-soft);
+      border: 1px solid rgba(59, 130, 246, 0.22);
+    }
+
+    .subject-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.4rem, 2.4vw, 2rem);
+      letter-spacing: -0.03em;
+    }
+
+    .subject-summary {
+      margin-top: 6px;
+      color: var(--muted);
+      max-width: 720px;
+    }
+
+    .subject-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .subject-tag {
+      border-radius: 999px;
+      padding: 8px 12px;
+      background: rgba(148, 163, 184, 0.08);
+      border: 1px solid rgba(148, 163, 184, 0.12);
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .subject-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    .anchor-link {
+      color: var(--blue);
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      border: 1px solid rgba(59, 130, 246, 0.22);
+      background: rgba(59, 130, 246, 0.08);
+      border-radius: 999px;
+      padding: 8px 12px;
+    }
+
+    .subject-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      border: 0;
+      border-radius: 14px;
+      padding: 12px 14px;
+      background: rgba(148, 163, 184, 0.08);
+      color: var(--white);
+      cursor: pointer;
+    }
+
+    .subject-toggle .chevron {
+      transition: transform 0.2s ease;
+      font-size: 0.9rem;
+    }
+
+    .subject-card.open .subject-toggle .chevron {
+      transform: rotate(180deg);
+    }
+
+    .tip-box {
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.1), rgba(59, 130, 246, 0.08));
+      border: 1px solid rgba(34, 197, 94, 0.18);
+      border-radius: 20px;
+      padding: 18px;
+    }
+
+    .tip-box h4 {
+      font-family: var(--font-display);
+      font-size: 1.02rem;
+      margin-bottom: 8px;
+    }
+
+    .tip-box p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .subject-body {
+      padding: 0 24px 24px;
+      display: none;
+    }
+
+    .subject-card.open .subject-body { display: block; }
+
+    .topics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .topic-card {
+      background: rgba(8, 13, 26, 0.88);
+      border: 1px solid rgba(59, 130, 246, 0.12);
+      border-radius: 20px;
+      padding: 18px;
+      min-height: 100%;
+    }
+
+    .topic-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .topic-head h3 {
+      font-family: var(--font-display);
+      font-size: 1.14rem;
+      letter-spacing: -0.02em;
+    }
+
+    .topic-notes {
+      color: var(--muted);
+      margin-bottom: 16px;
+      font-size: 0.95rem;
+    }
+
+    .topic-notes p + p { margin-top: 8px; }
+
+    .topic-block + .topic-block { margin-top: 14px; }
+
+    .topic-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      color: var(--white);
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .topic-points,
+    .topic-pyq {
+      display: grid;
+      gap: 8px;
+    }
+
+    .topic-points li,
+    .topic-pyq li {
+      color: var(--muted);
+      font-size: 0.93rem;
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .topic-points li::before,
+    .topic-pyq li::before {
+      content: "";
+      position: absolute;
+      top: 0.72em;
+      left: 0;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--blue);
+    }
+
+    .topic-pyq li::before { background: var(--green); }
+
+    .empty-state {
+      display: none;
+      background: rgba(17, 24, 39, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .empty-state.show { display: block; }
+
+    .request-section {
+      padding: 0 0 72px;
+    }
+
+    .request-card {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 22px;
+      padding: 30px;
+      background: linear-gradient(135deg, rgba(17, 24, 39, 0.98), rgba(13, 21, 38, 0.98));
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .request-card h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      letter-spacing: -0.03em;
+      margin: 14px 0 10px;
+    }
+
+    .request-card p {
+      color: var(--muted);
+      max-width: 620px;
+    }
+
+    .request-list {
+      display: grid;
+      gap: 10px;
+      align-content: center;
+    }
+
+    .request-list li {
+      border-radius: 16px;
+      background: rgba(8, 13, 26, 0.85);
+      border: 1px solid rgba(59, 130, 246, 0.12);
+      padding: 14px 16px;
+      color: var(--muted);
+    }
+
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 26px 0 36px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 980px) {
+      .hero-top,
+      .request-card,
+      .guide-card,
+      .topics-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-top {
+        display: grid;
+      }
+
+      .hero-side {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .nav-links {
+        position: absolute;
+        top: calc(100% + 10px);
+        left: 16px;
+        right: 16px;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        padding: 16px;
+        border-radius: 18px;
+        background: rgba(13, 21, 38, 0.98);
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow);
+      }
+
+      .nav-links.open { display: flex; }
+      .nav-links li { width: 100%; }
+      .nav-links a { display: block; padding: 10px 12px; border-radius: 12px; }
+      .nav-cta { text-align: center; }
+      .hamburger { display: block; }
+    }
+
+    @media (max-width: 720px) {
+      .hero,
+      .subjects,
+      .request-section { padding-bottom: 52px; }
+
+      .hero-card,
+      .toolbar-inner,
+      .subject-header,
+      .subject-body,
+      .request-card {
+        padding: 22px;
+      }
+
+      .search-wrap {
+        grid-template-columns: 1fr;
+      }
+
+      .result-badge {
+        justify-self: start;
+      }
+
+      .subject-topline,
+      .subject-main {
+        flex-direction: column;
+      }
+
+      .subject-actions {
+        align-items: flex-start;
+      }
+
+      .hero-side {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="grid-bg" aria-hidden="true"></div>
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="logo"><span class="logo-bracket">&lt;</span>CWF<span class="logo-bracket">/&gt;</span></a>
+      <ul class="nav-links">
+        <li><a href="dsa-tracker.html">DSA Tracker</a></li>
+        <li><a href="jobs.html">Jobs</a></li>
+        <li><a href="cs-notes.html">CS Notes</a></li>
+        <li><a href="company-oa.html">OA Prep</a></li>
+        <li><a href="roadmap.html">Roadmap</a></li>
+        <li><a href="ai-tools.html">AI Tools</a></li>
+        <li><a href="https://t.me/codewithfaizan1" target="_blank" class="nav-cta">Join Free</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-card">
+          <div class="hero-top">
+            <div class="hero-copy">
+              <div class="eyebrow">📚 Interview Prep Notes Hub</div>
+              <h1 class="hero-title">CS Notes Hub for <span class="accent">placements</span>, not cramming.</h1>
+              <p class="hero-sub">
+                Crisp interview notes for OS, DBMS, Networks, OOP, and SQL — for quick revision with a PYQ-focused angle.
+              </p>
+              <div class="hero-actions">
+                <a href="https://t.me/codewithfaizan1" target="_blank" class="btn btn-primary">Join Telegram for more notes</a>
+                <a href="#notesHub" class="btn btn-secondary">Start Revising</a>
+              </div>
+              <div class="meta-row">
+                <div class="meta-chip">30+ concise topics</div>
+                <div class="meta-chip">Searchable notes</div>
+                <div class="meta-chip">Bookmarkable sections</div>
+                <div class="meta-chip">PYQ-focused revision</div>
+              </div>
+            </div>
+            <div class="hero-side">
+              <div class="stat-box">
+                <span class="label">Subjects</span>
+                <strong>5 Core Areas</strong>
+              </div>
+              <div class="stat-box">
+                <span class="label">Format</span>
+                <strong>Notes + Key Points + PYQ</strong>
+              </div>
+              <div class="stat-box">
+                <span class="label">Best Use</span>
+                <strong>Night-before revision</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="toolbar">
+      <div class="container">
+        <div class="toolbar-inner">
+          <div class="search-wrap">
+            <label class="search-box" for="searchNotes">
+              <span>⌕</span>
+              <input id="searchNotes" type="search" placeholder="Search: deadlock, ACID, joins, DNS, SOLID..." />
+            </label>
+            <div class="result-badge" id="resultBadge">Showing all 30 topics</div>
+          </div>
+          <div>
+            <div class="filter-label">Filter by subject</div>
+            <div class="filters" id="filters"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="guide-strip">
+      <div class="container">
+        <div class="guide-card">
+          <div class="mini-card">
+            <h3>1. Focus on short notes</h3>
+            <p>State the definition first, then give 1 example or use-case. This signals to the interviewer that the concept is clear.</p>
+          </div>
+          <div class="mini-card">
+            <h3>2. Solve PYQs out loud</h3>
+            <p>Don't just read — frame the answer yourself. Practicing a 60-second explanation helps the most.</p>
+          </div>
+          <div class="mini-card">
+            <h3>3. Save hash links</h3>
+            <p>Every subject and topic is bookmarkable. Save direct links to important topics for fast revision.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="subjects" id="notesHub">
+      <div class="container">
+        <div class="pill">⚡ Fast Revision Mode</div>
+        <h2 class="section-title">Topic-wise interview notes</h2>
+        <p class="section-sub">
+          Each subject card expands to reveal concise explanations, recall bullets, and common PYQ prompts.
+        </p>
+        <div class="subject-list" id="subjectList"></div>
+        <div class="empty-state" id="emptyState">
+          No matching topics found. Try keywords like <strong>thread</strong>, <strong>normalization</strong>, <strong>DNS</strong>, <strong>SOLID</strong>, or <strong>window function</strong>.
+        </div>
+      </div>
+    </section>
+
+    <section class="request-section">
+      <div class="container">
+        <div class="request-card">
+          <div>
+            <div class="eyebrow">✍️ Request Notes</div>
+            <h2>What topic should we add notes for next?</h2>
+            <p>
+              If you need notes on System Design, Java, CN numericals, aptitude, or company-wise PYQs, drop a message directly on Telegram. The most requested topics will be added in the next batch.
+            </p>
+            <div class="hero-actions">
+              <a href="https://t.me/codewithfaizan1" target="_blank" class="btn btn-primary">Request Notes on Telegram</a>
+            </div>
+          </div>
+          <ul class="request-list">
+            <li>✅ Ask for company-specific revision sheets</li>
+            <li>✅ Request cheatsheets for night-before prep</li>
+            <li>✅ Share interview questions you recently faced</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <p>© 2026 CodeWithFaizan — CS interview prep made practical.</p>
+        <p>Built with Space Grotesk, Inter, and actual revision-worthy content.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const subjects = [
+      {
+        id: "operating-systems",
+        name: "Operating Systems",
+        icon: "⚙️",
+        summary: "Think of the OS as the machine's manager — its job is to run processes, allocate memory, and give resources a fair share.",
+        tags: ["8 topics", "Most asked in interviews", "Concept + examples"],
+        tip: "In OS answers, mention a diagram by name — state diagram, paging table, deadlock graph. Even without drawing it, it makes the answer stronger.",
+        topics: [
+          {
+            id: "os-process",
+            title: "Process",
+            notes: [
+              "A program is passive; a process is its running instance. A process has its own address space, PCB, and resources.",
+              "When asked about lifecycle or context switching, mentioning the Ready → Running → Waiting states is helpful."
+            ],
+            points: [
+              "The PCB stores PID, state, registers, and scheduling info.",
+              "Process isolation improves both security and stability.",
+              "Context switching is useful but expensive because CPU state must be saved and restored."
+            ],
+            pyq: [
+              "What is the exact difference between a program and a process?",
+              "Why is context switching costly?"
+            ]
+          },
+          {
+            id: "os-threads",
+            title: "Threads",
+            notes: [
+              "A thread is an execution unit within a process. Multiple threads share the same code, data, and files but each has its own stack.",
+              "Multithreading improves responsiveness but also introduces race conditions and synchronization issues."
+            ],
+            points: [
+              "Thread creation is generally more lightweight than process creation.",
+              "User-level threads are fast; kernel-level threads offer better scheduling support.",
+              "Shared memory makes communication easier."
+            ],
+            pyq: [
+              "Explain the process vs thread difference with a use-case.",
+              "What are the risks of multithreading?"
+            ]
+          },
+          {
+            id: "os-cpu-scheduling",
+            title: "CPU Scheduling",
+            notes: [
+              "The scheduler decides which process uses the CPU next. The goal is to improve CPU utilization, throughput, and response time.",
+              "FCFS is simple; SJF can give optimal average waiting time; Round Robin is common for interactive systems."
+            ],
+            points: [
+              "In preemptive scheduling, a running process can be interrupted.",
+              "If Round Robin's time quantum is too small, context switches increase dramatically.",
+              "Starvation can occur in priority scheduling; aging is the fix."
+            ],
+            pyq: [
+              "What is the practical difference between Round Robin and FCFS?",
+              "Why does SJF give the best average waiting time?"
+            ]
+          },
+          {
+            id: "os-deadlock",
+            title: "Deadlock",
+            notes: [
+              "A deadlock occurs when processes keep waiting for each other's resources and no progress is made.",
+              "Remember the Coffman conditions: mutual exclusion, hold and wait, no preemption, circular wait."
+            ],
+            points: [
+              "Prevention breaks one of the four conditions.",
+              "Avoidance uses methods like Banker's Algorithm.",
+              "Detection and recovery lets the deadlock happen, then identifies and rolls back or kills a process."
+            ],
+            pyq: [
+              "Are deadlock and starvation the same thing?",
+              "Why is Banker's Algorithm rare in real systems?"
+            ]
+          },
+          {
+            id: "os-memory-management",
+            title: "Memory Management",
+            notes: [
+              "The OS allocates, deallocates, and protects memory. The goal is to prevent processes from corrupting each other's memory.",
+              "Contiguous allocation is simple but causes fragmentation; dynamic memory schemes are more flexible."
+            ],
+            points: [
+              "Internal fragmentation is the waste inside an allocated block.",
+              "External fragmentation happens because free memory is scattered.",
+              "Compaction can reduce fragmentation but is a costly operation."
+            ],
+            pyq: [
+              "What is the real difference between internal and external fragmentation?",
+              "When do you use compaction?"
+            ]
+          },
+          {
+            id: "os-paging",
+            title: "Paging",
+            notes: [
+              "Paging divides logical memory into fixed-size pages and physical memory into frames, largely solving the external fragmentation problem.",
+              "Address translation goes through the page table, and the TLB speeds up the process."
+            ],
+            points: [
+              "Larger page sizes can increase internal fragmentation.",
+              "A TLB cache hit makes address translation fast.",
+              "A page fault occurs when the required page is not present in memory."
+            ],
+            pyq: [
+              "How does paging remove external fragmentation?",
+              "Explain the role of TLB in one line."
+            ]
+          },
+          {
+            id: "os-virtual-memory",
+            title: "Virtual Memory",
+            notes: [
+              "Virtual memory gives a process the illusion that it has more memory available than actual RAM. Demand paging loads only needed pages.",
+              "The benefit is being able to run large programs, but excessive page faults can cause thrashing."
+            ],
+            points: [
+              "Locality of reference makes virtual memory practical.",
+              "Thrashing occurs when the system spends more time swapping pages than doing useful work.",
+              "The working set concept helps control thrashing."
+            ],
+            pyq: [
+              "How is virtual memory different from cache memory?",
+              "What is thrashing and why is it harmful?"
+            ]
+          },
+          {
+            id: "os-file-systems",
+            title: "File Systems",
+            notes: [
+              "The file system decides how data is stored, named, and retrieved on disk. Directories, metadata, permissions, and blocks are its core parts.",
+              "In Unix-like systems, an inode is a common concept that holds a file's metadata but not its filename."
+            ],
+            points: [
+              "Journaling makes recovery after a crash easier.",
+              "Sequential access and random access have different use-cases.",
+              "An inode stores file size, owner, permissions, and block pointers."
+            ],
+            pyq: [
+              "What exactly does an inode store?",
+              "What is the benefit of a journaling file system?"
+            ]
+          }
+        ]
+      },
+      {
+        id: "dbms",
+        name: "DBMS",
+        icon: "🗃️",
+        summary: "DBMS questions require understanding not just theory but practical database behavior — how to keep data safe, reduce duplication, and speed up queries.",
+        tags: ["7 topics", "Conceptual favorite", "Transactions heavy"],
+        tip: "When answering DBMS questions, give a small table example. Without an example, normalization and joins sound dry.",
+        topics: [
+          {
+            id: "dbms-acid",
+            title: "ACID Properties",
+            notes: [
+              "The purpose of ACID is to provide reliable transactions. A bank transfer is the most common explanation example.",
+              "Atomicity = all-or-nothing, Consistency = valid state, Isolation = concurrent safety, Durability = committed data persists."
+            ],
+            points: [
+              "Atomicity is maintained through rollback.",
+              "Isolation helps prevent anomalies such as dirty reads.",
+              "Logs and disk flush are important for Durability."
+            ],
+            pyq: [
+              "Explain ACID with a bank transfer example.",
+              "What is the difference between Consistency and Isolation?"
+            ]
+          },
+          {
+            id: "dbms-normalization",
+            title: "Normalization",
+            notes: [
+              "Normalization reduces redundant data and avoids update anomalies. Interviews mostly ask up to 1NF, 2NF, 3NF, and BCNF.",
+              "Each normal form systematically breaks dependency issues."
+            ],
+            points: [
+              "1NF: remove repeating groups, keep atomic values.",
+              "2NF: remove partial dependencies.",
+              "3NF/BCNF: clean up transitive and problematic functional dependencies."
+            ],
+            pyq: [
+              "Why normalize if joins are expensive?",
+              "Explain the difference between 3NF and BCNF with an example."
+            ]
+          },
+          {
+            id: "dbms-sql-queries",
+            title: "SQL Query Flow",
+            notes: [
+              "The order you write SQL and the order the engine executes it are not the same. The engine logically follows FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY.",
+              "This point is very useful in interviews when asked about HAVING vs WHERE or alias confusion."
+            ],
+            points: [
+              "WHERE filters rows before grouping.",
+              "HAVING filters the grouped result.",
+              "SELECT aliases cannot be directly used in other clauses."
+            ],
+            pyq: [
+              "What is the exact difference between HAVING and WHERE?",
+              "How would you explain SQL execution order?"
+            ]
+          },
+          {
+            id: "dbms-joins",
+            title: "Joins",
+            notes: [
+              "A join combines related data from multiple tables. Interviewers often ask about the result difference between an inner join and a left join.",
+              "A wrong join condition can cause a cartesian explosion or duplicate rows."
+            ],
+            points: [
+              "INNER JOIN returns only matching rows.",
+              "LEFT JOIN preserves all rows from the left table.",
+              "Self join is useful for hierarchical or comparison queries."
+            ],
+            pyq: [
+              "What is the result difference between LEFT JOIN and INNER JOIN?",
+              "Why do duplicate rows appear after a join?"
+            ]
+          },
+          {
+            id: "dbms-indexing",
+            title: "Indexing",
+            notes: [
+              "An index provides a fast path to table data, much like a book's index. Read queries get faster but writes become slightly more costly.",
+              "B-tree is a common structure; hash indexes are good for equality lookups."
+            ],
+            points: [
+              "A primary key often has an automatic index.",
+              "An index on a low-cardinality column is not always useful.",
+              "A covering index can answer a query without hitting the main table."
+            ],
+            pyq: [
+              "Why not put an index on every column?",
+              "Explain the intuition behind clustered vs non-clustered indexes."
+            ]
+          },
+          {
+            id: "dbms-transactions",
+            title: "Transactions & Concurrency",
+            notes: [
+              "A transaction is a logical unit of work that either commits or rolls back. Concurrent transactions can create anomalies if isolation is weak.",
+              "Dirty read, non-repeatable read, and phantom read are frequently asked anomalies."
+            ],
+            points: [
+              "Locks can be shared or exclusive.",
+              "Higher isolation generally gives better correctness but lower concurrency.",
+              "Deadlocks can also occur in DBMS due to lock-ordering issues."
+            ],
+            pyq: [
+              "What is the difference between dirty read and non-repeatable read?",
+              "Why is serializable isolation expensive?"
+            ]
+          },
+          {
+            id: "dbms-er-model",
+            title: "ER Model",
+            notes: [
+              "An ER Model is a blueprint for database design. Entities are real-world objects, attributes are their properties, and relationships are their connections.",
+              "Cardinality and participation constraints are common interview topics."
+            ],
+            points: [
+              "Identifying 1:1, 1:M, and M:N relationships is essential.",
+              "A weak entity depends on another entity for its existence.",
+              "When mapping an ER diagram to a relational schema, foreign keys are introduced."
+            ],
+            pyq: [
+              "What is a weak entity? Give an example.",
+              "How do you convert an ER diagram to tables?"
+            ]
+          }
+        ]
+      },
+      {
+        id: "computer-networks",
+        name: "Computer Networks",
+        icon: "🌐",
+        summary: "Don't study CN through definitions alone — understand the travel path of a request. Follow a packet from browser to server through each layer and protocol.",
+        tags: ["8 topics", "Very practical", "Protocol-heavy"],
+        tip: "In networking answers, describe the end-to-end flow: browser request, DNS lookup, TCP handshake, HTTP request. The interviewer immediately sees clarity.",
+        topics: [
+          {
+            id: "cn-osi",
+            title: "OSI Model",
+            notes: [
+              "The OSI model is a conceptual 7-layer framework that makes communication modular. Each layer handles a specific responsibility.",
+              "In real life, strict OSI isn't used fully, but it is very useful for troubleshooting and interviews."
+            ],
+            points: [
+              "The Application layer handles user-facing protocols.",
+              "The Transport layer handles end-to-end delivery and reliability.",
+              "The Data Link layer handles local network framing and MAC addressing."
+            ],
+            pyq: [
+              "Name the 7 OSI layers in order and describe their roles.",
+              "What is the difference between the Transport and Network layers?"
+            ]
+          },
+          {
+            id: "cn-tcp-ip",
+            title: "TCP/IP Model",
+            notes: [
+              "TCP/IP is the internet's practical model. It is usually explained in 4 or 5 layers and is more implementation-oriented than OSI.",
+              "One-liner to remember: OSI is the exam model, TCP/IP is the working internet model."
+            ],
+            points: [
+              "The Application layer combines multiple upper OSI layers.",
+              "The Internet layer handles routing and IP addressing.",
+              "The Link layer manages local delivery and framing."
+            ],
+            pyq: [
+              "What is the key difference between OSI and TCP/IP?",
+              "What is the exact role of the Internet layer?"
+            ]
+          },
+          {
+            id: "cn-tcp-vs-udp",
+            title: "TCP vs UDP",
+            notes: [
+              "TCP is connection-oriented and reliable; UDP is connectionless and faster but unreliable.",
+              "A use-case-based answer works best: file transfer uses TCP, live gaming/streaming uses UDP."
+            ],
+            points: [
+              "TCP uses sequencing, acknowledgements, and retransmission.",
+              "UDP has a lightweight header.",
+              "Reliability can also be built at the application layer if UDP is used."
+            ],
+            pyq: [
+              "Why is UDP faster?",
+              "Do real-time apps always use UDP?"
+            ]
+          },
+          {
+            id: "cn-http-https",
+            title: "HTTP / HTTPS",
+            notes: [
+              "HTTP is a stateless application protocol used for client-server communication. HTTPS is essentially HTTP over TLS.",
+              "HTTPS encrypts data, verifies server identity, and protects against tampering."
+            ],
+            points: [
+              "HTTP methods: GET, POST, PUT, DELETE are commonly asked.",
+              "Remember status codes at category level: 2xx, 3xx, 4xx, 5xx.",
+              "The TLS handshake establishes a secure channel."
+            ],
+            pyq: [
+              "Is HTTPS just encryption or something more?",
+              "What is the impact of HTTP being stateless?"
+            ]
+          },
+          {
+            id: "cn-dns",
+            title: "DNS",
+            notes: [
+              "DNS translates a domain name into an IP address. Calling it the internet's phonebook is an easy analogy.",
+              "A lookup goes through a recursive resolver, root, TLD, and authoritative server."
+            ],
+            points: [
+              "DNS caching reduces latency.",
+              "An A record maps IPv4; an AAAA record maps IPv6.",
+              "Despite DNS failure, a site may sometimes still open using its direct IP."
+            ],
+            pyq: [
+              "Describe the DNS flow after typing a URL in the browser.",
+              "What is the benefit and downside of DNS caching?"
+            ]
+          },
+          {
+            id: "cn-dhcp",
+            title: "DHCP",
+            notes: [
+              "DHCP automatically assigns devices an IP address, subnet mask, gateway, and DNS details, reducing the headache of manual IP configuration.",
+              "The typical flow is DORA: Discover, Offer, Request, Acknowledge."
+            ],
+            points: [
+              "A leased IP is not permanent; it can be renewed.",
+              "DHCP mostly uses UDP.",
+              "Without DHCP, managing large networks would be very painful."
+            ],
+            pyq: [
+              "Explain the DHCP DORA process.",
+              "How do DHCP and DNS solve different problems?"
+            ]
+          },
+          {
+            id: "cn-subnetting",
+            title: "Subnetting",
+            notes: [
+              "Subnetting divides a network into smaller logical networks, improving address utilization and controlling broadcast domains.",
+              "CIDR notation like /24 indicates how many bits belong to the network portion."
+            ],
+            points: [
+              "The subnet mask separates network bits from host bits.",
+              "A larger prefix means a smaller host range.",
+              "Interviews may ask the usable hosts formula: 2^h - 2."
+            ],
+            pyq: [
+              "How many usable hosts are there in a /26 subnet?",
+              "What is the real-world need for subnetting?"
+            ]
+          },
+          {
+            id: "cn-socket-programming",
+            title: "Socket Programming",
+            notes: [
+              "A socket is the endpoint between an application and the network stack. Client-server communication in practice happens through sockets.",
+              "The server binds, listens, and accepts; the client connects, then sends and receives data."
+            ],
+            points: [
+              "TCP sockets provide reliable stream communication.",
+              "IP + port together identify an endpoint.",
+              "Blocking vs non-blocking sockets affect both performance and design."
+            ],
+            pyq: [
+              "What is the difference between a socket and a port?",
+              "Describe the basic flow of a TCP server."
+            ]
+          }
+        ]
+      },
+      {
+        id: "oop-concepts",
+        name: "OOP Concepts",
+        icon: "🧱",
+        summary: "In OOP answers, design intent matters more than definitions — how to make code maintainable, reusable, and extensible.",
+        tags: ["7 topics", "Design interviews", "Java/C++ favorite"],
+        tip: "Connect OOP answers to a class-based example. For instance: PaymentService, User, Notification — it instantly sounds professional.",
+        topics: [
+          {
+            id: "oop-pillars",
+            title: "4 Pillars of OOP",
+            notes: [
+              "Encapsulation, Abstraction, Inheritance, and Polymorphism are the four base pillars of OOP. Their goal is to make code modular and reusable.",
+              "For each pillar, the best interview format is a short definition plus one example."
+            ],
+            points: [
+              "Encapsulation keeps data safe inside an object.",
+              "Abstraction hides unnecessary details.",
+              "Polymorphism allows different behavior on the same interface."
+            ],
+            pyq: [
+              "Explain the 4 pillars with a real-world example.",
+              "Is OOP possible without inheritance?"
+            ]
+          },
+          {
+            id: "oop-abstraction-vs-encapsulation",
+            title: "Abstraction vs Encapsulation",
+            notes: [
+              "Abstraction focuses on what to show; encapsulation focuses on how to protect data. They are related but not the same.",
+              "The car driving example is common: using the steering is abstraction; the engine internals staying hidden is encapsulation."
+            ],
+            points: [
+              "Abstraction is implemented through interfaces and abstract classes.",
+              "Encapsulation comes from access modifiers and controlled methods.",
+              "Encapsulation improves security and data integrity."
+            ],
+            pyq: [
+              "What is the clear difference between abstraction and encapsulation?",
+              "How do private variables support encapsulation?"
+            ]
+          },
+          {
+            id: "oop-inheritance",
+            title: "Inheritance",
+            notes: [
+              "Inheritance creates a parent-child relationship where the child class can reuse properties and methods from the parent.",
+              "It is useful but overuse can create tight coupling and fragile hierarchies."
+            ],
+            points: [
+              "Inheritance is a natural fit when an IS-A relationship exists.",
+              "Method overriding allows behavior to be customized.",
+              "Composition is safer than inheritance in many cases."
+            ],
+            pyq: [
+              "What are the pros and cons of inheritance?",
+              "Why is 'composition over inheritance' recommended?"
+            ]
+          },
+          {
+            id: "oop-polymorphism",
+            title: "Polymorphism",
+            notes: [
+              "Polymorphism means the same interface, different forms. Compile-time example: method overloading; runtime example: method overriding.",
+              "It keeps client code generic and makes swapping implementations easy."
+            ],
+            points: [
+              "Runtime polymorphism depends on dynamic dispatch.",
+              "Interfaces make polymorphic design easy.",
+              "Polymorphism improves both testing and extensibility."
+            ],
+            pyq: [
+              "What is the difference between compile-time and runtime polymorphism?",
+              "How is method overriding an example of polymorphism?"
+            ]
+          },
+          {
+            id: "oop-solid",
+            title: "SOLID Principles",
+            notes: [
+              "SOLID is a set of five principles for maintainable object-oriented design. The key interview goal is to relate them to real code smells.",
+              "Remember SRP, OCP, LSP, ISP, DIP each with one line and one example."
+            ],
+            points: [
+              "SRP: a class should have only one strong reason to change.",
+              "OCP: open for extension, closed for modification.",
+              "DIP: high-level modules should depend on abstractions, not concrete classes."
+            ],
+            pyq: [
+              "Explain SOLID principles using a payment system example.",
+              "Are DIP and dependency injection the same thing?"
+            ]
+          },
+          {
+            id: "oop-design-patterns",
+            title: "Design Patterns Basics",
+            notes: [
+              "Design patterns are proven design templates, not ready-made code. They provide structured solutions to common problems.",
+              "For interview level, an intuition for Factory, Singleton, Observer, and Strategy is sufficient."
+            ],
+            points: [
+              "Creational patterns manage object creation.",
+              "Structural patterns compose classes and objects.",
+              "Behavioral patterns define object interaction and responsibility."
+            ],
+            pyq: [
+              "When would you use the Factory pattern?",
+              "When should you avoid Singleton?"
+            ]
+          },
+          {
+            id: "oop-interface-vs-abstract",
+            title: "Interface vs Abstract Class",
+            notes: [
+              "An interface defines a contract; an abstract class can also provide a partial implementation. The exact rules depend on the language, but the intent is the same.",
+              "When behavior is common but subclasses vary, an abstract class is useful."
+            ],
+            points: [
+              "An interface can give the same contract to multiple unrelated classes.",
+              "An abstract class can hold shared state and default methods.",
+              "Interface-based design is preferred for loose coupling."
+            ],
+            pyq: [
+              "How would you choose between an interface and an abstract class?",
+              "Can an abstract class have a constructor?"
+            ]
+          }
+        ]
+      },
+      {
+        id: "sql",
+        name: "SQL",
+        icon: "🧮",
+        summary: "In a SQL round, knowing syntax is not enough; the interviewer wants to see if you can logically break down data and build a query.",
+        tags: ["7 topics", "Hands-on important", "Query building"],
+        tip: "When answering SQL questions, first describe the required result in plain English, then build the query. This makes your thinking process visible.",
+        topics: [
+          {
+            id: "sql-select",
+            title: "SELECT Basics",
+            notes: [
+              "SELECT is the base statement for fetching data. In actual interviews, WHERE, ORDER BY, LIMIT, and aliasing almost always appear alongside it.",
+              "Writing a readable query matters because the interviewer is also judging your thinking style."
+            ],
+            points: [
+              "WHERE does row-level filtering.",
+              "ORDER BY defaults to ascending unless DESC is specified.",
+              "LIMIT is useful for top-N style questions."
+            ],
+            pyq: [
+              "How would you write a query for the last 5 records?",
+              "What is the order of WHERE and ORDER BY?"
+            ]
+          },
+          {
+            id: "sql-joins",
+            title: "JOINs in SQL",
+            notes: [
+              "JOIN combines tables based on relational keys. Interviewers mostly use employees-departments or orders-customers examples.",
+              "If the expected result is unclear, first clarify: are only matching rows needed, or should unmatched rows also be preserved?"
+            ],
+            points: [
+              "INNER JOIN returns matching rows.",
+              "LEFT JOIN preserves unmatched left rows with NULLs.",
+              "Many-to-many joins can generate duplicates."
+            ],
+            pyq: [
+              "How would you write a query for customers who have no orders?",
+              "When does LEFT JOIN + WHERE condition start behaving like INNER JOIN?"
+            ]
+          },
+          {
+            id: "sql-group-by",
+            title: "GROUP BY & HAVING",
+            notes: [
+              "GROUP BY converts rows with the same values into buckets and applies aggregates. It is the core concept for count, sum, and avg questions.",
+              "HAVING filters the grouped result, so aggregate conditions mostly belong here."
+            ],
+            points: [
+              "Non-aggregated columns in SELECT should be in GROUP BY.",
+              "COUNT(*) counts all rows; COUNT(column) ignores NULLs.",
+              "HAVING is for aggregate-based filtering."
+            ],
+            pyq: [
+              "Write a query for average salary by department.",
+              "Explain the difference between WHERE and HAVING with an example."
+            ]
+          },
+          {
+            id: "sql-subqueries",
+            title: "Subqueries",
+            notes: [
+              "A subquery is a query nested inside another query. It is useful when an intermediate result is needed to derive the final answer.",
+              "A correlated subquery depends on each row of the outer query, so it can be slow."
+            ],
+            points: [
+              "A subquery can appear in SELECT, FROM, or WHERE clauses.",
+              "IN and EXISTS look similar but can have different use-cases.",
+              "A complex subquery can be made readable by converting it to a CTE."
+            ],
+            pyq: [
+              "How would you find the second highest salary using a subquery?",
+              "What is the difference between EXISTS and IN?"
+            ]
+          },
+          {
+            id: "sql-window-functions",
+            title: "Window Functions",
+            notes: [
+              "Window functions perform calculations without collapsing rows. They are a game changer for ranking and running totals.",
+              "The OVER clause defines which partition and order the calculation runs on."
+            ],
+            points: [
+              "ROW_NUMBER gives a unique ranking.",
+              "RANK can leave gaps after ties; DENSE_RANK does not.",
+              "SUM() OVER is useful for cumulative totals."
+            ],
+            pyq: [
+              "How would you write a query for the top 3 salaries per department?",
+              "What is the difference between ROW_NUMBER and RANK?"
+            ]
+          },
+          {
+            id: "sql-cte",
+            title: "CTE (Common Table Expressions)",
+            notes: [
+              "A CTE is a temporary named result set that makes complex queries readable. It starts with the WITH clause.",
+              "A recursive CTE can be used for hierarchies or sequence generation."
+            ],
+            points: [
+              "CTEs help with both reuse and debugging.",
+              "They are more readable compared to nested subqueries.",
+              "A recursive CTE has both a base case and a recursive step."
+            ],
+            pyq: [
+              "How would you choose between a CTE and a subquery?",
+              "Show how to use a recursive CTE for an employee-manager hierarchy."
+            ]
+          },
+          {
+            id: "sql-common-queries",
+            title: "Common Interview Queries",
+            notes: [
+              "Remember repeated patterns: nth highest salary, finding duplicates, consecutive records, latest record per group. These are frequently asked.",
+              "Once you understand the pattern, you can answer even when syntax varies by database."
+            ],
+            points: [
+              "Duplicates are usually found with GROUP BY + HAVING COUNT(*) > 1.",
+              "DENSE_RANK is a common solution for nth highest salary.",
+              "For the latest row per user, a window function or max join pattern is used."
+            ],
+            pyq: [
+              "Write a query to find duplicate emails.",
+              "How would you get the second highest salary in each department?"
+            ]
+          }
+        ]
+      }
+    ];
+
+    const subjectList = document.getElementById("subjectList");
+    const filters = document.getElementById("filters");
+    const resultBadge = document.getElementById("resultBadge");
+    const searchInput = document.getElementById("searchNotes");
+    const emptyState = document.getElementById("emptyState");
+
+    let activeFilter = "all";
+
+    function renderFilters() {
+      const allFilters = [{ id: "all", label: "All Subjects" }, ...subjects.map(subject => ({ id: subject.id, label: subject.name }))];
+      filters.innerHTML = allFilters.map(filter => `
+        <button class="filter-btn ${filter.id === activeFilter ? "active" : ""}" type="button" data-filter="${filter.id}">
+          ${filter.label}
+        </button>
+      `).join("");
+    }
+
+    function renderSubjects() {
+      subjectList.innerHTML = subjects.map((subject, subjectIndex) => `
+        <section class="subject-card ${subjectIndex === 0 ? "open" : ""}" id="${subject.id}" data-subject="${subject.id}">
+          <div class="subject-header">
+            <div class="subject-topline">
+              <div class="subject-main">
+                <div class="subject-icon" aria-hidden="true">${subject.icon}</div>
+                <div>
+                  <div class="topic-label">Subject Hub</div>
+                  <h2 class="subject-title">${subject.name}</h2>
+                  <p class="subject-summary">${subject.summary}</p>
+                  <div class="subject-meta">
+                    ${subject.tags.map(tag => `<span class="subject-tag">${tag}</span>`).join("")}
+                  </div>
+                </div>
+              </div>
+              <div class="subject-actions">
+                <a class="anchor-link" href="#${subject.id}">#${subject.id}</a>
+                <button class="subject-toggle" type="button" data-toggle="${subject.id}" aria-expanded="${subjectIndex === 0 ? "true" : "false"}">
+                  <span>Open notes</span>
+                  <span class="chevron">⌄</span>
+                </button>
+              </div>
+            </div>
+            <div class="tip-box">
+              <h4>💡 Interview Tip</h4>
+              <p>${subject.tip}</p>
+            </div>
+          </div>
+          <div class="subject-body">
+            <div class="topics-grid">
+              ${subject.topics.map(topic => `
+                <article
+                  class="topic-card"
+                  id="${topic.id}"
+                  data-topic="${topic.id}"
+                  data-search="${[
+                    subject.name,
+                    topic.title,
+                    ...topic.notes,
+                    ...topic.points,
+                    ...topic.pyq
+                  ].join(" ").toLowerCase()}"
+                >
+                  <div class="topic-head">
+                    <h3>${topic.title}</h3>
+                    <a class="anchor-link" href="#${topic.id}">#topic</a>
+                  </div>
+                  <div class="topic-notes">
+                    ${topic.notes.map(note => `<p>${note}</p>`).join("")}
+                  </div>
+                  <div class="topic-block">
+                    <div class="topic-label">🔑 Key points</div>
+                    <ul class="topic-points">
+                      ${topic.points.map(point => `<li>${point}</li>`).join("")}
+                    </ul>
+                  </div>
+                  <div class="topic-block">
+                    <div class="topic-label">🧠 PYQ</div>
+                    <ul class="topic-pyq">
+                      ${topic.pyq.map(question => `<li>${question}</li>`).join("")}
+                    </ul>
+                  </div>
+                </article>
+              `).join("")}
+            </div>
+          </div>
+        </section>
+      `).join("");
+    }
+
+    function setOpenState(subjectCard, shouldOpen) {
+      subjectCard.classList.toggle("open", shouldOpen);
+      const button = subjectCard.querySelector(".subject-toggle");
+      if (button) {
+        button.setAttribute("aria-expanded", shouldOpen ? "true" : "false");
+        button.querySelector("span").textContent = shouldOpen ? "Hide notes" : "Open notes";
+      }
+    }
+
+    function applyFilters() {
+      const query = searchInput.value.trim().toLowerCase();
+      let visibleSubjects = 0;
+      let visibleTopics = 0;
+
+      document.querySelectorAll(".subject-card").forEach(subjectCard => {
+        const subjectId = subjectCard.dataset.subject;
+        const subjectMatchesFilter = activeFilter === "all" || activeFilter === subjectId;
+        let subjectHasMatch = false;
+
+        subjectCard.querySelectorAll(".topic-card").forEach(topicCard => {
+          const matchesSearch = !query || topicCard.dataset.search.includes(query);
+          const shouldShowTopic = subjectMatchesFilter && matchesSearch;
+          topicCard.classList.toggle("hidden", !shouldShowTopic);
+          if (shouldShowTopic) {
+            subjectHasMatch = true;
+            visibleTopics += 1;
+          }
+        });
+
+        const shouldShowSubject = subjectMatchesFilter && (subjectHasMatch || !query);
+        subjectCard.classList.toggle("hidden", !shouldShowSubject);
+        subjectCard.classList.toggle("matching", !!query && subjectHasMatch);
+
+        if (shouldShowSubject) {
+          visibleSubjects += 1;
+          if (query && subjectHasMatch) {
+            setOpenState(subjectCard, true);
+          }
+        }
+
+        if (!query && activeFilter !== "all") {
+          setOpenState(subjectCard, subjectId === activeFilter);
+        }
+      });
+
+      emptyState.classList.toggle("show", visibleTopics === 0);
+
+      if (!query && activeFilter === "all") {
+        resultBadge.textContent = `Showing all ${visibleTopics} topics`;
+      } else {
+        resultBadge.textContent = `${visibleTopics} topic${visibleTopics === 1 ? "" : "s"} in ${visibleSubjects} subject${visibleSubjects === 1 ? "" : "s"}`;
+      }
+    }
+
+    function openHashTarget() {
+      const hash = window.location.hash.replace("#", "");
+      if (!hash) return;
+      const target = document.getElementById(hash);
+      if (!target) return;
+
+      const subjectCard = target.classList.contains("subject-card")
+        ? target
+        : target.closest(".subject-card");
+
+      if (subjectCard) {
+        setOpenState(subjectCard, true);
+      }
+
+      setTimeout(() => {
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 80);
+    }
+
+    renderFilters();
+    renderSubjects();
+    applyFilters();
+    openHashTarget();
+
+    filters.addEventListener("click", event => {
+      const button = event.target.closest(".filter-btn");
+      if (!button) return;
+      activeFilter = button.dataset.filter;
+      renderFilters();
+      applyFilters();
+      if (activeFilter !== "all") {
+        history.replaceState(null, "", `#${activeFilter}`);
+        openHashTarget();
+      }
+    });
+
+    subjectList.addEventListener("click", event => {
+      const toggle = event.target.closest(".subject-toggle");
+      if (!toggle) return;
+      const subjectCard = document.getElementById(toggle.dataset.toggle);
+      if (!subjectCard) return;
+      setOpenState(subjectCard, !subjectCard.classList.contains("open"));
+    });
+
+    searchInput.addEventListener("input", applyFilters);
+    window.addEventListener("hashchange", openHashTarget);
+
+    const hamburger = document.getElementById("hamburger");
+    const navLinks = document.querySelector(".nav-links");
+
+    hamburger.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      hamburger.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    });
+
+    navLinks.addEventListener("click", event => {
+      if (event.target.closest("a")) {
+        navLinks.classList.remove("open");
+        hamburger.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "/" && document.activeElement !== searchInput) {
+        event.preventDefault();
+        searchInput.focus();
+      }
+    });
+  </script>
+</body>
+</html>

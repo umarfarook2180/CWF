@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data Career Track — CodeWithFaizan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #080D1A;
+      --bg-2: #0D1526;
+      --bg-card: #111827;
+      --border: rgba(59, 130, 246, 0.15);
+      --blue: #3B82F6;
+      --green: #22C55E;
+      --white: #F8FAFC;
+      --muted: #94A3B8;
+      --font-display: "Space Grotesk", sans-serif;
+      --font-body: "Inter", sans-serif;
+      --font-mono: "JetBrains Mono", monospace;
+      --shadow: 0 24px 60px rgba(2, 6, 23, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--white);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background-image:
+        linear-gradient(rgba(59, 130, 246, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(59, 130, 246, 0.04) 1px, transparent 1px);
+      background-size: 58px 58px;
+    }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+    button, textarea { font: inherit; }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-thumb { background: rgba(59, 130, 246, 0.45); border-radius: 999px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: rgba(8, 13, 26, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .logo {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 1.15rem;
+    }
+    .logo-bracket { color: var(--blue); }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    .nav-links a {
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-cta {
+      background: var(--blue);
+      color: var(--white) !important;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 700 !important;
+    }
+    .hamburger {
+      display: none;
+      background: none;
+      border: 0;
+      cursor: pointer;
+      padding: 6px;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .hamburger span {
+      width: 24px;
+      height: 2px;
+      border-radius: 999px;
+      background: var(--white);
+    }
+
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 110px 24px 80px;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+    .card {
+      background: linear-gradient(180deg, rgba(17, 24, 39, 0.96), rgba(13, 21, 38, 0.98));
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      padding: 28px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-family: var(--font-mono);
+      color: #bfdbfe;
+      background: rgba(59, 130, 246, 0.1);
+      border: 1px solid rgba(59, 130, 246, 0.24);
+      margin-bottom: 14px;
+    }
+    h1, h2, h3 {
+      font-family: var(--font-display);
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+    h1 { font-size: clamp(2.2rem, 5vw, 4rem); margin-bottom: 16px; }
+    h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); margin-bottom: 12px; }
+    h3 { font-size: 1.3rem; margin-bottom: 10px; }
+    p, li, td, th { color: var(--muted); }
+    .hero-pills {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+    .pill {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(8, 13, 26, 0.74);
+      border: 1px solid rgba(148, 163, 184, 0.12);
+      color: #dbeafe;
+      font-size: 0.92rem;
+    }
+    .hero-note {
+      padding: 20px;
+      border-radius: 20px;
+      background: rgba(34, 197, 94, 0.08);
+      border: 1px solid rgba(34, 197, 94, 0.18);
+      color: #dcfce7;
+    }
+    .section { margin-top: 34px; }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .playground-grid,
+    .roadmap-grid,
+    .powerbi-grid {
+      display: grid;
+      gap: 20px;
+    }
+    .playground-grid { grid-template-columns: 0.95fr 1.25fr; }
+    .roadmap-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .powerbi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .table-card,
+    .roadmap-step,
+    .resource-card {
+      background: rgba(17, 24, 39, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.12);
+      border-radius: 22px;
+      padding: 22px;
+      height: 100%;
+    }
+    .sample-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+      font-size: 0.92rem;
+    }
+    .sample-table th,
+    .sample-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+      text-align: left;
+    }
+    .sample-table th {
+      color: #dbeafe;
+      font-weight: 600;
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .code-area {
+      margin-top: 16px;
+      width: 100%;
+      min-height: 180px;
+      border-radius: 18px;
+      background: #09101d;
+      border: 1px solid rgba(59, 130, 246, 0.18);
+      color: #e2e8f0;
+      font-family: var(--font-mono);
+      padding: 18px;
+      resize: vertical;
+      outline: none;
+    }
+    .btn-row,
+    .query-samples {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--blue);
+      color: var(--white);
+      border: none;
+    }
+    .btn-secondary {
+      background: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(59, 130, 246, 0.22);
+      color: #dbeafe;
+    }
+    .sample-btn {
+      background: rgba(8, 13, 26, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      color: var(--white);
+      padding: 10px 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+    }
+    .status {
+      margin-top: 14px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    .output-wrap {
+      margin-top: 18px;
+      overflow-x: auto;
+      border: 1px solid rgba(148, 163, 184, 0.12);
+      border-radius: 18px;
+      background: rgba(8, 13, 26, 0.72);
+    }
+    .roadmap-step strong {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(59, 130, 246, 0.16);
+      color: #dbeafe;
+      margin-bottom: 14px;
+    }
+    .roadmap-track {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+    .roadmap-node {
+      flex: 1 1 140px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      text-align: center;
+      background: rgba(8, 13, 26, 0.74);
+      border: 1px solid rgba(59, 130, 246, 0.18);
+      color: #dbeafe;
+      font-weight: 600;
+    }
+    .roadmap-arrow {
+      color: var(--blue);
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 18px;
+      overflow: hidden;
+    }
+    .compare-table th,
+    .compare-table td {
+      padding: 14px 16px;
+      border: 1px solid rgba(148, 163, 184, 0.12);
+      text-align: left;
+      vertical-align: top;
+      background: rgba(17, 24, 39, 0.9);
+    }
+    .compare-table th {
+      color: #dbeafe;
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .footer {
+      border-top: 1px solid var(--border);
+      background: rgba(8, 13, 26, 0.96);
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 30px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: center;
+    }
+    .footer-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      color: #dbeafe;
+    }
+    .footer p { color: var(--muted); font-size: 0.94rem; }
+
+    @media (max-width: 1024px) {
+      .hero,
+      .playground-grid,
+      .roadmap-grid,
+      .powerbi-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 780px) {
+      .nav-inner { padding: 12px 18px; }
+      .hamburger { display: flex; }
+      .nav-links {
+        position: absolute;
+        top: calc(100% + 1px);
+        left: 16px;
+        right: 16px;
+        padding: 18px;
+        border-radius: 18px;
+        background: rgba(13, 21, 38, 0.98);
+        border: 1px solid var(--border);
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(-8px);
+        transition: opacity 0.2s ease, transform 0.2s ease;
+      }
+      .nav-links.open {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0);
+      }
+      main { padding: 98px 16px 60px; }
+      .card, .table-card, .roadmap-step, .resource-card { padding: 22px; }
+      .section-head { flex-direction: column; align-items: start; }
+      .roadmap-track { flex-direction: column; }
+      .roadmap-arrow { transform: rotate(90deg); }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="logo"><span class="logo-bracket">&lt;</span>CWF<span class="logo-bracket">/&gt;</span></a>
+      <ul class="nav-links">
+        <li><a href="dsa-tracker.html">DSA Tracker</a></li>
+        <li><a href="jobs.html">Jobs</a></li>
+        <li><a href="cs-notes.html">CS Notes</a></li>
+        <li><a href="company-oa.html">OA Prep</a></li>
+        <li><a href="roadmap.html">Roadmap</a></li>
+        <li><a href="ai-tools.html">AI Tools</a></li>
+        <li><a href="https://t.me/codewithfaizan1" target="_blank" class="nav-cta">Join Free</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <div class="card">
+        <div class="eyebrow">📊 Data Career Track</div>
+        <h1>From SQL to Spark — understand the data career roadmap.</h1>
+        <p>
+          The data field can be confusing: analyst, engineer, scientist, BI, cloud, ETL...
+          This page's goal is clarity + practice, from a practical angle.
+        </p>
+        <div class="hero-pills">
+          <div class="pill">Hands-on SQL Playground</div>
+          <div class="pill">Data Engineering Roadmap</div>
+          <div class="pill">Power BI Basics</div>
+          <div class="pill">Role Comparison Table</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="eyebrow">💡 Quick Reality Check</div>
+        <div class="hero-note">
+          <p><strong>Data Analyst:</strong> answers business questions through dashboards and SQL.</p>
+          <p><strong>Data Engineer:</strong> pipelines, warehouses, reliability, scale.</p>
+          <p><strong>Data Scientist:</strong> experimentation, ML models, prediction-driven problems.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">SQL Playground</div>
+          <h2>Mini practice zone — SELECT, WHERE, ORDER BY</h2>
+        </div>
+        <p>This is not a full SQL engine, but it's very useful for getting a hands-on feel for basic filtering and sorting logic.</p>
+      </div>
+
+      <div class="playground-grid">
+        <div class="table-card">
+          <h3>Sample Tables</h3>
+          <p>Use these table names: <strong style="color:#dbeafe;">learners</strong> and <strong style="color:#dbeafe;">pipelines</strong>.</p>
+
+          <table class="sample-table">
+            <thead>
+              <tr><th colspan="5">learners</th></tr>
+              <tr><th>id</th><th>name</th><th>track</th><th>score</th><th>city</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td>Aisha</td><td>Analyst</td><td>89</td><td>Delhi</td></tr>
+              <tr><td>2</td><td>Rohan</td><td>Engineer</td><td>94</td><td>Pune</td></tr>
+              <tr><td>3</td><td>Mehak</td><td>Scientist</td><td>78</td><td>Jaipur</td></tr>
+              <tr><td>4</td><td>Imran</td><td>Analyst</td><td>85</td><td>Bhopal</td></tr>
+            </tbody>
+          </table>
+
+          <table class="sample-table">
+            <thead>
+              <tr><th colspan="5">pipelines</th></tr>
+              <tr><th>id</th><th>pipeline</th><th>tool</th><th>status</th><th>runs</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>201</td><td>daily_sales</td><td>Airflow</td><td>active</td><td>342</td></tr>
+              <tr><td>202</td><td>crm_sync</td><td>Python</td><td>paused</td><td>96</td></tr>
+              <tr><td>203</td><td>finance_agg</td><td>Spark</td><td>active</td><td>188</td></tr>
+              <tr><td>204</td><td>ads_cleaning</td><td>dbt</td><td>active</td><td>127</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <h3>Run Query</h3>
+          <p>Example format: <span style="font-family:var(--font-mono); color:#dbeafe;">SELECT name, score FROM learners WHERE score &gt;= 85 ORDER BY score DESC;</span></p>
+          <textarea id="sqlInput" class="code-area" spellcheck="false">SELECT name, score FROM learners WHERE score >= 85 ORDER BY score DESC;</textarea>
+          <div class="btn-row">
+            <button class="btn btn-primary" id="runQueryBtn">Run Query</button>
+            <button class="btn btn-secondary" id="resetQueryBtn">Reset</button>
+          </div>
+          <div class="query-samples">
+            <button class="sample-btn" data-query="SELECT * FROM learners ORDER BY score DESC;">Top learners</button>
+            <button class="sample-btn" data-query="SELECT name, city FROM learners WHERE track = 'Analyst' ORDER BY name ASC;">Analyst list</button>
+            <button class="sample-btn" data-query="SELECT pipeline, tool, runs FROM pipelines WHERE status = 'active' ORDER BY runs DESC;">Active pipelines</button>
+          </div>
+          <div class="status" id="queryStatus">Tip: AND conditions are also supported. Example: <span style="font-family:var(--font-mono);">WHERE score &gt; 80 AND city = 'Delhi'</span></div>
+          <div class="output-wrap" id="queryOutput"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Data Engineering Roadmap</div>
+          <h2>Core path: from fundamentals to scale</h2>
+        </div>
+        <p>Don't try to learn everything at once. Following the sequence will significantly reduce confusion.</p>
+      </div>
+      <div class="card">
+        <div class="roadmap-track">
+          <div class="roadmap-node">SQL</div>
+          <div class="roadmap-arrow">→</div>
+          <div class="roadmap-node">Python</div>
+          <div class="roadmap-arrow">→</div>
+          <div class="roadmap-node">ETL</div>
+          <div class="roadmap-arrow">→</div>
+          <div class="roadmap-node">Cloud (AWS/GCP)</div>
+          <div class="roadmap-arrow">→</div>
+          <div class="roadmap-node">Warehousing</div>
+          <div class="roadmap-arrow">→</div>
+          <div class="roadmap-node">Spark</div>
+        </div>
+      </div>
+      <div class="roadmap-grid" style="margin-top:20px;">
+        <article class="roadmap-step">
+          <strong>1</strong>
+          <h3>SQL</h3>
+          <p>Filtering, joins, aggregations, window functions. This is the alphabet of the data world.</p>
+        </article>
+        <article class="roadmap-step">
+          <strong>2</strong>
+          <h3>Python</h3>
+          <p>Scripting, pandas basics, API calls, file handling. Automation and transformation pick up speed from here.</p>
+        </article>
+        <article class="roadmap-step">
+          <strong>3</strong>
+          <h3>ETL / ELT</h3>
+          <p>Learn to reliably pull, clean, transform, and push data from source to warehouse.</p>
+        </article>
+        <article class="roadmap-step">
+          <strong>4</strong>
+          <h3>Cloud</h3>
+          <p>AWS S3, Redshift, Glue or GCP BigQuery, GCS — build a strong hold on at least one ecosystem.</p>
+        </article>
+        <article class="roadmap-step">
+          <strong>5</strong>
+          <h3>Data Warehousing</h3>
+          <p>Understand fact tables, dimensions, star schema, partitioning, and cost-aware querying.</p>
+        </article>
+        <article class="roadmap-step">
+          <strong>6</strong>
+          <h3>Spark</h3>
+          <p>Large-scale distributed processing. Spark becomes useful when a dataset exceeds the capacity of a single machine.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Power BI Basics</div>
+          <h2>A practical starter pack for dashboarding</h2>
+        </div>
+        <p>Power BI can give you a strong edge in analyst roles, especially once you learn to tell a story from data.</p>
+      </div>
+      <div class="powerbi-grid">
+        <article class="resource-card">
+          <h3>What does Power BI do?</h3>
+          <p>It converts raw spreadsheet or warehouse data into visuals, KPIs, filters, and business dashboards.</p>
+          <ul>
+            <li>• Data import ya live connection</li>
+            <li>• Cleaning with Power Query</li>
+            <li>• Calculations with DAX</li>
+          </ul>
+        </article>
+        <article class="resource-card">
+          <h3>Learning Order</h3>
+          <p>Start with tables → relationships → visuals → slicers → DAX measures. Don't jump straight to fancy dashboards.</p>
+          <ul>
+            <li>• Bar, line, matrix, KPI card basics</li>
+            <li>• Date tables and time intelligence</li>
+            <li>• Storytelling: so what? now what?</li>
+          </ul>
+        </article>
+        <article class="resource-card">
+          <h3>Good Learning Resources</h3>
+          <p>Microsoft Learn, Guy in a Cube, dataset practice from Kaggle, and weekly dashboard challenges are solid options.</p>
+          <ul>
+            <li>• Build one sales dashboard</li>
+            <li>• Build one HR analytics dashboard</li>
+            <li>• Publish screenshots on LinkedIn portfolio</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Data Roles Explained</div>
+          <h2>Analyst vs Engineer vs Scientist</h2>
+        </div>
+        <p>Role names often overlap, but the day-to-day flavor of work is quite different.</p>
+      </div>
+      <div class="card">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Role</th>
+              <th>Main Focus</th>
+              <th>Core Tools</th>
+              <th>Typical Output</th>
+              <th>Interview Style</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Data Analyst</td>
+              <td>Answering business questions, tracking trends and KPIs</td>
+              <td>SQL, Excel, Power BI/Tableau</td>
+              <td>Dashboards, reports, insights decks</td>
+              <td>SQL + case study + visualization thinking</td>
+            </tr>
+            <tr>
+              <td>Data Engineer</td>
+              <td>Reliable data pipelines and warehouse architecture</td>
+              <td>SQL, Python, Spark, Airflow, Cloud</td>
+              <td>ETL jobs, schemas, orchestration pipelines</td>
+              <td>SQL + Python + system design + scalability</td>
+            </tr>
+            <tr>
+              <td>Data Scientist</td>
+              <td>Prediction, experimentation, statistical modeling</td>
+              <td>Python, pandas, scikit-learn, notebooks</td>
+              <td>Models, experiments, metrics improvement</td>
+              <td>ML concepts + stats + coding + business framing</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <a href="index.html" class="logo"><span class="logo-bracket">&lt;</span>CWF<span class="logo-bracket">/&gt;</span></a>
+        <p>Simplifying data roles with practical, hands-on learning.</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://t.me/codewithfaizan1" target="_blank">Telegram</a>
+        <a href="https://www.linkedin.com/company/codewithfaizan/" target="_blank">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const hamburger = document.getElementById("hamburger");
+    const navLinks = document.querySelector(".nav-links");
+    const nav = document.querySelector(".nav");
+
+    if (hamburger && navLinks) {
+      hamburger.addEventListener("click", () => navLinks.classList.toggle("open"));
+      navLinks.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => navLinks.classList.remove("open"));
+      });
+    }
+
+    window.addEventListener("scroll", () => {
+      nav.style.background = window.scrollY > 48 ? "rgba(8, 13, 26, 0.98)" : "rgba(8, 13, 26, 0.88)";
+    });
+
+    const tables = {
+      learners: [
+        { id: 1, name: "Aisha", track: "Analyst", score: 89, city: "Delhi" },
+        { id: 2, name: "Rohan", track: "Engineer", score: 94, city: "Pune" },
+        { id: 3, name: "Mehak", track: "Scientist", score: 78, city: "Jaipur" },
+        { id: 4, name: "Imran", track: "Analyst", score: 85, city: "Bhopal" },
+        { id: 5, name: "Sneha", track: "Engineer", score: 91, city: "Hyderabad" }
+      ],
+      pipelines: [
+        { id: 201, pipeline: "daily_sales", tool: "Airflow", status: "active", runs: 342 },
+        { id: 202, pipeline: "crm_sync", tool: "Python", status: "paused", runs: 96 },
+        { id: 203, pipeline: "finance_agg", tool: "Spark", status: "active", runs: 188 },
+        { id: 204, pipeline: "ads_cleaning", tool: "dbt", status: "active", runs: 127 },
+        { id: 205, pipeline: "inventory_push", tool: "Glue", status: "failed", runs: 54 }
+      ]
+    };
+
+    const queryInput = document.getElementById("sqlInput");
+    const queryOutput = document.getElementById("queryOutput");
+    const queryStatus = document.getElementById("queryStatus");
+    const defaultQuery = "SELECT name, score FROM learners WHERE score >= 85 ORDER BY score DESC;";
+
+    function parseValue(raw) {
+      const trimmed = raw.trim();
+      if ((trimmed.startsWith("'") && trimmed.endsWith("'")) || (trimmed.startsWith('"') && trimmed.endsWith('"'))) {
+        return trimmed.slice(1, -1);
+      }
+      const asNumber = Number(trimmed);
+      return Number.isNaN(asNumber) ? trimmed : asNumber;
+    }
+
+    function compareValue(left, operator, right) {
+      if (operator === "=") return left == right;
+      if (operator === "!=") return left != right;
+      if (operator === ">") return left > right;
+      if (operator === "<") return left < right;
+      if (operator === ">=") return left >= right;
+      if (operator === "<=") return left <= right;
+      if (operator.toLowerCase() === "like") {
+        const regex = new RegExp("^" + String(right).replace(/%/g, ".*") + "$", "i");
+        return regex.test(String(left));
+      }
+      return false;
+    }
+
+    function applyWhere(rows, whereClause) {
+      if (!whereClause) return rows;
+      const conditions = whereClause.split(/\s+AND\s+/i);
+      return rows.filter((row) => {
+        return conditions.every((condition) => {
+          const match = condition.match(/^([a-zA-Z_][a-zA-Z0-9_]*)\s*(=|!=|>=|<=|>|<|LIKE)\s*(.+)$/i);
+          if (!match) {
+            throw new Error("WHERE clause sirf simple conditions support karta hai.");
+          }
+          const column = match[1];
+          const operator = match[2];
+          const value = parseValue(match[3]);
+          if (!(column in row)) {
+            throw new Error("Unknown column in WHERE: " + column);
+          }
+          return compareValue(row[column], operator, value);
+        });
+      });
+    }
+
+    function renderTable(rows, columns) {
+      if (!rows.length) {
+        queryOutput.innerHTML = '<div style="padding:18px; color:#94A3B8;">0 rows returned. Query is valid but no matching rows were found.</div>';
+        return;
+      }
+      const header = columns.map((column) => "<th>" + column + "</th>").join("");
+      const body = rows.map((row) => {
+        return "<tr>" + columns.map((column) => "<td>" + row[column] + "</td>").join("") + "</tr>";
+      }).join("");
+      queryOutput.innerHTML = '<table class="sample-table"><thead><tr>' + header + '</tr></thead><tbody>' + body + '</tbody></table>';
+    }
+
+    function runQuery(query) {
+      const cleaned = query.trim().replace(/;$/, "");
+      const match = cleaned.match(/^SELECT\s+(.+?)\s+FROM\s+([a-zA-Z_][a-zA-Z0-9_]*)(?:\s+WHERE\s+(.+?))?(?:\s+ORDER\s+BY\s+([a-zA-Z_][a-zA-Z0-9_]*)(?:\s+(ASC|DESC))?)?$/i);
+
+      if (!match) {
+        throw new Error("Format expected: SELECT columns FROM table [WHERE ...] [ORDER BY column ASC|DESC]");
+      }
+
+      const rawColumns = match[1].trim();
+      const tableName = match[2].toLowerCase();
+      const whereClause = match[3];
+      const orderBy = match[4];
+      const sortDirection = (match[5] || "ASC").toUpperCase();
+
+      if (!tables[tableName]) {
+        throw new Error("Unknown table: " + tableName);
+      }
+
+      let rows = tables[tableName].map((row) => ({ ...row }));
+      rows = applyWhere(rows, whereClause);
+
+      const availableColumns = Object.keys(tables[tableName][0]);
+      const columns = rawColumns === "*" ? availableColumns : rawColumns.split(",").map((col) => col.trim());
+
+      columns.forEach((column) => {
+        if (!availableColumns.includes(column)) {
+          throw new Error("Unknown column: " + column);
+        }
+      });
+
+      if (orderBy) {
+        if (!availableColumns.includes(orderBy)) {
+          throw new Error("Unknown ORDER BY column: " + orderBy);
+        }
+        rows.sort((a, b) => {
+          if (a[orderBy] < b[orderBy]) return sortDirection === "ASC" ? -1 : 1;
+          if (a[orderBy] > b[orderBy]) return sortDirection === "ASC" ? 1 : -1;
+          return 0;
+        });
+      }
+
+      const projectedRows = rows.map((row) => {
+        const nextRow = {};
+        columns.forEach((column) => { nextRow[column] = row[column]; });
+        return nextRow;
+      });
+
+      renderTable(projectedRows, columns);
+      queryStatus.textContent = projectedRows.length + " row(s) returned from " + tableName + ". Nice — basic query parsing worked.";
+    }
+
+    document.getElementById("runQueryBtn").addEventListener("click", () => {
+      try {
+        runQuery(queryInput.value);
+      } catch (error) {
+        queryOutput.innerHTML = '<div style="padding:18px; color:#fca5a5;">' + error.message + '</div>';
+        queryStatus.textContent = "Query error found. Compare syntax against the sample format.";
+      }
+    });
+
+    document.getElementById("resetQueryBtn").addEventListener("click", () => {
+      queryInput.value = defaultQuery;
+      runQuery(defaultQuery);
+    });
+
+    document.querySelectorAll("[data-query]").forEach((button) => {
+      button.addEventListener("click", () => {
+        queryInput.value = button.dataset.query;
+        runQuery(button.dataset.query);
+      });
+    });
+
+    runQuery(defaultQuery);
+  </script>
+</body>
+</html>
